@@ -38,6 +38,7 @@ casei
 cbiti
 cbitii
 checki
+cinv
 cmpf
 cmpi
 cmpmi
@@ -67,6 +68,7 @@ inssi
 jsr
 jump
 lfsr
+lmr
 logbf
 lpri
 lshi
@@ -82,6 +84,8 @@ movmi
 movqi
 movsi
 movst
+movsui
+movusi
 movxbw
 movxid
 movzbw
@@ -95,6 +99,7 @@ noti
 ori
 polyf
 quoi
+rdval
 remi
 restore
 ret
@@ -112,6 +117,7 @@ setcfg
 sfsr
 skpsi
 skpst
+smr
 spri
 sqrtf
 subci
@@ -122,5 +128,6 @@ svc
 tbiti
 truncfi
 wait
+wrval
 xori
 ```

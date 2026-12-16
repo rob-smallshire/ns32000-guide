@@ -33,6 +33,11 @@ EVIDENCE = {
 }
 ACCESS = {"read": "read", "write": "written", "rmw": "read, then written", "addr": "its address is used",
           "regaddr": "its address or register is used"}
+KINDS = {"bit": "0 or 1", "cond": "condition", "disp": "displacement", "disp.cxp": "link table entry, EXT(n)",
+         "disp.movm": "number of elements", "disp.pc": "label", "imm.offlen": "two constants", "imm.reglist.restore": "register list",
+         "imm.reglist.save": "register list", "opts.bb": "options", "quick": "constant, -8 to 7", "reg": "general register",
+         "short.cfglist": "list of names", "short.cinv": "options", "short.mmureg": "MMU register",
+         "short.options": "options", "short.procreg": "processor register"}
 LENGTHS = {"B": "byte, 8 bits", "W": "word, 16 bits", "D": "double word, 32 bits",
            "F": "single precision, 32 bits", "L": "double precision, 64 bits"}
 PSR_BITS = ("I", "P", "S", "U", "N", "Z", "F", "", "", "L", "T", "C")
@@ -201,7 +206,7 @@ class Instruction(GuideDirective):
         general = f'<a href="{links.SCHEME}addressing-modes/index">general</a>'
         operands = "".join(
             f'<tr><td><span class="ns-key ns-{diagrams.operand_role(family, o.name)}"></span>'
-            f"<code>{o.name}</code></td><td>{general if o.kind == 'gen' else escape(o.kind)}</td>"
+            f"<code>{o.name}</code></td><td>{general if o.kind == 'gen' else KINDS[o.kind]}</td>"
             f"<td>{ACCESS.get(o.access_class, '–')}</td><td>{operand_length(family, o)}</td></tr>" for o in family.operands)
         html = [
             f'<p class="ns-operation"><code>{escape(meaning["operation"])}</code></p>',

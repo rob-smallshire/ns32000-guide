@@ -55,6 +55,8 @@ class Machine:
         operands = [t.strip() for t in rest.split(",")]
         if name[1:4] == "BIT" or name in ("CVTP", "EXTi", "EXTSi", "INSi", "INSSi"):
             return self.bits(name, size, operands)
+        if name in ("ADJSPi", "LPRi", "SPRi", "BICPSRi", "BISPSRi"):
+            return self.control(name, size, operands)
         if name == "ACBi":
             return self.write(operands[1], size, self.read(operands[1], size) + int(operands[0]))
         src, dest = operands
@@ -93,6 +95,11 @@ class Machine:
         elif name in ("SUBi", "SUBCi", "NEGi"):
             exact, total = signed(b, size) - signed(a, size) - carry, b - a - carry
             flags["C"] = int(total < 0)
+        elif name in ("ADDPi", "SUBPi"):
+            modulus, x, y = 10 ** (2 * size), int(f"{a:X}"), int(f"{b:X}")
+            result = y + x + flags["C"] if name == "ADDPi" else y - x - flags["C"]
+            flags.update(C=int(not 0 <= result < modulus), F=0)
+            return self.write(dest, size, int(str(result % modulus), 16))
         elif name in ("CMPi", "CMPQi"):
             flags.update(Z=int(a == b), L=int(a > b), N=int(signed(a, size) > signed(b, size)))
             return None
@@ -210,6 +217,23 @@ def _calls(self, name: str, rest: str) -> None:
 
 
 Machine.calls = _calls
+
+
+def _control(self, name: str, size: int, operands: list[str]) -> None:
+    if name == "ADJSPi":
+        self.places["SP"] -= signed(self.read(operands[0], size), size)
+    elif name == "LPRi":
+        self.places[operands[0]] = self.read(operands[1], size)
+    elif name == "SPRi":
+        self.write(operands[1], size, self.places[operands[0]])
+    else:
+        mask = self.read(operands[0], size)
+        for flag, bit in {"C": 0, "L": 2, "F": 5, "Z": 6, "N": 7}.items():
+            if mask >> bit & 1:
+                self.flags[flag] = int(name == "BISPSRi")
+
+
+Machine.control = _control
 
 
 def divide(name: str, dividend: int, divisor: int) -> int:

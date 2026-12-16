@@ -11,6 +11,7 @@ copyright = "2026, Robert Smallshire and contributors. Text CC BY 4.0, code and 
 highlight_language = "none"
 
 html_theme = "furo"
+html_baseurl = "https://rob-smallshire.github.io/ns32000-guide/"
 html_title = "NS32000 Guide"
 html_static_path = []
 html_show_sphinx = False

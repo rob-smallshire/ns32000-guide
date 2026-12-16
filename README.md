@@ -3,7 +3,9 @@
 The source of a website: a guide and reference to National Semiconductor's NS32000 family, for
 people writing software for these machines, studying old programs, or building emulators.
 
-Every instruction, addressing mode and chip has been written up. The pages await review.
+Read it at <https://rob-smallshire.github.io/ns32000-guide/>.
+
+Every instruction, addressing mode and chip has been written up. The pages are a first draft.
 
 ## Building it
 
@@ -12,6 +14,8 @@ Every instruction, addressing mode and chip has been written up. The pages await
     python3 -m http.server -d docs/_build 8000
 
 Then open <http://localhost:8000/>. Run the tests with `uv run pytest`.
+
+Each push to `master` runs the tests, then builds and publishes the site (`.github/workflows/publish.yml`).
 
 ## How it fits together
 

@@ -160,7 +160,7 @@ board](boards.md) says what to change for another.
 ```{cost-accuracy}
 ```
 
-These are the same measurements that it was fitted to. When we left some out, and fitted the rest, the average error on those left out was about 1%.
+These are the same measurements that it was fitted to. When we left some out, and fitted the rest, the average error on those left out was 0.7 to 1.0%.
 
 Some things it doesn't explain:
 

@@ -1,7 +1,7 @@
 """Directives and roles for the guide's technical tables and diagrams.
 
 Directives: instruction, example, flags, timings, sweep, two-limits, operand-costs,
-cost-accuracy, effects-table, bit-fields, address-sum, instruction-index,
+cost-accuracy, effects-table, bit-fields, memory-picture, address-sum, instruction-index,
 annotated-bibliography. Roles: insn, mode, flag, trap, src, evidence, anchor.
 """
 from __future__ import annotations
@@ -323,7 +323,7 @@ class Timings(GuideDirective):
                     raise ValueError(f"case {key} timed {row['body']}, not {instruction}")
                 modelled = _clocks(row["model_min"], row["model_max"])
                 measured = _clocks(row["measured_min"], row["measured_max"])
-            body += (f"<tr><td><code>{escape(instruction)}</code></td><td>{escape(note)}</td>"
+            body += (f"<tr><td><code>{escape(instruction)}</code></td><td>{re.sub(r"`(.+?)`", r"<code>\1</code>", escape(note))}</td>"
                      f"<td>{modelled}</td><td>{measured}</td><td>{escape(estimate)}</td></tr>")
         return [raw(
             '<div class="ns-scroll"><table class="ns-timings"><thead><tr><th>Instruction</th><th>Operands</th>'
@@ -428,6 +428,20 @@ class AddressSum(GuideDirective):
     def build(self) -> list[nodes.Node]:
         *terms, (_, result), (_, operand) = self.rows(2)
         return [raw(diagrams.address_sum([tuple(t) for t in terms], result, operand))]
+
+
+class MemoryPicture(GuideDirective):
+    """A region of memory as a column of boxes, such as a stack frame. Content: place | contents | role,
+    where the role colours the box. The optional argument says which way the rows run."""
+    optional_arguments = 1
+    final_argument_whitespace = True
+    has_content = True
+
+    def build(self) -> list[nodes.Node]:
+        caption = f"<caption>{escape(self.arguments[0])}</caption>" if self.arguments else ""
+        rows = "".join(f"<tr><th>{escape(place)}</th><td class=\"ns-{escape(role or 'reserved')}\">{escape(contents)}</td></tr>"
+                       for place, contents, role in self.rows(3))
+        return [raw(f'<div class="ns-scroll"><table class="ns-memory-picture">{caption}{rows}</table></div>')]
 
 
 class EffectsTable(GuideDirective):
@@ -596,7 +610,7 @@ def setup(app) -> dict:
     for name, directive in {"instruction": Instruction, "example": Example, "flags": Flags, "timings": Timings,
                             "sweep": Sweep, "two-limits": TwoLimits, "operand-costs": OperandCosts,
                             "cost-accuracy": CostAccuracy, "effects-table": EffectsTable,
-                            "bit-fields": BitFields, "address-sum": AddressSum,
+                            "bit-fields": BitFields, "memory-picture": MemoryPicture, "address-sum": AddressSum,
                             "instruction-index": InstructionIndex,
                             "annotated-bibliography": AnnotatedBibliography}.items():
         app.add_directive(name, directive)

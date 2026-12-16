@@ -82,3 +82,8 @@ body[data-theme="dark"] { --ns-series: #338ced; --ns-series2: #e76624; }
 .ns-effects-table { width: 100%; }
 .ns-effects-table :is(th, td):first-child { width: 7rem; }
 .ns-effects-table :is(th, td):nth-child(n+3) { white-space: nowrap; width: 7rem; }
+.ns-memory-picture { border-collapse: collapse; margin: .6rem 0 1.2rem; font-size: .9rem; }
+.ns-memory-picture caption { text-align: left; color: var(--color-foreground-secondary); padding-bottom: .3rem; }
+.ns-memory-picture th { text-align: right; font-weight: 600; padding: .3rem .8rem .3rem 0; font-family: var(--font-stack--monospace); }
+.ns-memory-picture td { border: 1px solid var(--ns-line); padding: .3rem .9rem; min-width: 16rem; color: var(--ns-ink); }
+.ns-memory-picture td.ns-reserved { color: inherit; }

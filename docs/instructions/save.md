@@ -1,0 +1,51 @@
+# SAVE: Save registers
+
+```{instruction} SAVE
+```
+
+## Description
+
+`SAVE` pushes any of the registers R0 to R7, as double words, starting with the lowest number {src}`ISR 5-142`.
+
+## Examples
+
+```{example} SAVE [R0, R2, R7]
+:values: |
+:  R0 | H'00000010 | H'00000010
+:  R2 | H'FFFFFFEF | H'FFFFFFEF
+:  R7 | H'FFFFF9AB | H'FFFFF9AB
+:  SP | H'0000FFEC | H'0000FFE0
+:  double word at H'FFE8 | any | H'00000010
+:  double word at H'FFE4 | any | H'FFFFFFEF
+:  double word at H'FFE0 | any | H'FFFFF9AB
+Two bytes, however many registers are named.
+```
+
+## Timing
+
+```{timings}
+3 save-0 | SAVE []; RESTORE [] | No registers | 25
+3 save-1 | SAVE [R0]; RESTORE [R0] | One | 48
+3 save-2 | SAVE [R0, R1]; RESTORE [R0, R1] | Two | 71
+3 save-4 | SAVE [R0, R1, R2, R3]; RESTORE [R0, R1, R2, R3] | Four | 117
+3 save-7 | SAVE [R0, R1, R2, R3, R4, R5, R6]; RESTORE [R0, R1, R2, R3, R4, R5, R6] | Seven | 186
+3 m-tos | MOVD R1, TOS; MOVD TOS, R0 | One register with moves instead | 26
+```
+
+**For up to four registers, moves are quicker.** A push and pop with `MOVD` take 33 clocks a register. `SAVE` and `RESTORE` take about 40, and
+then 24 a register, so they win from five registers up. They are always shorter.
+
+### Cost model
+
+The execution takes 39 + 8*n* clocks with *n* registers {evidence}`modelled`. The bus always has less to do. This takes the stack to be even.
+
+## Uses and pitfalls
+
+- **Use the same list for `RESTORE`.**
+- **At the start of a procedure with a frame, use `ENTER`.** It saves registers too, and costs less than both.
+- **In an interrupt or trap handler,** save every register that the handler changes. The processor saves only PC, MOD and PSR.
+- **Floating-point registers** need separate `MOVf` instructions.
+
+## See also
+
+{insn}`RESTORE`, {insn}`ENTER`, {insn}`MOVi`, [Top of stack](../addressing-modes/top-of-stack.md)

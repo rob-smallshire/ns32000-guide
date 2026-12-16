@@ -8,6 +8,7 @@ from pathlib import Path
 import pytest
 
 from ns32000_guide import isa
+from ns32000_guide.extension import examples
 
 DOCS_DIRPATH = Path(__file__).parents[1] / "docs"
 EXAMPLE = re.compile(r"^```\{example\} (.+?)\n(.*?)^```$", re.MULTILINE | re.DOTALL)
@@ -44,7 +45,9 @@ class Machine:
         self.places[name] = self.places[name] & ~mask | value & mask
 
     def run(self, source: str) -> None:
-        mnemonic, rest = source.split(None, 1)
+        mnemonic, rest = (source.split(None, 1) + [""])[:2]
+        if mnemonic in CALLS:
+            return self.calls(mnemonic, rest)
         family, size = isa.family(mnemonic), isa.INTEGER_LENGTHS.get(mnemonic[-1])
         name, flags = family.name, self.flags
         if name == "Scondi":
@@ -52,6 +55,8 @@ class Machine:
         operands = [t.strip() for t in rest.split(",")]
         if name[1:4] == "BIT" or name in ("CVTP", "EXTi", "EXTSi", "INSi", "INSSi"):
             return self.bits(name, size, operands)
+        if name == "ACBi":
+            return self.write(operands[1], size, self.read(operands[1], size) + int(operands[0]))
         src, dest = operands
         if name == "ADDR":
             parts = re.fullmatch(r"(?:@(\d+)|(-?\d+)\((\w+)\))", src)
@@ -153,6 +158,60 @@ def _bits(self, name: str, size: int | None, operands: list[str]) -> None:
 Machine.bits = _bits
 
 
+CALLS = ("BSR", "RET", "CXP", "RXP", "ENTER", "EXIT", "SAVE", "RESTORE")
+
+
+def _calls(self, name: str, rest: str) -> None:
+    """Calls, returns and frames. Memory is a place for each double word."""
+    places = self.places
+    where = "double word at H'{:X}".format
+
+    def push(value):
+        places["SP"] -= 4
+        places[where(places["SP"])] = value
+
+    def pop():
+        places["SP"] += 4
+        return places[where(places["SP"] - 4)]
+
+    length = len(examples().get(f"{name} {rest}", "").split())
+    registers = re.findall(r"R[0-7]", rest)
+    constant = int(re.search(r"-?\d+$", rest)[0]) if re.search(r"\d$", rest) else 0
+    if name == "BSR":
+        push(places["PC"] + length)
+        places["PC"] += constant
+    elif name == "RET":
+        places["PC"] = pop()
+        places["SP"] += constant
+    elif name == "CXP":
+        entry = places[where(places[where(places["MOD"] + 4)] + 4 * int(re.search(r"\d+", rest)[0]))]
+        push(places["MOD"])
+        push(places["PC"] + length)
+        places["MOD"] = entry & 0xFFFF
+        places["SB"] = places[where(places["MOD"])]
+        places["PC"] = places[where(places["MOD"] + 8)] + (entry >> 16)
+    elif name == "RXP":
+        places["PC"], places["MOD"] = pop(), pop()
+        places["SB"] = places[where(places["MOD"])]
+        places["SP"] += constant
+    elif name in ("ENTER", "SAVE"):
+        if name == "ENTER":
+            push(places["FP"])
+            places["FP"] = places["SP"]
+            places["SP"] -= constant
+        for register in sorted(registers):
+            push(places[register])
+    else:
+        for register in sorted(registers, reverse=True):
+            places[register] = pop()
+        if name == "EXIT":
+            places["SP"] = places["FP"]
+            places["FP"] = pop()
+
+
+Machine.calls = _calls
+
+
 def divide(name: str, dividend: int, divisor: int) -> int:
     down = dividend // divisor
     towards_zero = abs(dividend) // abs(divisor) * (1 if (dividend < 0) == (divisor < 0) else -1)
@@ -186,7 +245,7 @@ def execute(lines: list[str], machine: Machine) -> str:
         elif mnemonic[0] == "B":
             if holds(mnemonic[1:], machine.flags):
                 target = rest
-        elif mnemonic == "ACBD":
+        elif mnemonic[:3] == "ACB":
             step, count, label = (t.strip() for t in rest.split(","))
             machine.write(count, 4, machine.read(count, 4) + int(step))
             target = label if machine.read(count, 4) else None
@@ -300,6 +359,35 @@ def test_a_condition_without_branching():
         machine = Machine(R0=r0, R1=r1, R2=r2, R3=r3)
         execute(program("instructions/scondi.md", "SGTB"), machine)
         assert machine.places["R4"] == (r0 > r1 and r2 == r3)
+
+
+def test_summing_an_array_upwards():
+    numbers = [3, 1, 4, 1, 5]
+    lines = program("guide/branches.md", "the end of an array")
+    lines = [re.sub(r"0\((R\d)\)\[R0:D\]", r"4*R0+\1", line) for line in lines]
+    memory = {0x1000 + 4 * n: v for n, v in enumerate(numbers)}
+
+    class Indexed(Machine):
+        def run(self, source):
+            def at(found):
+                return (self.places["R0"] * 4 + self.places[found[1]]) & 0xFFFFFFFF
+            found = re.search(r"4\*R0\+(R\d)", source)
+            if found and source.startswith("ADDR"):
+                self.places["R3"] = at(found)
+            elif found:
+                self.places["R2"] += memory[at(found)]
+            else:
+                super().run(source)
+
+    machine = Indexed(R0=len(numbers), R1=0x1000)
+    execute([line.replace("ACBD    1", "ACBD 1") for line in lines], machine)
+    assert machine.places["R2"] == sum(numbers)
+
+
+def test_a_range_with_one_branch():
+    for value in (9, 10, 20, 21, 0, -1):
+        machine = Machine(R0=value & 0xFFFFFFFF)
+        assert (execute(program("guide/branches.md", "-10(R0)"), machine) == "outside") == (not 10 <= value <= 20)
 
 
 def test_every_program_assembles():

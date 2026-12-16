@@ -4,6 +4,8 @@ How to write software for the NS32000.
 
 | Page | Subject |
 |---|---|
+| [Comparing, branching and looping](branches.md) | Decisions and loops |
+| [Procedures and stack frames](procedures.md) | Arguments, local variables and calling conventions |
 | [Dividing integers](integer-division.md) | Choosing between the five division instructions |
 | [Bits and bit fields](bits.md) | How to name any bit or group of bits, and use them |
 | [Integers longer than 32 bits](long-integers.md) | Adding, comparing, multiplying and dividing in parts |
@@ -14,8 +16,6 @@ Planned for this section:
 
 - A first program, assembled and run
 - Choosing addressing modes
-- Arithmetic, comparisons and branches
-- Procedures, stack frames and modules
 - Arrays and strings
 - Floating point
 - Writing fast code
@@ -23,6 +23,8 @@ Planned for this section:
 
 ```{toctree}
 :hidden:
+branches
+procedures
 integer-division
 long-integers
 bits

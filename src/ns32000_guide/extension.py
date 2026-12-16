@@ -518,6 +518,48 @@ class InstructionIndex(GuideDirective):
         return [table]
 
 
+class InstructionFormat(GuideDirective):
+    """A format's layout, and the instructions that each of its operation codes stands for."""
+    required_arguments = 1
+
+    def build(self) -> list[nodes.Node]:
+        number, srcdir = self.arguments[0], Path(self.env.srcdir)
+        rows = []
+        for op, fixed, family in isa.operations(number):
+            only = ", ".join(f"{name} = {bits}" for name, bits in fixed.items())
+            rows.append([f"<code>{op}</code>" if op else "The rest", links.html(srcdir, "insn", family.name, family_html(family.name)), only,
+                         "" if family.since == "32016" else f"NS{family.since}"])
+        columns = [n for n, name in enumerate(("op", "Instruction", "Only with", "Needs")) if any(row[n] for row in rows)]
+        head = ["<code>op</code>", "Instruction", "Only with", "Needs"]
+        return [raw(diagrams.format_layout(number)),
+                plain_table([head[n] for n in columns], [[row[n] for n in columns] for row in rows])]
+
+
+class FirstByteMap(GuideDirective):
+    """What each of the 256 first bytes begins: an instruction where the byte settles it, or else a format."""
+
+    def build(self) -> list[nodes.Node]:
+        srcdir = Path(self.env.srcdir)
+        head = "".join(f"<th>{low:X}</th>" for low in range(16))
+        rows = "".join(f"<tr><th>{high:X}</th>{''.join(self.cell(16 * high + low, srcdir) for low in range(16))}</tr>"
+                       for high in range(16))
+        return [raw(f'<div class="ns-scroll"><table class="ns-byte-map"><tr><th></th>{head}</tr>{rows}</table></div>')]
+
+    @staticmethod
+    def cell(byte: int, srcdir: Path) -> str:
+        number, found = isa.format_of(byte), isa.starting_with(byte)
+        if len(found) == 1:
+            (name, family), = found
+            return f'<td class="ns-format-{number}">{links.html(srcdir, "insn", family.name, escape(name))}</td>'
+        if len({family.name for _, family in found}) == 1:      # Scondi and ACBi: the condition comes later
+            return f'<td class="ns-format-{number if len(number) == 1 and number < "5" else "many"}">{links.html(srcdir, "insn", found[0][1].name, family_html(found[0][1].name))}</td>'
+        if number == "15":
+            return '<td class="ns-format-many"><a href="../custom-slaves/">15</a></td>'
+        if not found:
+            return '<td class="ns-format-none">–</td>'
+        return f'<td class="ns-format-many"><a href="../formats/#format-{number}">{number}</a></td>'
+
+
 class AnnotatedBibliography(GuideDirective):
     """Everything read for the guide, with what each is good for."""
 
@@ -617,6 +659,7 @@ def setup(app) -> dict:
                             "cost-accuracy": CostAccuracy, "effects-table": EffectsTable,
                             "bit-fields": BitFields, "memory-picture": MemoryPicture, "address-sum": AddressSum,
                             "instruction-index": InstructionIndex,
+                            "instruction-format": InstructionFormat, "first-byte-map": FirstByteMap,
                             "annotated-bibliography": AnnotatedBibliography}.items():
         app.add_directive(name, directive)
     for name, role in {"src": SourceRole, "evidence": EvidenceRole, "anchor": AnchorRole}.items():

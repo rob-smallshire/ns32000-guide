@@ -78,3 +78,17 @@ def test_placeholders_are_the_lower_case_parts_of_a_name():
     assert isa.placeholders("MOVXiD") == [("MOVX", False), ("i", True), ("D", False)]
     assert isa.placeholders("Scondi")[1] == ("condi", True)
     assert isa.placeholders("DIVF") == [("DIVF", False)]
+
+
+def test_every_first_byte_has_one_format():
+    for byte in range(256):
+        formats = {family.format for _, family in isa.starting_with(byte)}
+        assert formats <= {isa.format_of(byte)}, f"{byte:02X}"
+
+
+def test_every_encoding_fits_its_format():
+    for family in isa.families():
+        bits, frame = isa.pattern(family.fields), isa.pattern(isa.layout(family.format))
+        assert len(bits) == len(frame), family.name
+        if family.format != "5":            # the graphics instructions and SETCFG bend its zeros
+            assert all(a == b for a, b in zip(frame, bits) if a != "x" and b != "x"), family.name

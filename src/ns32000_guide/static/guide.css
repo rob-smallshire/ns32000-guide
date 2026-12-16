@@ -11,7 +11,7 @@ body[data-theme="dark"] {
   --ns-operand3: #4f3360; --ns-size: #5a4d12; --ns-ink: #e6ebf0; --ns-line: #7d8b99; }
 
 .ns-diagram { margin: .6rem 0 1.2rem; overflow-x: auto; }
-.ns-diagram svg { width: 100%; min-width: 30rem; height: auto; display: block; }
+.ns-diagram svg { width: 100%; height: auto; display: block; }
 .ns-diagram text { fill: var(--ns-ink); font-family: var(--font-stack); font-size: 13px; }
 .ns-diagram .ns-bits { font-family: var(--font-stack--monospace); font-size: 14px; }
 .ns-diagram .ns-name { font-weight: 600; }
@@ -87,3 +87,13 @@ body[data-theme="dark"] { --ns-series: #338ced; --ns-series2: #e76624; }
 .ns-memory-picture th { text-align: right; font-weight: 600; padding: .3rem .8rem .3rem 0; font-family: var(--font-stack--monospace); }
 .ns-memory-picture td { border: 1px solid var(--ns-line); padding: .3rem .9rem; min-width: 16rem; color: var(--ns-ink); }
 .ns-memory-picture td.ns-reserved { color: inherit; }
+
+.ns-byte-map { border-collapse: collapse; font-size: .56rem; margin: .6rem 0 1.2rem; width: 100%; min-width: 44rem; table-layout: fixed; }
+.ns-byte-map :is(th, td) { border: 1px solid var(--color-background-border); padding: .35rem 0; text-align: center; }
+.ns-byte-map th { font-size: .75rem; } .ns-byte-map th:first-child { width: 1.3rem; } .ns-byte-map code { font-size: inherit; background: none; border: 0; padding: 0; }
+.ns-byte-map td a { color: var(--ns-ink); text-decoration: none; } .ns-byte-map td a:hover { text-decoration: underline; }
+.ns-byte-map :is(.ns-format-0, .ns-format-1) { background: var(--ns-operand2); }
+.ns-byte-map :is(.ns-format-2, .ns-format-3) { background: var(--ns-operand1); }
+.ns-byte-map .ns-format-4 { background: var(--ns-operand0); }
+.ns-byte-map .ns-format-many { background: var(--ns-size); font-weight: 700; }
+.ns-literal-name { fill: var(--ns-literal); }

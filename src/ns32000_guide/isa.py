@@ -123,6 +123,72 @@ def placeholders(name: str) -> list[tuple[str, bool]]:
     return [(piece, piece.islower()) for piece in re.findall(r"[a-z]+|[^a-z]+", name)]
 
 
+# --- formats --------------------------------------------------------------------------------
+
+FORMATS = {         # 32C032DS 61-64. Within a format, `op` chooses the instruction.
+    "0": "cond:4 1010", "1": "op:4 0010", "2": "gen:5 short:4 op:3 11 i:2", "3": "gen:5 op:4 11111 i:2",
+    "4": "gen1:5 gen2:5 op:4 i:2", "5": "00000 short:4 0 op:4 i:2 00001110",
+    "6": "gen1:5 gen2:5 op:4 i:2 01001110", "7": "gen1:5 gen2:5 op:4 i:2 11001110",
+    "8": "gen1:5 gen2:5 reg:3 op:1 i:2 op:2 101110", "9": "gen1:5 gen2:5 op:3 f:1 i:2 00111110",
+    "11": "gen1:5 gen2:5 op:4 0 f:1 10111110", "12": "gen1:5 gen2:5 op:4 0 f:1 11111110",
+    "14": "gen:5 short:4 0 op:4 i:2 00011110", "18": "gen1:5 gen2:5 op:4 i:2 10001110"}
+CONDITION_CODES = ("EQ", "NE", "CS", "CC", "HI", "LS", "GT", "LE", "FS", "FC", "LO", "HS", "LT", "GE")
+SUFFIX_CODES = {"i": {"B": "00", "W": "01", "D": "11"}, "f": {"F": "1", "L": "0"},
+                "cond": {name: f"{code:04b}" for code, name in enumerate(CONDITION_CODES)}}
+
+
+def layout(number: str) -> tuple[Field, ...]:
+    return _fields(FORMATS[number])
+
+
+def pattern(fields: tuple[Field, ...], chosen: dict[str, str] | None = None) -> str:
+    """The basic instruction's bits, most significant first, with x for each that can vary."""
+    return "".join(f.bits or SUFFIX_CODES.get(f.name, {}).get((chosen or {}).get(f.name), "x" * f.width) for f in fields)
+
+
+def matches(bits: str, value: str) -> bool:
+    return all(a in ("x", b) for a, b in zip(bits, value, strict=True))
+
+
+def operations(number: str) -> list[tuple[str, dict[str, str], Family]]:
+    """The instructions of a format: each one's op bits, and any i, f, short or option bits that it fixes."""
+    out = []
+    for family in families():
+        if family.format != number:
+            continue
+        bits, start, op, fixed = pattern(family.fields), 0, "", {}
+        for field in layout(number):
+            part = bits[start:start + field.width]
+            start += field.width
+            if field.name in ("op", "cond") and "x" not in part:
+                op += part
+            elif field.name in ("i", "f") and "x" not in part:
+                fixed[field.name] = part
+        out.append((op, fixed, family))
+    return sorted(out, key=lambda row: row[0])
+
+
+def starting_with(byte: int) -> list[tuple[str, Family]]:
+    """The mnemonics whose encodings can begin with this byte."""
+    return [(name, family) for family in families() for name, chosen in family.members.items()
+            if matches(pattern(family.fields, chosen)[-8:], f"{byte:08b}")]
+
+
+def format_of(byte: int) -> str:
+    """The number of the format that a first byte belongs to. Every byte has one."""
+    if byte & 3 == 2:
+        low = byte & 15
+        if low in (10, 2):
+            return "0" if low == 10 else "1"
+        if byte & 31 in (0b10110, 0b00110):
+            return "15" if byte & 31 == 0b10110 else "19"
+        if byte & 63 == 0b101110:
+            return "8"
+        return {0x0E: "5", 0x4E: "6", 0xCE: "7", 0x8E: "18", 0x1E: "14", 0x5E: "16", 0x9E: "13", 0xDE: "17",
+                0x3E: "9", 0x7E: "10", 0xBE: "11", 0xFE: "12"}[byte]
+    return "3" if byte >> 2 & 31 == 31 else "2" if byte >> 2 & 3 == 3 else "4"
+
+
 # --- taking an instruction apart ------------------------------------------------------------
 
 @dataclass(frozen=True)

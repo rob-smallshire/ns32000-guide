@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from html import escape
 
-from ns32000_guide.isa import Family
+from ns32000_guide.isa import Family, layout
 
 BIT_WIDTH = 30
 ROW_HEIGHT = 34
@@ -11,7 +11,7 @@ ROW_HEIGHT = 34
 
 def _svg(width: float, height: float, label: str, body: list[str], css_class: str = "") -> str:
     return (f'<div class="ns-diagram {css_class}"><svg viewBox="0 0 {width:g} {height:g}" '
-            f'style="max-width:{width:g}px" role="img" aria-label="{escape(label, quote=True)}">'
+            f'style="max-width:{width:g}px;min-width:min(30rem,{width:g}px)" role="img" aria-label="{escape(label, quote=True)}">'
             + "".join(body) + "</svg></div>")
 
 
@@ -49,11 +49,24 @@ def operand_role(family: Family, name: str | None) -> str:
     return "size"
 
 
+SHORT_LABELS = {"options.da": "DA", "options.ns": "-S", "cfglist.de": "DE", "polarity": "pol"}      # one bit each
+
+
 def encoding(family: Family) -> str:
-    fields = [(f.bits, f.width, "literal") if f.bits else (f.name, f.width, operand_role(family, f.name))
+    fields = [(f.bits, f.width, "literal") if f.bits else (SHORT_LABELS.get(f.name, f.name), f.width, operand_role(family, f.name))
               for f in family.fields]
     spoken = ", ".join(f"bits {f.bits}" if f.bits else f"{f.name}, {f.width} bits" for f in family.fields)
     return bit_fields(fields, f"Encoding of {family.name}, most significant bit first: {spoken}")
+
+
+def format_layout(number: str) -> str:
+    """An instruction format, with its operands in the colours that instructions use."""
+    fields, roles = [], {"gen": "operand0", "gen1": "operand0", "gen2": "operand1", "short": "operand2", "reg": "operand2",
+                         "op": "literal-name", "cond": "operand2", "i": "size", "f": "size"}
+    for f in layout(number):
+        fields.append((f.bits, f.width, "literal") if f.bits else (f.name, f.width, roles[f.name]))
+    return bit_fields(fields, f"Format {number}, most significant bit first: "
+                      + ", ".join(f"{name}" + ("" if role == "literal" else f" ({width})") for name, width, role in fields))
 
 
 def address_sum(terms: list[tuple[str, str]], result: str, operand: str) -> str:

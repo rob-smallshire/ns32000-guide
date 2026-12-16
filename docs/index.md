@@ -6,7 +6,8 @@ around them.
 
 :::{admonition} This is a prototype
 :class: note
-Seven pages are written, to settle the design: {insn}`ADDi`, {insn}`MOVi`, {insn}`DIVf`, {insn}`FFSi`,
+Eight pages are written, to settle the design: {insn}`ADDi`, {insn}`MOVi`, {insn}`DIVf`, {insn}`FFSi`,
+[Operations, flags and traps](instructions/effects.md),
 [Register relative](addressing-modes/register-relative.md), the [cost model](timing/cost-model.md) and the
 [Processor Status Register](architecture/processor-status-register.md). Other sections hold
 only a plan of what belongs there.

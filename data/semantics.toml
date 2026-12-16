@@ -1,32 +1,771 @@
 # What each instruction does: the part of the reference that the instruction table doesn't hold.
 #
 # One table per family, named as in instructions.tsv:
-#   operation  a one-line statement, with <- for the assignment
+#   group      the heading it is listed under, one of those in [_groups]
+#   operation  a one-line statement, with ← for the assignment
 #   flags      PSR flags that can change, and how; a flag not listed is unaffected
 #   fsr        FSR fields that can change (floating point only)
 #   traps      traps the instruction itself can cause, and when
-# Each entry is checked by eye against the ISR page given in instructions.tsv.
+# A value of the form "@name" stands for that entry of [_phrases], so each shared fact is written once.
+#
+# A trap that only later processors have says so. Traps that any instruction can meet are left out:
+# Trap (ABT) from a memory access, Trap (TRC) when tracing, and Trap (UND) on a processor that lacks it.
+#
+# tests/test_semantics.py compares the flags and traps with both instruction set manuals.
 
-[ADDi]
-operation = "dest ← dest + src"
-[ADDi.flags]
-F = "Set if the sum overflows as a signed number; cleared otherwise."
-C = "Set if there is a carry out of the top bit; cleared otherwise."
+[_groups]
+move = "Moving data"
+arithmetic = "Integer arithmetic"
+decimal = "Packed decimal"
+logic = "Logic and Booleans"
+shift = "Shifts"
+bit = "Bits and bit fields"
+compare = "Comparison"
+block = "Blocks and strings"
+array = "Arrays"
+branch = "Branches and calls"
+register = "Processor registers"
+system = "System control"
+float = "Floating point"
+memory = "Memory management and caches"
+graphics = "Graphics, on the NS32CG16 and its relatives"
+signal = "Signal processing, on the NS32GX320"
+
+[_phrases]
+carry = "Set if there is a carry out of the top bit; cleared otherwise."
+borrow = "Set if there is a borrow; cleared otherwise."
+sum-overflow = "Set if the sum overflows as a signed number; cleared otherwise."
+difference-overflow = "Set if the difference overflows as a signed number; cleared otherwise."
+decimal-overflow = "Always cleared."
+old-bit = "The bit's old value."
+equal = "Set if src1 equals src2; cleared otherwise."
+greater-signed = "Set if src1 is greater than src2 as a signed number; cleared otherwise."
+greater-unsigned = "Set if src1 is greater than src2 as an unsigned number; cleared otherwise."
+until-while = "Set if the U or W option ended the instruction; cleared otherwise."
+string-equal = "Set if no unequal pair was found; cleared otherwise."
+string-signed = "Set if, in the first unequal pair, the element of string 1 is greater as a signed number; cleared otherwise."
+string-unsigned = "Set if, in the first unequal pair, the element of string 1 is greater as an unsigned number; cleared otherwise."
+from-stack = "Restored from the stack."
+underflow = "Set if the result underflows; otherwise unchanged."
+inexact = "Set if the result is inexact; otherwise unchanged."
+trap-type = "Set to the kind of exception found, or to 0 if there was none."
+overflow-trap = "On the NS32532, NS32GX32 and NS32GX320 only: the PSR's V flag is set, and the result doesn't fit."
+zero-divide = "src is zero."
+supervisor = "The processor is in user mode."
+no-fpu = "The F bit of the configuration register is clear, so there is no FPU to use."
+no-mmu = "The M bit of the configuration register is clear, so there is no MMU to use."
+arithmetic-exception = "The FPU found an exception: overflow, a reserved operand, or an underflow or inexact result whose trap is enabled."
+reserved-operand = "The FPU found a reserved operand."
+integer-exception = "The FPU found an exception: a result too large for the integer, a reserved operand, or an inexact result whose trap is enabled."
+fpu-exception = "The FPU found an exception."
+no-table = "The level 1 page table entry for loc is invalid. An invalid level 2 entry doesn't trap."
+
+# --- moving data ----------------------------------------------------------------------------
 
 [MOVi]
+group = "move"
 operation = "dest ← src"
 
-[DIVf]
-operation = "dest ← dest ÷ src"
-[DIVf.fsr]
-UF = "Set if the result underflows; otherwise unchanged."
-IF = "Set if the result is inexact; otherwise unchanged."
-TT = "Set to the kind of exception found, or to 0 if there was none."
-[DIVf.traps]
-UND = "The F bit of the configuration register is clear, so there is no FPU to use."
-FPU = "The FPU found an exception: division by zero, 0 ÷ 0, overflow, a reserved operand, or an underflow or inexact result whose trap is enabled."
+[MOVQi]
+group = "move"
+operation = "dest ← src, sign-extended"
+
+[MOVXBW]
+group = "move"
+operation = "dest ← src, sign-extended"
+
+[MOVXiD]
+group = "move"
+operation = "dest ← src, sign-extended"
+
+[MOVZBW]
+group = "move"
+operation = "dest ← src, zero-extended"
+
+[MOVZiD]
+group = "move"
+operation = "dest ← src, zero-extended"
+
+[ADDR]
+group = "move"
+operation = "dest ← address of src"
+
+# --- integer arithmetic ---------------------------------------------------------------------
+
+[ADDi]
+group = "arithmetic"
+operation = "dest ← dest + src"
+flags = { F = "@sum-overflow", C = "@carry" }
+traps = { OVF = "@overflow-trap" }
+
+[ADDQi]
+group = "arithmetic"
+operation = "dest ← dest + src, with src sign-extended"
+flags = { F = "@sum-overflow", C = "@carry" }
+traps = { OVF = "@overflow-trap" }
+
+[ADDCi]
+group = "arithmetic"
+operation = "dest ← dest + src + C"
+flags = { F = "@sum-overflow", C = "@carry" }
+traps = { OVF = "@overflow-trap" }
+
+[SUBi]
+group = "arithmetic"
+operation = "dest ← dest − src"
+flags = { F = "@difference-overflow", C = "@borrow" }
+traps = { OVF = "@overflow-trap" }
+
+[SUBCi]
+group = "arithmetic"
+operation = "dest ← dest − (src + C)"
+flags = { F = "@difference-overflow", C = "@borrow" }
+traps = { OVF = "@overflow-trap" }
+
+[NEGi]
+group = "arithmetic"
+operation = "dest ← 0 − src"
+[NEGi.flags]
+F = "Set if src is the most negative number, which has no positive counterpart; cleared otherwise. The result is then src itself."
+C = "Set unless src is zero."
+[NEGi.traps]
+OVF = "@overflow-trap"
+
+[ABSi]
+group = "arithmetic"
+operation = "dest ← |src|"
+[ABSi.flags]
+F = "Set if src is the most negative number, which has no positive counterpart; cleared otherwise. The result is then src itself."
+[ABSi.traps]
+OVF = "@overflow-trap"
+
+[MULi]
+group = "arithmetic"
+operation = "dest ← dest × src, keeping the low half"
+traps = { OVF = "@overflow-trap" }
+
+[MEIi]
+group = "arithmetic"
+operation = "dest ← low half of dest × src, unsigned, filling both halves"
+
+[DEIi]
+group = "arithmetic"
+operation = "high half of dest ← dest ÷ src; low half of dest ← remainder; unsigned"
+traps = { DVZ = "@zero-divide", OVF = "@overflow-trap" }
+
+[QUOi]
+group = "arithmetic"
+operation = "dest ← dest ÷ src, rounded towards zero"
+traps = { DVZ = "@zero-divide", OVF = "@overflow-trap" }
+
+[REMi]
+group = "arithmetic"
+operation = "dest ← remainder of dest QUO src, with the sign of dest"
+traps = { DVZ = "@zero-divide" }
+
+[DIVi]
+group = "arithmetic"
+operation = "dest ← dest ÷ src, rounded down"
+traps = { DVZ = "@zero-divide", OVF = "@overflow-trap" }
+
+[MODi]
+group = "arithmetic"
+operation = "dest ← remainder of dest DIV src, with the sign of src"
+traps = { DVZ = "@zero-divide" }
+
+# --- packed decimal -------------------------------------------------------------------------
+
+[ADDPi]
+group = "decimal"
+operation = "dest ← dest + src + C, in packed decimal"
+[ADDPi.flags]
+F = "@decimal-overflow"
+C = "Set if there is a decimal carry; cleared otherwise."
+
+[SUBPi]
+group = "decimal"
+operation = "dest ← dest − src − C, in packed decimal"
+[SUBPi.flags]
+F = "@decimal-overflow"
+C = "Set if there is a decimal borrow; cleared otherwise."
+
+# --- logic and Booleans ---------------------------------------------------------------------
+
+[ANDi]
+group = "logic"
+operation = "dest ← dest AND src"
+
+[ORi]
+group = "logic"
+operation = "dest ← dest OR src"
+
+[XORi]
+group = "logic"
+operation = "dest ← dest XOR src"
+
+[BICi]
+group = "logic"
+operation = "dest ← dest AND NOT src"
+
+[COMi]
+group = "logic"
+operation = "dest ← src with every bit inverted"
+
+[NOTi]
+group = "logic"
+operation = "dest ← src with bit 0 inverted"
+
+[Scondi]
+group = "logic"
+operation = "dest ← 1 if the condition is true, 0 if not"
+
+# --- shifts ---------------------------------------------------------------------------------
+
+[ASHi]
+group = "shift"
+operation = "dest ← dest shifted left by count, or right if negative, keeping the sign"
+traps = { OVF = "@overflow-trap" }
+
+[LSHi]
+group = "shift"
+operation = "dest ← dest shifted left by count, or right if negative, filling with zeros"
+
+[ROTi]
+group = "shift"
+operation = "dest ← dest rotated left by count, or right if negative"
+
+# --- bits and bit fields --------------------------------------------------------------------
+
+[TBITi]
+group = "bit"
+operation = "F ← bit offset of base"
+[TBITi.flags]
+F = "The bit's value."
+
+[SBITi]
+group = "bit"
+operation = "F ← bit offset of base; then that bit ← 1"
+flags = { F = "@old-bit" }
+
+[SBITIi]
+group = "bit"
+operation = "as SBITi, with the interlock signal active"
+flags = { F = "@old-bit" }
+
+[CBITi]
+group = "bit"
+operation = "F ← bit offset of base; then that bit ← 0"
+flags = { F = "@old-bit" }
+
+[CBITIi]
+group = "bit"
+operation = "as CBITi, with the interlock signal active"
+flags = { F = "@old-bit" }
+
+[IBITi]
+group = "bit"
+operation = "F ← bit offset of base; then that bit is inverted"
+flags = { F = "@old-bit" }
 
 [FFSi]
+group = "bit"
 operation = "offset ← number of the first 1 bit in base, searching up from bit offset"
 [FFSi.flags]
 F = "Set if there is no 1 bit to find, in which case offset becomes 0; cleared if one is found."
+
+[CVTP]
+group = "bit"
+operation = "dest ← 8 × address of base + offset"
+
+[EXTi]
+group = "bit"
+operation = "dest ← the length bits that start at bit offset of base, zero-extended"
+
+[EXTSi]
+group = "bit"
+operation = "dest ← the length bits that start at bit offset of base, zero-extended"
+
+[INSi]
+group = "bit"
+operation = "the length bits that start at bit offset of base ← src"
+
+[INSSi]
+group = "bit"
+operation = "the length bits that start at bit offset of base ← src"
+
+# --- comparison -----------------------------------------------------------------------------
+
+[CMPi]
+group = "compare"
+operation = "compare src1 with src2"
+flags = { N = "@greater-signed", Z = "@equal", L = "@greater-unsigned" }
+
+[CMPQi]
+group = "compare"
+operation = "compare src1, sign-extended, with src2"
+flags = { N = "@greater-signed", Z = "@equal", L = "@greater-unsigned" }
+
+# --- blocks and strings ---------------------------------------------------------------------
+
+[MOVMi]
+group = "block"
+operation = "block2 ← block1, for length elements"
+
+[CMPMi]
+group = "block"
+operation = "compare block1 with block2, up to the first unequal pair"
+[CMPMi.flags]
+N = "Set if, in the first unequal pair, the element of block1 is greater as a signed number; cleared otherwise."
+Z = "Set if the blocks are equal; cleared otherwise."
+L = "Set if, in the first unequal pair, the element of block1 is greater as an unsigned number; cleared otherwise."
+
+[MOVSi]
+group = "block"
+operation = "string 2 (at R2) ← string 1 (at R1), for up to R0 elements"
+flags = { F = "@until-while" }
+
+[MOVST]
+group = "block"
+operation = "as MOVSB, translating each byte of string 1 through the table at R3"
+flags = { F = "@until-while" }
+
+[CMPSi]
+group = "block"
+operation = "compare string 1 (at R1) with string 2 (at R2), for up to R0 elements"
+flags = { N = "@string-signed", Z = "@string-equal", F = "@until-while", L = "@string-unsigned" }
+
+[CMPST]
+group = "block"
+operation = "as CMPSB, translating each byte of string 1 through the table at R3"
+flags = { N = "@string-signed", Z = "@string-equal", F = "@until-while", L = "@string-unsigned" }
+
+[SKPSi]
+group = "block"
+operation = "move R1 along string 1, for up to R0 elements"
+flags = { F = "@until-while" }
+
+[SKPST]
+group = "block"
+operation = "as SKPSB, translating each byte of string 1 through the table at R3"
+flags = { F = "@until-while" }
+
+# --- arrays ---------------------------------------------------------------------------------
+
+[CHECKi]
+group = "array"
+operation = "dest ← src − lower bound; F ← whether src is outside bounds"
+[CHECKi.flags]
+F = "Set if src is out of bounds; cleared otherwise."
+[CHECKi.traps]
+OVF = "On the NS32532, NS32GX32 and NS32GX320 only: the PSR's V flag is set, and src is out of bounds."
+
+[INDEXi]
+group = "array"
+operation = "accum ← accum × (length + 1) + index"
+
+# --- branches and calls ---------------------------------------------------------------------
+
+[BR]
+group = "branch"
+operation = "PC ← dest"
+
+[Bcond]
+group = "branch"
+operation = "if the condition is true, PC ← dest"
+
+[ACBi]
+group = "branch"
+operation = "index ← index + inc; if index ≠ 0, PC ← dest"
+traps = { OVF = "@overflow-trap" }
+
+[CASEi]
+group = "branch"
+operation = "PC ← PC + src, sign-extended"
+
+[JUMP]
+group = "branch"
+operation = "PC ← address of dest"
+
+[BSR]
+group = "branch"
+operation = "push the return address; PC ← dest"
+
+[JSR]
+group = "branch"
+operation = "push the return address; PC ← address of dest"
+
+[RET]
+group = "branch"
+operation = "pop PC; SP ← SP + constant"
+
+[CXP]
+group = "branch"
+operation = "push MOD and the return address; load MOD, SB and PC from link table entry index"
+
+[CXPD]
+group = "branch"
+operation = "push MOD and the return address; load MOD, SB and PC from the descriptor desc"
+
+[RXP]
+group = "branch"
+operation = "pop PC and MOD; reload SB; SP ← SP + constant"
+
+[ENTER]
+group = "branch"
+operation = "push FP; FP ← SP; SP ← SP − constant; push the registers in reglist"
+
+[EXIT]
+group = "branch"
+operation = "pop the registers in reglist; SP ← FP; pop FP"
+
+[SAVE]
+group = "branch"
+operation = "push the registers in reglist"
+
+[RESTORE]
+group = "branch"
+operation = "pop the registers in reglist"
+
+[NOP]
+group = "branch"
+operation = "nothing"
+
+# --- processor registers --------------------------------------------------------------------
+
+[ADJSPi]
+group = "register"
+operation = "SP ← SP − src, sign-extended"
+
+[LPRi]
+group = "register"
+operation = "procreg ← src"
+[LPRi.flags]
+"*" = "If procreg is UPSR, or PSR with length B, the low byte of the PSR is loaded. If it is PSR with a longer length, all of it is. Otherwise no flags change."
+[LPRi.traps]
+ILL = "The processor is in user mode, and procreg is PSR or INTBASE. On the NS32532, also USP, CFG or a debug register."
+
+[SPRi]
+group = "register"
+operation = "dest ← procreg"
+[SPRi.traps]
+ILL = "The processor is in user mode, and procreg is PSR or INTBASE. On the NS32532, also USP, CFG or a debug register."
+
+[BICPSRi]
+group = "register"
+operation = "PSR ← PSR AND NOT src"
+[BICPSRi.flags]
+"*" = "Each flag with a 1 in src is cleared. BICPSRB can reach only the low byte."
+[BICPSRi.traps]
+ILL = "The processor is in user mode, and the instruction is BICPSRW."
+
+[BISPSRi]
+group = "register"
+operation = "PSR ← PSR OR src"
+[BISPSRi.flags]
+"*" = "Each flag with a 1 in src is set. BISPSRB can reach only the low byte."
+[BISPSRi.traps]
+ILL = "The processor is in user mode, and the instruction is BISPSRW."
+
+# --- system control -------------------------------------------------------------------------
+
+[SVC]
+group = "system"
+operation = "call the supervisor"
+[SVC.traps]
+SVC = "Always."
+
+[BPT]
+group = "system"
+operation = "stop at a breakpoint"
+[BPT.traps]
+BPT = "Always."
+
+[FLAG]
+group = "system"
+operation = "trap if F is set"
+[FLAG.traps]
+FLG = "F is set."
+
+[RETT]
+group = "system"
+operation = "pop PC, MOD and PSR; reload SB; SP ← SP + constant"
+flags = { "*" = "@from-stack" }
+traps = { ILL = "@supervisor" }
+
+[RETI]
+group = "system"
+operation = "tell the interrupt controller; pop PC, MOD and PSR; reload SB"
+flags = { "*" = "@from-stack" }
+traps = { ILL = "@supervisor" }
+
+[WAIT]
+group = "system"
+operation = "stop until an interrupt"
+
+[DIA]
+group = "system"
+operation = "branch to itself until an interrupt"
+
+[SETCFG]
+group = "system"
+operation = "CFG ← the options in cfglist"
+traps = { ILL = "@supervisor" }
+
+# --- floating point -------------------------------------------------------------------------
+
+[MOVf]
+group = "float"
+operation = "dest ← src"
+[MOVf.fsr]
+TT = "Set to 0."
+[MOVf.traps]
+UND = "@no-fpu"
+
+[MOVFL]
+group = "float"
+operation = "dest ← src, converted to double precision"
+fsr = { TT = "@trap-type" }
+traps = { UND = "@no-fpu", FPU = "@reserved-operand" }
+
+[MOVLF]
+group = "float"
+operation = "dest ← src, rounded to single precision"
+fsr = { UF = "@underflow", IF = "@inexact", TT = "@trap-type" }
+traps = { UND = "@no-fpu", FPU = "@arithmetic-exception" }
+
+[MOVif]
+group = "float"
+operation = "dest ← src, converted from an integer"
+fsr = { IF = "@inexact", TT = "@trap-type" }
+[MOVif.traps]
+UND = "@no-fpu"
+FPU = "The result is inexact, and that trap is enabled."
+
+[ROUNDfi]
+group = "float"
+operation = "dest ← src, rounded to the nearest integer, or the even one if halfway"
+fsr = { IF = "@inexact", TT = "@trap-type" }
+traps = { UND = "@no-fpu", FPU = "@integer-exception" }
+
+[TRUNCfi]
+group = "float"
+operation = "dest ← src, rounded towards zero to an integer"
+fsr = { IF = "@inexact", TT = "@trap-type" }
+traps = { UND = "@no-fpu", FPU = "@integer-exception" }
+
+[FLOORfi]
+group = "float"
+operation = "dest ← src, rounded down to an integer"
+fsr = { IF = "@inexact", TT = "@trap-type" }
+traps = { UND = "@no-fpu", FPU = "@integer-exception" }
+
+[ADDf]
+group = "float"
+operation = "dest ← dest + src"
+fsr = { UF = "@underflow", IF = "@inexact", TT = "@trap-type" }
+traps = { UND = "@no-fpu", FPU = "@arithmetic-exception" }
+
+[SUBf]
+group = "float"
+operation = "dest ← dest − src"
+fsr = { UF = "@underflow", IF = "@inexact", TT = "@trap-type" }
+traps = { UND = "@no-fpu", FPU = "@arithmetic-exception" }
+
+[MULf]
+group = "float"
+operation = "dest ← dest × src"
+fsr = { UF = "@underflow", IF = "@inexact", TT = "@trap-type" }
+traps = { UND = "@no-fpu", FPU = "@arithmetic-exception" }
+
+[DIVf]
+group = "float"
+operation = "dest ← dest ÷ src"
+fsr = { UF = "@underflow", IF = "@inexact", TT = "@trap-type" }
+[DIVf.traps]
+UND = "@no-fpu"
+FPU = "The FPU found an exception: division by zero, 0 ÷ 0, overflow, a reserved operand, or an underflow or inexact result whose trap is enabled."
+
+[NEGf]
+group = "float"
+operation = "dest ← −src"
+fsr = { TT = "@trap-type" }
+traps = { UND = "@no-fpu", FPU = "@reserved-operand" }
+
+[ABSf]
+group = "float"
+operation = "dest ← |src|"
+fsr = { TT = "@trap-type" }
+traps = { UND = "@no-fpu", FPU = "@reserved-operand" }
+
+[CMPf]
+group = "float"
+operation = "compare src1 with src2"
+fsr = { TT = "@trap-type" }
+traps = { UND = "@no-fpu", FPU = "@reserved-operand" }
+[CMPf.flags]
+N = "Set if src1 is greater than src2; cleared otherwise."
+Z = "Set if src1 equals src2, where −0 equals +0; cleared otherwise."
+L = "Always cleared."
+
+[LFSR]
+group = "float"
+operation = "FSR ← src"
+[LFSR.fsr]
+"*" = "Every field is loaded from src."
+[LFSR.traps]
+UND = "@no-fpu"
+
+[SFSR]
+group = "float"
+operation = "dest ← FSR"
+traps = { UND = "@no-fpu" }
+
+[POLYf]
+group = "float"
+operation = "F0 ← F0 × src1 + src2"
+fsr = { TT = "@trap-type" }
+traps = { UND = "@no-fpu", FPU = "@fpu-exception" }
+
+[DOTf]
+group = "float"
+operation = "F0 ← F0 + src1 × src2"
+fsr = { TT = "@trap-type" }
+traps = { UND = "@no-fpu", FPU = "@fpu-exception" }
+
+[SCALBf]
+group = "float"
+operation = "dest ← dest × 2 to the power of src, using the whole part of src"
+fsr = { TT = "@trap-type" }
+traps = { UND = "@no-fpu", FPU = "@fpu-exception" }
+
+[LOGBf]
+group = "float"
+operation = "dest ← the exponent of src, without its bias"
+fsr = { TT = "@trap-type" }
+traps = { UND = "@no-fpu", FPU = "@fpu-exception" }
+
+[SQRTf]
+group = "float"
+operation = "dest ← √src"
+traps = { UND = "@no-fpu", FPU = "@fpu-exception" }
+
+[MACf]
+group = "float"
+operation = "F1 ← F1 + src1 × src2"
+traps = { UND = "@no-fpu", FPU = "@fpu-exception" }
+
+# --- memory management and caches -----------------------------------------------------------
+
+[LMR]
+group = "memory"
+operation = "mmureg ← src"
+traps = { UND = "@no-mmu", ILL = "@supervisor" }
+
+[SMR]
+group = "memory"
+operation = "dest ← mmureg"
+traps = { UND = "@no-mmu", ILL = "@supervisor" }
+
+[RDVAL]
+group = "memory"
+operation = "F ← whether user mode is forbidden to read loc"
+traps = { UND = "@no-mmu", ILL = "@supervisor", ABT = "@no-table" }
+[RDVAL.flags]
+F = "Set if user mode may not read loc; cleared otherwise."
+
+[WRVAL]
+group = "memory"
+operation = "F ← whether user mode is forbidden to write loc"
+traps = { UND = "@no-mmu", ILL = "@supervisor", ABT = "@no-table" }
+[WRVAL.flags]
+F = "Set if user mode may not write loc; cleared otherwise."
+
+[MOVSUi]
+group = "memory"
+operation = "dest in user space ← src in supervisor space"
+traps = { ILL = "@supervisor" }
+
+[MOVUSi]
+group = "memory"
+operation = "dest in supervisor space ← src in user space"
+traps = { ILL = "@supervisor" }
+
+[CINV]
+group = "memory"
+operation = "discard the cache contents chosen by options, at address src or everywhere"
+traps = { ILL = "@supervisor" }
+
+# --- graphics -------------------------------------------------------------------------------
+
+[BBAND]
+group = "graphics"
+operation = "block at R1 ← block at R1 AND block at R0, shifted by R2 bits"
+
+[BBOR]
+group = "graphics"
+operation = "block at R1 ← block at R1 OR block at R0, shifted by R2 bits"
+
+[BBXOR]
+group = "graphics"
+operation = "block at R1 ← block at R1 XOR block at R0, shifted by R2 bits"
+
+[BBSTOD]
+group = "graphics"
+operation = "block at R1 ← block at R0, shifted by R2 bits"
+
+[BBFOR]
+group = "graphics"
+operation = "as BBOR, faster, without options"
+
+[BITWT]
+group = "graphics"
+operation = "double word at R1 ← double word at R1 OR (word at R0, shifted left by R2 bits); R0 and R1 ← + 2"
+
+[EXTBLT]
+group = "graphics"
+operation = "block at R1 ← block at R1 combined with block at R0 by an external DP8510 or DP8511"
+
+[MOVMPi]
+group = "graphics"
+operation = "store the pattern R3 at R0, R2 times, adding R1 to R0 each time"
+
+[TBITS]
+group = "graphics"
+operation = "R2 ← length of the run of bits equal to polarity, from bit R1 of the bytes at R0"
+[TBITS.flags]
+F = "The last bit tested. If R1 has reached the limit in R4 before starting, the bit value being counted."
+L = "Set if the run ended or reached the limit in R3; cleared if R1 reached the limit in R4."
+
+[SBITS]
+group = "graphics"
+operation = "set the R2 bits that start at bit R1 of the bytes at R0, using the table at R3"
+[SBITS.flags]
+F = "Set if R2 is more than 25, in which case no bits are set; cleared otherwise."
+
+[SBITPS]
+group = "graphics"
+operation = "set R2 single bits, from bit R1 of the bytes at R0, spaced R3 bits apart"
+
+# --- signal processing ----------------------------------------------------------------------
+
+[MULWD]
+group = "signal"
+operation = "dest ← low word of dest × src, signed"
+
+[CMULD]
+group = "signal"
+operation = "R0 (real) and R1 (imaginary) ← src1 × src2, as complex numbers"
+[CMULD.traps]
+OVF = "The PSR's V flag is set, and an intermediate result doesn't fit."
+
+[CMACD]
+group = "signal"
+operation = "R0 (real) and R1 (imaginary) ← + src1 × src2, as complex numbers"
+[CMACD.traps]
+OVF = "The PSR's V flag is set, and an intermediate result doesn't fit."
+
+[MACTD]
+group = "signal"
+operation = "R0 ← R0 + low words of src1 × src2 + high words of src1 × src2"
+[MACTD.traps]
+OVF = "The PSR's V flag is set, and an intermediate result doesn't fit."

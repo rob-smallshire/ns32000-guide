@@ -79,3 +79,6 @@ body[data-theme="dark"] { --ns-series: #338ced; --ns-series2: #e76624; }
 .ns-execution { fill: var(--ns-series); } .ns-bus { fill: var(--ns-series2); }
 .ns-diagram .ns-small { font-size: 12px; } .ns-diagram .ns-longest { font-weight: 700; }
 .ns-plain { margin-bottom: 1.2rem; }
+.ns-effects-table { width: 100%; }
+.ns-effects-table :is(th, td):first-child { width: 7rem; }
+.ns-effects-table :is(th, td):nth-child(n+3) { white-space: nowrap; width: 7rem; }

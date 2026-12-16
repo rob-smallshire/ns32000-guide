@@ -56,6 +56,9 @@ P, trace pending
 I, interrupt
 : Enables maskable interrupts.
 
+The NS32532, NS32GX32 and NS32GX320 add **V**, in bit 4, which makes integer overflow cause a trap
+{src}`32532DS pdf 39`.
+
 ## Two surprises
 
 ### Arithmetic doesn't set Z or N

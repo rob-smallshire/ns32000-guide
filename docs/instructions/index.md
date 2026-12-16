@@ -6,13 +6,15 @@ choose a condition. So
 `ADDi` covers `ADDB`, `ADDW` and `ADDD`, while `ADDf` covers `ADDF` and `ADDL`. The source comes
 first and the destination last.
 
-Families whose pages are written are links.
+Families whose pages are written are links. For a summary of them all, see
+[Operations, flags and traps](effects.md).
 
 ```{instruction-index}
 ```
 
 ```{toctree}
 :hidden:
+effects
 addi
 divf
 ffsi

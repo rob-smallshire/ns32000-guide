@@ -1,7 +1,7 @@
 """Directives and roles for the guide's technical tables and diagrams.
 
 Directives: instruction, example, flags, timings, sweep, two-limits, operand-costs,
-cost-accuracy, bit-fields, address-sum, instruction-index,
+cost-accuracy, effects-table, bit-fields, address-sum, instruction-index,
 annotated-bibliography. Roles: insn, src, evidence.
 """
 from __future__ import annotations
@@ -39,8 +39,25 @@ PSR_BITS = ("I", "P", "S", "U", "N", "Z", "F", "", "", "L", "T", "C")
 
 
 @cache
-def semantics() -> dict:
+def _semantics_file() -> dict:
     return tomllib.loads((isa.DATA_DIRPATH / "semantics.toml").read_text(encoding="utf-8"))
+
+
+@cache
+def semantics() -> dict:
+    """What each family does, with the shared phrases written out."""
+    phrases = _semantics_file()["_phrases"]
+
+    def spell_out(value):
+        if isinstance(value, dict):
+            return {k: spell_out(v) for k, v in value.items()}
+        return phrases[value[1:]] if value.startswith("@") else value
+
+    return {name: spell_out(meaning) for name, meaning in _semantics_file().items() if not name.startswith("_")}
+
+
+def semantics_groups() -> dict[str, str]:
+    return _semantics_file()["_groups"]
 
 
 @cache
@@ -103,6 +120,14 @@ class GuideDirective(SphinxDirective):
         return out
 
 
+def definition(family: isa.Family) -> str:
+    """Where a family is defined, as the src role takes it. A bare page is in the ISR, or in ISM21
+    for an instruction that came later."""
+    if re.match(r"\w+DS ", family.page):
+        return family.page
+    return f"{'ISR' if family.since == '32016' else 'ISM21'} {family.page}"
+
+
 def family_html(name: str) -> str:
     return "<code>" + "".join(f"<em>{escape(piece)}</em>" if stands_in else escape(piece)
                               for piece, stands_in in isa.placeholders(name)) + "</code>"
@@ -138,18 +163,25 @@ def operand_length(family: isa.Family, operand: isa.Operand) -> str:
 
 
 def flag_strip(flags: dict[str, str]) -> str:
-    unknown = set(flags) - set(PSR_BITS)
+    unknown = set(flags) - set(PSR_BITS) - {"*"}
     if unknown:
         raise ValueError(f"not PSR flags: {sorted(unknown)}")
     head = "".join(f"<th>{name or '–'}</th>" for name in PSR_BITS)
-    cells = "".join(f'<td class="{"ns-changed" if f in flags else ""}">'
-                    f'{"↕" if f in flags else ""}</td>' for f in PSR_BITS)
+    changed = {f for f in PSR_BITS if f and (f in flags or "*" in flags)}
+    cells = "".join(f'<td class="{"ns-changed" if f in changed else ""}">'
+                    f'{"↕" if f in changed else ""}</td>' for f in PSR_BITS)
     strip = (f'<table class="ns-flags"><caption>PSR flags</caption><thead><tr>{head}</tr></thead>'
              f"<tbody><tr>{cells}</tr></tbody></table>")
     if not flags:
         return strip + '<p class="ns-none">No PSR flags change.</p>'
-    return strip + '<dl class="ns-effects">' + "".join(
-        f"<dt>{escape(f)}</dt><dd>{escape(text)}</dd>" for f, text in flags.items()) + "</dl>"
+    return strip + effects(flags)
+
+
+def effects(what: dict[str, str], classes: str = "") -> str:
+    """Each flag, field or trap with its explanation; * stands for all of them."""
+    return f'<dl class="ns-effects {classes}">' + "".join(
+        f"<dt>{'All' if name == '*' else escape(name)}</dt><dd>{escape(text)}</dd>"
+        for name, text in what.items()) + "</dl>"
 
 
 class Instruction(GuideDirective):
@@ -179,21 +211,16 @@ class Instruction(GuideDirective):
             flag_strip(meaning.get("flags", {})),
         ]
         if "fsr" in meaning:
-            html.append('<p class="ns-label">FSR fields</p><dl class="ns-effects">' + "".join(
-                f"<dt>{escape(f)}</dt><dd>{escape(t)}</dd>" for f, t in meaning["fsr"].items()) + "</dl>")
+            html.append('<p class="ns-label">FSR fields</p>' + effects(meaning["fsr"]))
         html.append('<p class="ns-label">Traps</p>' + (
-            '<dl class="ns-effects ns-traps">' + "".join(
-                f"<dt>{escape(t)}</dt><dd>{escape(why)}</dd>" for t, why in meaning["traps"].items()) + "</dl>"
-            if meaning.get("traps") else '<p class="ns-none">None of its own.</p>'))
+            effects(meaning["traps"], "ns-traps") if meaning.get("traps") else '<p class="ns-none">None of its own.</p>'))
         index = addnodes.index(entries=[
             ("single", f"{name} (instruction)", f"insn-{family.slug}", "", None)
             for name in (*family.members, *([] if family.name in family.members else [family.name]))])
         target = nodes.target("", "", ids=[f"insn-{family.slug}"])
         cite = nodes.paragraph()
         cite += nodes.Text("Definition: ")
-        book = "ISR" if family.since == "32016" else None
-        cites, messages = (self.parse_inline(f"{{src}}`{book} {family.page}`") if book
-                           else ([nodes.Text(family.page)], []))
+        cites, messages = self.parse_inline(f"{{src}}`{definition(family)}`")
         cite += cites
         return [index, target, raw(f'<div class="ns-panel">{"".join(html)}</div>'), cite, *messages]
 
@@ -360,6 +387,50 @@ class AddressSum(GuideDirective):
         return [raw(diagrams.address_sum([tuple(t) for t in terms], result, operand))]
 
 
+class EffectsTable(GuideDirective):
+    """Every family with its operation, and the flags, FSR fields and traps it affects."""
+
+    def build(self) -> list[nodes.Node]:
+        families = {f.name: f for f in reversed(isa.families())}        # SETCFG's first row wins
+        out = []
+        for key, heading in semantics_groups().items():
+            section = nodes.section(ids=[f"group-{key}"], names=[heading.lower()])
+            section += nodes.title("", heading)
+            table = nodes.table(classes=["ns-index", "ns-effects-table"])
+            group = nodes.tgroup(cols=4)
+            group += [nodes.colspec(colwidth=w) for w in (14, 54, 16, 16)]
+            head, body = nodes.thead(), nodes.tbody()
+            head += self.row("Family", "Operation", "PSR flags", "Traps")
+            for name, meaning in semantics().items():
+                if meaning["group"] == key:
+                    body += self.row(instruction_link(families[name].name, self.env), meaning["operation"],
+                                     self.letters(meaning.get("flags", {})), self.traps(meaning.get("traps", {})))
+            group += [head, body]
+            table += group
+            section += table
+            out.append(section)
+        return out
+
+    @staticmethod
+    def letters(flags: dict[str, str]) -> str:
+        return "any" if "*" in flags else " ".join(f for f in PSR_BITS if f and f in flags) or "–"
+
+    @staticmethod
+    def traps(traps: dict[str, str]) -> str:
+        return ", ".join(name + ("*" if why.startswith("On the NS32532") else "") for name, why in traps.items()) or "–"
+
+    @staticmethod
+    def row(*cells) -> nodes.row:
+        out = nodes.row()
+        for cell in cells:
+            entry = nodes.entry()
+            paragraph = nodes.paragraph()
+            paragraph += cell if isinstance(cell, nodes.Node) else nodes.Text(cell)
+            entry += paragraph
+            out += entry
+        return out
+
+
 class InstructionIndex(GuideDirective):
     """Every instruction family, linked where its page has been written."""
 
@@ -369,16 +440,7 @@ class InstructionIndex(GuideDirective):
         table += group
         group += [nodes.colspec(colwidth=w) for w in (18, 46, 12, 24)]
 
-        def row(*cells) -> nodes.row:
-            out = nodes.row()
-            for cell in cells:
-                entry = nodes.entry()
-                paragraph = nodes.paragraph()
-                paragraph += cell if isinstance(cell, nodes.Node) else nodes.Text(cell)
-                entry += paragraph
-                out += entry
-            return out
-
+        row = EffectsTable.row
         head = nodes.thead()
         head += row("Family", "Mnemonics", "Format", "First appears in")
         body = nodes.tbody()
@@ -447,7 +509,9 @@ class SourceRole(SphinxRole):
         if key not in sources.entries():
             message = self.inliner.reporter.error(f"no such source: {key}", line=self.lineno)
             return [nodes.Text(self.text)], [message]
-        text = f"{key}{{{'pp.' if ',' in page or ' to ' in page else 'p.'} {page}}}" if page else key
+        pdf, page = page.startswith("pdf "), page.removeprefix("pdf ")     # for a book without printed pages
+        pages = f"{'PDF ' if pdf else ''}{'pp.' if ',' in page or ' to ' in page else 'p.'} {page}"
+        text = f"{key}{{{pages}}}" if page else key
         return CiteRole()("cite:p", f":cite:p:`{text}`", text, self.lineno, self.inliner, {}, [])
 
 
@@ -484,7 +548,7 @@ def write_redirects(app, exception) -> None:
 def setup(app) -> dict:
     for name, directive in {"instruction": Instruction, "example": Example, "flags": Flags, "timings": Timings,
                             "sweep": Sweep, "two-limits": TwoLimits, "operand-costs": OperandCosts,
-                            "cost-accuracy": CostAccuracy,
+                            "cost-accuracy": CostAccuracy, "effects-table": EffectsTable,
                             "bit-fields": BitFields, "address-sum": AddressSum,
                             "instruction-index": InstructionIndex,
                             "annotated-bibliography": AnnotatedBibliography}.items():

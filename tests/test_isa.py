@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 
 from ns32000_guide import isa
-from ns32000_guide.extension import PSR_BITS, examples, semantics
+from ns32000_guide.extension import examples
 
 VECTORS_FILEPATH = Path(__file__).parents[2] / "ns32k-research/docs/spec/test-vectors.tsv"
 
@@ -45,13 +45,6 @@ def test_no_redirect_would_hide_a_family():
     for f in isa.families():
         for name in f.members:
             assert slugs.get(name.lower(), f.name) == f.name
-
-
-def test_semantics_name_real_families_and_flags():
-    names = {f.name for f in isa.families()}
-    for name, meaning in semantics().items():
-        assert name in names
-        assert set(meaning.get("flags", {})) <= set(PSR_BITS) - {""}
 
 
 @pytest.mark.parametrize("source", examples())

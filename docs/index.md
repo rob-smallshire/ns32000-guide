@@ -4,24 +4,24 @@ A guide and reference to National Semiconductor's NS32000 family: the NS32016 an
 the NS32081 floating-point unit, the NS32082 memory management unit, and the computers built
 around them.
 
-:::{admonition} This is a prototype
-:class: note
-Eight pages are written, to settle the design: {insn}`ADDi`, {insn}`MOVi`, {insn}`DIVf`, {insn}`FFSi`,
-[Operations, flags and traps](instructions/effects.md),
-[Register relative](addressing-modes/register-relative.md), the [cost model](timing/cost-model.md) and the
-[Processor Status Register](architecture/processor-status-register.md). Other sections hold
-only a plan of what belongs there.
-:::
-
 ## Where to start
 
 **To write software,** begin with the [guide](guide/index.md), then keep the
 [instructions](instructions/index.md) and [addressing modes](addressing-modes/index.md) to hand.
 
-**To analyse old software,** you'll want [encoding](encoding/index.md),
-[software](software/index.md) and [systems](systems/index.md).
+**To analyse old software,** start with [disassembling an old program](software/disassembling.md), then
+[encoding](encoding/index.md) and [systems](systems/index.md).
 
-**To build an emulator,** start at [emulation](emulation/index.md), then [timing](timing/index.md).
+**To build an emulator,** start at the [checklist](emulation/checklist.md), then [timing](timing/index.md).
+
+**To look something up:**
+
+- [Every instruction](instructions/index.md), and [what each does to the flags](instructions/effects.md)
+- [What the first byte means](encoding/first-byte.md)
+- [How long everything takes](timing/measurements.md)
+- [Words we use](glossary/index.md)
+
+**For the story,** read how it [began](history/origins.md), and what [Acorn learned from it](history/acorn-and-arm.md).
 
 ## How we know
 

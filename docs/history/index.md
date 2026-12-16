@@ -1,13 +1,18 @@
 # History
 
-The family's story, and how it compares with its rivals.
+| Page | Subject |
+|---|---|
+| [Origins](origins.md) | Why National made it, and what went wrong |
+| [The family, year by year](family.md) | From 1979 to 1995 |
+| [Its rivals](rivals.md) | Beside the 68000, 80286, 80386 and ARM |
+| [Acorn and the ARM](acorn-and-arm.md) | What the NS32016 taught its best-known user |
 
-:::{admonition} Not written yet
-:class: note
-Planned for this section:
+The computers that used the family are listed under [Systems](../systems/other-computers.md).
 
-- Origins and ambitions
-- The family, year by year
-- Computers that used it
-- Comparisons with the 68000, 80286, 80386 and ARM
-:::
+```{toctree}
+:hidden:
+origins
+family
+rivals
+acorn-and-arm
+```

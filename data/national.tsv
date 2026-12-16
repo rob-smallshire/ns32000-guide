@@ -61,3 +61,4 @@ MOVZBW	any	2	1	1	0	0	5	0
 MOVZiD	any	2	0	0	1	1	5	0	
 NEGi	any	2	0	0	0	2	5	0	
 NOTi	any	2	0	0	0	2	5	0	
+Scondi	any	1	0	0	0	1	9-10	0	9 if false, 10 if true

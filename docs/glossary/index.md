@@ -3,7 +3,7 @@
 :::{glossary}
 access class
   What an instruction does with an operand: reads it, writes it, reads then writes it, or uses
-  only its address.
+  only its address. See [Access classes](../addressing-modes/access-classes.md).
 
 basic instruction
   The first one to three bytes of an instruction, holding the opcode and the addressing modes.
@@ -18,7 +18,7 @@ clock
 
 displacement
   A signed number stored in an instruction in one, two or four bytes, and usually added to a
-  register to form an address.
+  register to form an address. See [Displacements](../encoding/displacements.md).
 
 double word
   32 bits. A word is 16.

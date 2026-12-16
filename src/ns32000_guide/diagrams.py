@@ -88,11 +88,12 @@ def sweep(points: list[tuple[int | None, float]], national: tuple[float, float],
     """Measured points along an axis, with National's range as a band behind them. A point with
     no place on the axis stands apart at the left, under the label `off_axis`."""
     left, right, top, bottom = 108, 712, 14, 254
-    last = max(x for x, _ in points if x is not None)
+    places = [x for x, _ in points if x is not None]
+    first, last = min(0, *places), max(places)
     ceiling = 20 * (int(max(*(y for _, y in points), national[1])) // 20 + 1)
 
     def across(x: int | None) -> float:
-        return 70 if x is None else left + (right - left) * x / last
+        return 70 if x is None else left + (right - left) * (x - first) / (last - first)
 
     def up(y: float) -> float:
         return bottom - (bottom - top) * y / ceiling
@@ -103,22 +104,29 @@ def sweep(points: list[tuple[int | None, float]], national: tuple[float, float],
                  _text(38, up(y) + 4, str(y), "ns-number", "end")]
     low, high = national
     body += [f'<rect x="44" y="{up(high):g}" width="{right - 36}" height="{up(low) - up(high):g}" class="ns-band"/>',
+             _text((left + right) / 2, up(high) + 18, f"National's estimate, {low:g} to {high:g}", "ns-note")
+             if first < 0 else
              _text(left + 4, up(high) - 6, f"National's estimate, {low:g} to {high:g}", "ns-note", "start")]
-    for x in range(0, last + 1, 4):
+    step = 4 if last - first < 40 else 8
+    for x in range(-(-first // step * step), last + 1, step):
         body.append(_text(across(x), bottom + 18, str(x), "ns-number"))
-    body += [_text(across(None), bottom + 18, off_axis, "ns-number"),
-             _text((left + right) / 2, bottom + 38, x_label, "ns-caption")]
+    if None in (x for x, _ in points):
+        body.append(_text(across(None), bottom + 18, off_axis, "ns-number"))
+    body += [_text((left + right) / 2, bottom + 38, x_label, "ns-caption")]
     for x, y in points:
         where = off_axis if x is None else f"{x_label} {x}"
         body.append(f'<g class="ns-point"><title>{escape(where)}: {y:.1f} clocks</title>'
                     f'<circle cx="{across(x):g}" cy="{up(y):g}" r="10" class="ns-hit"/>'
                     f'<circle cx="{across(x):g}" cy="{up(y):g}" r="4.5" class="ns-dot"/></g>')
     on_axis = sorted((x, y) for x, y in points if x is not None)
-    for (x, y), below in ((on_axis[0], 20), (on_axis[-1], -9)):
+    lowest = min(on_axis, key=lambda point: point[1])
+    for (x, y), below in ((on_axis[0], 20 if on_axis[0] == lowest else -9), (on_axis[-1], -9),
+                          *([(lowest, 20)] if first < 0 else [])):
         body.append(_text(across(x), up(y) + below, f"{y:.0f}", "ns-note"))
     body += [_text(across(None), up(y) - 10, f"{y:.0f}", "ns-note") for x, y in points if x is None]
-    spoken = (f"Measured clocks rise from {on_axis[0][1]:.0f} at {on_axis[0][0]} to {on_axis[-1][1]:.0f} at "
-              f"{on_axis[-1][0]}. National's estimate is {low:g} to {high:g} throughout.")
+    spoken = (f"Measured clocks go from {on_axis[0][1]:.0f} at {on_axis[0][0]}"
+              + (f", down to {lowest[1]:.0f} at {lowest[0]}," if first < 0 else "")
+              + f" to {on_axis[-1][1]:.0f} at {on_axis[-1][0]}. National's estimate is {low:g} to {high:g} throughout.")
     return _svg(730, 300, f"{x_label}: {spoken}", body)
 
 

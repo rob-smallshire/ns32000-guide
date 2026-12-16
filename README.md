@@ -3,7 +3,7 @@
 The source of a website: a guide and reference to National Semiconductor's NS32000 family, for
 people writing software for these machines, studying old programs, or building emulators.
 
-It is a prototype. The integer arithmetic instructions are written, with a few others; the rest of the outline is in place.
+It is a prototype. The addressing modes are written, and the instructions for moving, arithmetic, comparison, logic and shifts; the rest of the outline is in place.
 
 ## Building it
 

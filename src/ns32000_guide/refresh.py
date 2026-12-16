@@ -27,8 +27,14 @@ def _first_set_bit(row: dict) -> int | None:
     return (value & -value).bit_length() - 1 if value else None
 
 
-# Cases to plot point by point: how to find each row's place on the x axis. None is off the axis.
-SWEEPS = {("2", "ffsd"): _first_set_bit}
+def _count(row: dict) -> int:
+    value = int(row["r1"], 16)
+    return value - (1 << 32) if value >> 31 else value
+
+
+# Cases to plot point by point: how to find each row's place on the x axis, and which places are
+# allowed. None is off the axis.
+SWEEPS = {("2", "ffsd"): (_first_set_bit, [None, *range(32)]), ("2", "ashd"): (_count, range(-31, 32))}
 
 
 def example_sources(docs_dirpath: Path = DOCS_DIRPATH) -> list[str]:
@@ -58,7 +64,7 @@ def timing_rows(results_dirpath: Path) -> tuple[list[dict], list[dict]]:
             key = row["probe"], row["case"]
             unroll[key] = int(row["unroll"])
             if key in SWEEPS:
-                places[key].append(SWEEPS[key](row))
+                places[key].append(SWEEPS[key][0](row))
 
     def mean(key: tuple, column: int) -> float:
         return sum(r[column] for r in loops[key]) / len(loops[key])
@@ -72,7 +78,8 @@ def timing_rows(results_dirpath: Path) -> tuple[list[dict], list[dict]]:
         net = [[(r[column] - mean(base, column)) / unroll[probe, name] for r in rows] for column in (0, 1)]
         points += [{"probe": probe, "case": name, "x": "" if x is None else x,
                     "measured": f"{measured:.2f}", "model": f"{model:.2f}"}
-                   for x, measured, model in zip(places.get((probe, name), []), *net)]
+                   for x, measured, model in zip(places.get((probe, name), []), *net)
+                   if x in SWEEPS[probe, name][1]]
         out.append({"probe": probe, "case": name, "body": "; ".join(case["body"].split("\n")),
                     "baseline": case["baseline"], "rows": len(rows),
                     "measured_min": f"{min(net[0]):.2f}", "measured_max": f"{max(net[0]):.2f}",

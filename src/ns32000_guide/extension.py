@@ -145,6 +145,11 @@ def family_note(family: isa.Family) -> str:
     names = [f"<code>{escape(name)}</code>" for name in family.members]
     if len(names) < 2:
         return ""
+    if "cond" in family.suffixes:
+        length = ", and <code><em>i</em></code> for a length" if "i=" in family.suffixes else ""
+        return (f'<p class="ns-family">{family_html(family.name)} names a family of instructions: '
+                f"<code><em>cond</em></code> stands for one of the conditions below{length}. "
+                f"<code>{names[0]}</code> is one.</p>")
     letters = " and ".join(f"<code><em>{part.split('=')[0]}</em></code>" for part in family.suffixes.split())
     return (f'<p class="ns-family">{family_html(family.name)} names a family of instructions: {letters} '
             f"stands for a length. In a program, write {', '.join(names[:-1])} or {names[-1]}.</p>")
@@ -189,7 +194,7 @@ class Instruction(GuideDirective):
     def build(self) -> list[nodes.Node]:
         family = isa.family(self.arguments[0])
         meaning = semantics()[family.name]
-        forms = "".join(
+        forms = self.conditions(family) if "cond" in family.suffixes else "".join(
             f"<tr><td><code>{escape(name)} {', '.join(family.operand_names)}</code></td>"
             f"<td>{', '.join(LENGTHS[v] for v in chosen.values()) or '–'}</td></tr>"
             for name, chosen in family.members.items())
@@ -201,9 +206,12 @@ class Instruction(GuideDirective):
         html = [
             f'<p class="ns-operation"><code>{escape(meaning["operation"])}</code></p>',
             family_note(family),
-            '<div class="ns-tables"><table><thead><tr><th>Syntax</th><th>Operation length</th></tr></thead>'
+            '<div class="ns-tables"><table><thead><tr><th>Syntax</th>'
+            f'<th>{"Condition" if "cond" in family.suffixes else "Operation length"}</th></tr></thead>'
             f"<tbody>{forms}</tbody></table>",
-            "<table><thead><tr><th>Operand</th><th>Kind</th><th>Access</th><th>Length</th></tr></thead>"
+            "<table><thead><tr><th>Operand</th><th>Kind</th>"
+            f'<th><a href="{links.SCHEME}addressing-modes/access-classes">Access</a></th>'
+            "<th>Length</th></tr></thead>"
             f"<tbody>{operands}</tbody></table></div>",
             f'<p class="ns-label">Encoding: format {family.format}, {family.width // 8}-byte basic instruction</p>',
             diagrams.encoding(family),
@@ -221,6 +229,17 @@ class Instruction(GuideDirective):
         cites, messages = self.parse_inline(f"{{src}}`{definition(family)}`")
         cite += cites
         return [index, raw(f'<div class="ns-panel" id="insn-{family.slug}">{"".join(html)}</div>'), cite, *messages]
+
+
+    @staticmethod
+    def conditions(family: isa.Family) -> str:
+        """A row for each condition, with the mnemonics that test it."""
+        rows = ""
+        for condition, (meaning, test) in isa.CONDITIONS.items():
+            names = ", ".join(name for name, chosen in family.members.items() if chosen["cond"] == condition)
+            rows += (f"<tr><td><code>{names} {', '.join(family.operand_names)}</code></td>"
+                     f"<td>{meaning} <small>({test})</small></td></tr>")
+        return rows
 
 
 class Example(GuideDirective):
@@ -474,7 +493,7 @@ class InstructionIndex(GuideDirective):
             if family.name not in seen:
                 seen.add(family.name)
                 body += row(written_link(family.name, self.env),
-                            ", ".join(family.members), family.format,
+                            "one for each condition" if "cond" in family.suffixes else ", ".join(family.members), family.format,
                             f"NS{family.since}")
         group += [head, body]
         return [table]

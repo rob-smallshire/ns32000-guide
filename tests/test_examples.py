@@ -1,6 +1,6 @@
 """The values shown in examples, and the programs in the guide, worked out by running them.
 
-The little machine here covers integer arithmetic, between any operands that an example names.
+The little machine here covers integer arithmetic, logic, shifts and moves, between any operands that an example names.
 """
 import re
 from pathlib import Path
@@ -11,12 +11,19 @@ from ns32000_guide import isa
 
 DOCS_DIRPATH = Path(__file__).parents[1] / "docs"
 EXAMPLE = re.compile(r"^```\{example\} (.+?)\n(.*?)^```$", re.MULTILINE | re.DOTALL)
-BRANCHES = {"EQ": "z", "NE": "not z", "GT": "n", "LE": "not n", "HI": "l", "LS": "not l"}
+CONDITIONS = {"EQ": "z", "NE": "not z", "GT": "n", "LE": "not n", "HI": "l", "LS": "not l", "CS": "c", "CC": "not c",
+              "FS": "f", "FC": "not f", "LO": "not z and not l", "HS": "z or l", "LT": "not z and not n", "GE": "z or n"}
+BITWISE = {"ANDi": lambda a, b: a & b, "ORi": lambda a, b: a | b, "XORi": lambda a, b: a ^ b, "BICi": lambda a, b: b & ~a}
+COPIES = {"MOVi": lambda a: a, "MOVQi": lambda a: a, "COMi": lambda a: ~a, "NOTi": lambda a: a ^ 1}
 
 
 def signed(value: int, size: int) -> int:
     value &= (1 << 8 * size) - 1
     return value - (1 << 8 * size) if value >> 8 * size - 1 else value
+
+
+def holds(condition: str, flags: dict[str, int]) -> bool:
+    return bool(eval(CONDITIONS[condition], {k.lower(): v for k, v in flags.items()}))
 
 
 class Machine:
@@ -39,10 +46,31 @@ class Machine:
     def run(self, source: str) -> None:
         mnemonic, rest = source.split(None, 1)
         family, size = isa.family(mnemonic), isa.INTEGER_LENGTHS.get(mnemonic[-1])
-        name, (src, dest) = family.name, [t.strip() for t in rest.split(",")]
-        a, flags = self.read(src, size), self.flags
-        if name in ("MOVi", "MOVQi"):
-            return self.write(dest, size, a)
+        name, flags = family.name, self.flags
+        if name == "Scondi":
+            return self.write(rest.strip(), size, holds(mnemonic[1:-1], flags))
+        src, dest = (t.strip() for t in rest.split(","))
+        if name == "ADDR":
+            parts = re.fullmatch(r"(?:@(\d+)|(-?\d+)\((\w+)\))", src)
+            if not parts:
+                raise NotImplementedError(src)
+            return self.write(dest, 4, int(parts[1]) if parts[1] else int(parts[2]) + self.places[parts[3]])
+        if name[:4] in ("MOVX", "MOVZ"):
+            length = isa.INTEGER_LENGTHS[mnemonic[-2]]
+            value = self.read(src, length)
+            return self.write(dest, size, signed(value, length) if name[3] == "X" else value)
+        if name in ("ASHi", "LSHi", "ROTi"):
+            bits, count, value = 8 * size, signed(self.read(src, 1), 1), self.read(dest, size)
+            assert abs(count) < bits, "National doesn't define this count"
+            if name == "ROTi":
+                return self.write(dest, size, value << count % bits | value >> (bits - count % bits))
+            value = signed(value, size) if name == "ASHi" else value
+            return self.write(dest, size, value << count if count > 0 else value >> -count)
+        a = self.read(src, size)
+        if name in COPIES:
+            return self.write(dest, size, COPIES[name](a))
+        if name in BITWISE:
+            return self.write(dest, size, BITWISE[name](a, self.read(dest, size)))
         if name in ("NEGi", "ABSi"):
             b, carry = 0, 0
             if name == "ABSi":
@@ -75,9 +103,6 @@ class Machine:
             return self.write(high, size, product >> 8 * size)
         elif name in ("QUOi", "REMi", "DIVi", "MODi"):
             return self.write(dest, size, divide(name, signed(b, size), signed(a, size)))
-        elif name == "ASHi":
-            count = signed(a, 1)
-            return self.write(dest, size, signed(b, size) << count if count > 0 else signed(b, size) >> -count)
         else:
             raise NotImplementedError(name)
         flags["F"] = int(exact != signed(exact, size))
@@ -115,7 +140,7 @@ def execute(lines: list[str], machine: Machine) -> str:
         if mnemonic == "BR":
             target = rest
         elif mnemonic[0] == "B":
-            if eval(BRANCHES[mnemonic[1:]], {k.lower(): v for k, v in machine.flags.items()}):
+            if holds(mnemonic[1:], machine.flags):
                 target = rest
         elif mnemonic == "ACBD":
             step, count, label = (t.strip() for t in rest.split(","))
@@ -150,7 +175,7 @@ def test_the_values_in_an_example(source, body):
     try:
         machine.run(source)
     except (NotImplementedError, TypeError):
-        pytest.skip("not integer arithmetic")
+        pytest.skip("not covered")
     for name, _, after in rows:
         if name in machine.flags:
             assert machine.flags[name] == int(after), name
@@ -218,6 +243,19 @@ def test_division_programs(value):
     machine = Machine(R0=value & 0xFFFFFFFF, R1=3)
     execute(program(page, "QUOD"), machine)
     assert [signed(machine.places[r], 4) for r in ("R2", "R0")] == [divide(n, value, 3) for n in ("QUOi", "REMi")]
+
+
+def test_reversing_the_bytes_of_a_double_word():
+    machine = Machine(R0=0x12345678)
+    execute(program("instructions/roti.md", "ROTD"), machine)
+    assert machine.places["R0"] == 0x78563412
+
+
+def test_a_condition_without_branching():
+    for r0, r1, r2, r3 in ((2, 1, 5, 5), (1, 2, 5, 5), (2, 1, 5, 6)):
+        machine = Machine(R0=r0, R1=r1, R2=r2, R3=r3)
+        execute(program("instructions/scondi.md", "SGTB"), machine)
+        assert machine.places["R4"] == (r0 > r1 and r2 == r3)
 
 
 def test_every_program_assembles():

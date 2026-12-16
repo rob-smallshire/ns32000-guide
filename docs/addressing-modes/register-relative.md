@@ -6,7 +6,7 @@ into the structure that R3 points to.
 
 ```{address-sum}
 R3 | H'00012000
-displacement | + 8
+displacement | 8
 address | H'00012008
 operand | operand
 ```
@@ -17,16 +17,8 @@ There is no separate register-indirect mode. To use a register's address as it s
 ## Encoding
 
 The mode field is `01` followed by the register number, so R3 is `01011`. The displacement comes
-after the {term}`basic instruction` and any index bytes. The assembler picks the shortest form that
-holds the value {src}`ISR 4-9`:
-
-| Displacement | Bytes | First byte |
-|---|---|---|
-| -64 to 63 | 1 | `0xxxxxxx` |
-| -8192 to 8191 | 2 | `10xxxxxx` |
-| Beyond that | 4 | `11xxxxxx` |
-
-The displacement is stored with its **most significant byte first**, the opposite of data in memory.
+after the {term}`basic instruction` and any index bytes. It takes one byte from -64 to 63, two from -8192 to
+8191, and four beyond that. See [Displacements](../encoding/displacements.md).
 
 ```{example} MOVD 8(R3), R0
 The displacement fits in one byte.
@@ -57,7 +49,11 @@ The [cost model](../timing/cost-model.md) compares this mode with the others.
 - **Keep the busiest fields near the pointer.** Within 63 bytes, each access is as small as it
   can be. A pointer set 64 bytes into a structure reaches 128 bytes with one-byte displacements.
 - **For a table at a fixed address,** swap the roles: in `H'2000(R1)` the table's address is the
-  displacement and R1 holds a byte offset. Scaled indexing does the same for larger elements without
+  displacement and R1 holds a byte offset. [Scaled indexing](scaled-index.md) does the same for larger elements without
   changing the register.
 - **The register holds an address, so all 32 bits matter,** although the NS32016 has only 24
   address lines. Programs that keep other data in the top byte will fail on an NS32332 or NS32532.
+
+## See also
+
+[Memory space](memory-space.md), [memory relative](memory-relative.md), [scaled index](scaled-index.md)

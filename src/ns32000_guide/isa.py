@@ -10,7 +10,14 @@ from pathlib import Path
 DATA_DIRPATH = Path(__file__).resolve().parents[2] / "data"
 INTEGER_LENGTHS = {"B": 1, "W": 2, "D": 4}
 FLOAT_LENGTHS = {"F": 4, "L": 8}
-CONDITIONS = ("EQ", "NE", "CS", "CC", "HI", "LS", "GT", "LE", "FS", "FC", "LO", "HS", "LT", "GE")
+CONDITIONS = {          # after a comparison of src1 with src2, and the flags tested: ISR 5-140
+    "EQ": ("equal", "Z = 1"), "NE": ("not equal", "Z = 0"),
+    "GT": ("greater, signed", "N = 1"), "LE": ("less or equal, signed", "N = 0"),
+    "LT": ("less, signed", "Z = 0 and N = 0"), "GE": ("greater or equal, signed", "Z = 1 or N = 1"),
+    "HI": ("higher, unsigned", "L = 1"), "LS": ("lower or the same, unsigned", "L = 0"),
+    "LO": ("lower, unsigned", "Z = 0 and L = 0"), "HS": ("higher or the same, unsigned", "Z = 1 or L = 1"),
+    "CS": ("carry set", "C = 1"), "CC": ("carry clear", "C = 0"),
+    "FS": ("flag set", "F = 1"), "FC": ("flag clear", "F = 0")}
 
 
 @dataclass(frozen=True)

@@ -15,7 +15,13 @@ sum keeps its top byte on a processor with 24-bit addresses. A test would multip
 
 ## Instructions we haven't timed
 
-`ADDQi`, `ADDCi`, `SUBi`, `SUBCi`, `NEGi` and `ABSi`, among others. Their pages give National's figures.
+Among those whose pages are written:
+
+- arithmetic: `ADDQi`, `ADDCi`, `SUBi`, `SUBCi`, `NEGi`, `ABSi`
+- logic: `ORi`, `XORi`, `BICi`, `COMi`, `NOTi`, `Scondi`
+- others: `CMPQi`, `MOVXBW`, `MOVZBW`
+
+Their pages give National's figures.
 
 :::{admonition} Not written yet
 :class: note

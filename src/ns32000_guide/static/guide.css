@@ -33,10 +33,10 @@ body[data-theme="dark"] {
 .ns-operation code { font-size: 1.15rem; background: none; border: 0; padding: 0; }
 .ns-tables { display: flex; flex-wrap: wrap; gap: 1rem 2rem; }
 .ns-label, .ns-flags caption { font-weight: 600; text-align: left; margin: 1rem 0 .2rem; }
-.ns-panel table, .ns-example table, .ns-timings { border-collapse: collapse; font-size: .9rem; }
-.ns-panel th, .ns-panel td, .ns-example th, .ns-example td, .ns-timings th, .ns-timings td {
+.ns-panel table, .ns-example table, .ns-timings, .ns-plain { border-collapse: collapse; font-size: .9rem; }
+.ns-panel th, .ns-panel td, .ns-example th, .ns-example td, .ns-timings th, .ns-timings td, .ns-plain th, .ns-plain td {
   border: 1px solid var(--color-background-border); padding: .3rem .65rem; text-align: left; }
-.ns-panel th, .ns-example th, .ns-timings th { background: var(--color-background-secondary); }
+.ns-panel th, .ns-example th, .ns-timings th, .ns-plain th { background: var(--color-background-secondary); }
 .ns-timings td:first-child code { white-space: nowrap; }
 .ns-timings th { vertical-align: bottom; } .ns-scroll { overflow-x: auto; }
 .ns-timings td:nth-child(n+3) { font-variant-numeric: tabular-nums; }
@@ -65,9 +65,9 @@ body[data-theme="dark"] .ns-evidence { filter: brightness(1.5); }
 @media (prefers-color-scheme: dark) { body:not([data-theme="light"]) .ns-evidence { filter: brightness(1.5); } }
 
 /* Plots: one measured series, in blue, against a neutral band. */
-body { --ns-series: #257de0; --ns-surface: var(--color-background-primary); }
-body[data-theme="dark"] { --ns-series: #338ced; }
-@media (prefers-color-scheme: dark) { body:not([data-theme="light"]) { --ns-series: #338ced; } }
+body { --ns-series: #257de0; --ns-series2: #f47230; --ns-surface: var(--color-background-primary); }
+body[data-theme="dark"] { --ns-series: #338ced; --ns-series2: #e76624; }
+@media (prefers-color-scheme: dark) { body:not([data-theme="light"]) { --ns-series: #338ced; --ns-series2: #e76624; } }
 .ns-grid { stroke: var(--color-background-border); stroke-width: 1; }
 .ns-band { fill: var(--ns-line); fill-opacity: .35; }
 .ns-dot { fill: var(--ns-series); stroke: var(--ns-surface); stroke-width: 1.5; }
@@ -76,3 +76,6 @@ body[data-theme="dark"] { --ns-series: #338ced; }
 .ns-data { margin: 0 0 1.2rem; font-size: .9rem; } .ns-data summary { cursor: pointer; }
 .ns-data table { border-collapse: collapse; margin-top: .5rem; }
 .ns-data th, .ns-data td { border: 1px solid var(--color-background-border); padding: .15rem .65rem; text-align: left; }
+.ns-execution { fill: var(--ns-series); } .ns-bus { fill: var(--ns-series2); }
+.ns-diagram .ns-small { font-size: 12px; } .ns-diagram .ns-longest { font-weight: 700; }
+.ns-plain { margin-bottom: 1.2rem; }

@@ -1,6 +1,6 @@
 """Bring the guide's data up to date from the projects beside it.
 
-Run by tools/refresh.sh, which makes panasm importable. The site itself builds from the
+Run by tools/refresh.sh, which makes panasm and ns32k-probe importable. The site itself builds from the
 results, so it needs none of this.
 """
 from __future__ import annotations
@@ -14,6 +14,7 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
+from ns32000_guide import cost
 from ns32000_guide.isa import DATA_DIRPATH
 
 DOCS_DIRPATH = DATA_DIRPATH.parent / "docs"
@@ -98,9 +99,13 @@ def main(projects_dirpath: Path) -> None:
     shutil.copyfile(research / "docs/spec/instructions.tsv", DATA_DIRPATH / "instructions.tsv")
     assembled = {source: assemble(source) for source in example_sources()}
     (DATA_DIRPATH / "examples.json").write_text(json.dumps(assembled, indent=2) + "\n", encoding="utf-8")
-    rows, points = timing_rows(next((probe / "results").glob("*-cruxinc")))
+    results_dirpath = next((probe / "results").glob("*-cruxinc"))
+    rows, points = timing_rows(results_dirpath)
     _write_table("timings.tsv", rows)
     _write_table("sweeps.tsv", points)
+    from ns32k_probe.timing.timings import TIMINGS
+    (DATA_DIRPATH / "cost-model.json").write_text(json.dumps(
+        {"clocks": TIMINGS, "accuracy": cost.check(results_dirpath)}, indent=2) + "\n", encoding="utf-8")
     (DATA_DIRPATH / "origins.json").write_text(json.dumps(
         {p.name: _commit(p) for p in (research, probe, panasm)}, indent=2) + "\n", encoding="utf-8")
     print(f"{len(assembled)} examples assembled, {len(rows)} timed cases")

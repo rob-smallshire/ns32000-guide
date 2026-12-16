@@ -58,13 +58,17 @@ To add 64-bit integers, add the low halves with `ADDD`, then the high halves and
 3 mi-addd-to-o | ADDD R1, 5(R3) | To memory, odd address | 32
 ```
 
-**Reading the figures.** Times are in clocks, for one instruction in a long run of the same
-instruction {src}`PROBE`.
-- *Chip alone* is our model's figure for an NS32016 with no wait states, no MMU and no memory
-  {term}`refresh`. Start from this one.
-- *On the test board* is what we measured. That board's refresh adds up to about 4%.
-- *National's estimate* comes from the formulas in {src}`ISR B-1 to B-5`, which leave out the time
-  taken to fetch instructions.
+[How to read these figures](../timing/index.md#reading-the-timing-tables)
+
+### Cost model
+
+Use the [shared model](../timing/cost-model.md), with these clocks for the operation {evidence}`modelled`:
+
+| Source | Destination | Clocks |
+|---|---|---|
+| Register or immediate | Register | 0 |
+| Memory | Register | 3 |
+| Register | Memory | 2 |
 
 **Why an immediate double word is slow.** Every two bytes of instruction take one
 {term}`bus cycle`, or four clocks, to fetch. `ADDD H'12345678, R0` is six bytes long, so it can't

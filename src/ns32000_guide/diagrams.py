@@ -120,3 +120,28 @@ def sweep(points: list[tuple[int | None, float]], national: tuple[float, float],
     spoken = (f"Measured clocks rise from {on_axis[0][1]:.0f} at {on_axis[0][0]} to {on_axis[-1][1]:.0f} at "
               f"{on_axis[-1][0]}. National's estimate is {low:g} to {high:g} throughout.")
     return _svg(730, 300, f"{x_label}: {spoken}", body)
+
+
+def two_limits(rows: list[tuple[str, int, int]]) -> str:
+    """Pairs of bars, execution above bus time. The longer, which sets the pace, has its value in bold."""
+    left, right, pitch, bar, top = 210, 690, 50, 14, 34
+    ceiling = max(max(a, b) for _, a, b in rows)
+    scale = (right - left) / ceiling
+    body = [f'<rect x="{left}" y="6" width="12" height="12" rx="2" class="ns-execution"/>',
+            _text(left + 18, 16, "Execution", "ns-note", "start"),
+            f'<rect x="{left + 100}" y="6" width="12" height="12" rx="2" class="ns-bus"/>',
+            _text(left + 118, 16, "Bus", "ns-note", "start")]
+    for n, (name, execution, bus) in enumerate(rows):
+        y = top + n * pitch
+        body.append(_text(left - 12, y + bar + 5, name, "ns-bits ns-small", "end"))
+        for k, (kind, clocks) in enumerate((("execution", execution), ("bus", bus))):
+            at, width = y + k * (bar + 2), clocks * scale
+            longest = clocks == max(execution, bus)
+            body += [f'<path d="M{left} {at} h{width - 4:g} a4 4 0 0 1 4 4 v{bar - 8} a4 4 0 0 1 -4 4 H{left} z" '
+                     f'class="ns-{kind}"><title>{escape(name)}: {kind} {clocks} clocks</title></path>',
+                     _text(left + width + 8, at + 11, str(clocks), "ns-note ns-longest" if longest else "ns-note",
+                           "start")]
+    height = top + len(rows) * pitch - 12
+    body.append(f'<line x1="{left}" x2="{left}" y1="{top - 4}" y2="{height}" class="ns-tick"/>')
+    spoken = "; ".join(f"{name}: execution {a}, bus {b}" for name, a, b in rows)
+    return _svg(730, height + 4, f"Clocks for execution and for the bus. {spoken}", body)

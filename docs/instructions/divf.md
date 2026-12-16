@@ -35,13 +35,28 @@ Divide the double in F2 and F3 by a local variable.
 3 ml-divl-a | DIVL 8(R3), F0 | Divisor in memory, even address | 142
 ```
 
-[How to read these figures](addi.md#timing) is explained with `ADDi`.
+[How to read these figures](../timing/index.md#reading-the-timing-tables)
 
-- **The time depends on the numbers.** A quotient below 1 takes about 2 clocks more than one of 1 or above
-  {evidence}`measured`. Zero divided by anything else takes only about 32.
+### Cost model
+
+Start from the time between registers {evidence}`modelled`:
+
+| | `DIVF` | `DIVL` |
+|---|---|---|
+| Between registers | 79 | 114 |
+| The dividend's fraction is smaller than the divisor's | + 2 | + 2 |
+| The divisor is in memory, besides the [operand's own cost](../timing/cost-model.md#operands) | + 6 | + 13 |
+
+Between two numbers from 1 to 2, the dividend's fraction is the smaller when the quotient is below 1.
+
+The CPU waits for the whole of that time. It doesn't run other instructions while the FPU divides
+{evidence}`measured`.
+
+### What the model leaves out
+
+- **Zero is quick.** Zero divided by anything else takes only about 32 clocks {evidence}`measured`.
 - **Some divisions take 6 clocks longer than others,** depending on the operands' bits. We haven't found
   the rule {evidence}`measured`. The model doesn't include this step, so it can be about 5% out.
-- **The CPU waits.** It doesn't run other instructions while the FPU divides {evidence}`measured`.
 
 ## Uses and pitfalls
 

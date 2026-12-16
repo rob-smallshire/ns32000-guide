@@ -48,8 +48,9 @@ and whether the operand is at an even address.
 3 m-rel1 | MOVD 1(R3), R0 | Odd, 1-byte displacement | 19
 ```
 
-Times are in clocks. [How to read these figures](../instructions/addi.md#timing) is explained with
-`ADDi`. `0:W(R3)` is how our assembler, panasm, is told to use a two-byte displacement.
+[How to read these figures](../timing/index.md#reading-the-timing-tables). `0:W(R3)` is how our assembler, panasm, is told to use a two-byte displacement.
+
+The [cost model](../timing/cost-model.md) compares this mode with the others.
 
 ## Using it
 

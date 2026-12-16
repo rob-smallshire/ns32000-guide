@@ -48,7 +48,18 @@ Push a register. `MOVD TOS, R0` pops it again.
 3 m-mm0 | MOVD 0(R3), 8(R3) | Memory to memory, both even | 25
 ```
 
-[How to read these figures](addi.md#timing) is explained with `ADDi`.
+[How to read these figures](../timing/index.md#reading-the-timing-tables)
+
+### Cost model
+
+Use the [shared model](../timing/cost-model.md), with these clocks for the operation {evidence}`modelled`:
+
+| Source | Destination | Clocks |
+|---|---|---|
+| Register or immediate | Register | -1 |
+| Memory | Register | 1 |
+| Register | Memory | 5 |
+| Memory | Memory | 3 |
 
 The test ran many moves in a row, so each had to wait for its own two bytes to be fetched. That is why
 a register move takes 4 clocks rather than National's 3.

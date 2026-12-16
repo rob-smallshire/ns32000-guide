@@ -1,6 +1,7 @@
 """Directives and roles for the guide's technical tables and diagrams.
 
-Directives: instruction, example, flags, timings, sweep, bit-fields, address-sum, instruction-index,
+Directives: instruction, example, flags, timings, sweep, two-limits, operand-costs,
+cost-accuracy, bit-fields, address-sum, instruction-index,
 annotated-bibliography. Roles: insn, src, evidence.
 """
 from __future__ import annotations
@@ -20,7 +21,7 @@ from sphinx.util import logging
 from sphinx.util.docutils import SphinxDirective, SphinxRole
 from sphinxcontrib.bibtex.roles import CiteRole
 
-from ns32000_guide import diagrams, isa, sources
+from ns32000_guide import cost, diagrams, isa, sources
 
 logger = logging.getLogger(__name__)
 
@@ -51,6 +52,11 @@ def examples() -> dict:
 def timings() -> dict:
     with open(isa.DATA_DIRPATH / "timings.tsv", encoding="utf-8", newline="") as f:
         return {(r["probe"], r["case"]): r for r in csv.DictReader(f, delimiter="\t")}
+
+
+@cache
+def cost_model() -> dict:
+    return json.loads((isa.DATA_DIRPATH / "cost-model.json").read_text(encoding="utf-8"))
 
 
 @cache
@@ -279,6 +285,58 @@ class Sweep(GuideDirective):
                     f"<th>{escape(x_label)}</th><th>Clocks</th></tr></thead><tbody>{rows}</tbody></table></details>")]
 
 
+def plain_table(head: list[str], rows: list[list[str]]) -> nodes.raw:
+    """A table whose cells are HTML already."""
+    cells = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in row) + "</tr>" for row in rows)
+    return raw('<div class="ns-scroll"><table class="ns-plain"><thead><tr>' + "".join(f"<th>{h}</th>" for h in head)
+               + f"</tr></thead><tbody>{cells}</tbody></table></div>")
+
+
+class TwoLimits(GuideDirective):
+    """Execution and bus time side by side. Content: instruction | execution | bus."""
+    has_content = True
+
+    def build(self) -> list[nodes.Node]:
+        return [raw(diagrams.two_limits([(name, int(a), int(b)) for name, a, b in self.rows(3)]))]
+
+
+class OperandCosts(GuideDirective):
+    """What operands add to execution time: `address` by mode, or `transfer` by size."""
+    required_arguments = 1
+
+    def build(self) -> list[nodes.Node]:
+        if self.arguments[0] == "transfer":
+            return [plain_table(["Data moved", "Even address", "Odd address"], [
+                [name, str(cost.transfer_clocks(size, False)), str(cost.transfer_clocks(size, True))]
+                for name, size in (("Byte", 1), ("Word", 2), ("Double word, or a single-precision number", 4),
+                                   ("Double-precision number", 8))])]
+        c = cost.address_clocks(cost_model()["clocks"])
+        rows = [("Register", "<code>R3</code>", c["register"]),
+                ("Immediate byte or word", "<code>5</code>", c["immediate"]),
+                ("Immediate double word", "<code>H'12345678</code>", c["immediate.4"]),
+                ("Register relative, memory space or absolute", "<code>8(R3)</code>, <code>8(FP)</code>, "
+                 "<code>@H'2000</code>", c["displacement"]),
+                ("Memory relative", "<code>4(8(FP))</code>", c["memory_relative"]),
+                ("External", "<code>EXT(2)+4</code>", c["external"]),
+                ("Top of stack, popped", "<code>TOS</code>", c["tos.read"]),
+                ("Top of stack, pushed", "<code>TOS</code>", c["tos.write"]),
+                ("Each 4-byte displacement", "", f"+ {c['displacement.4']}"),
+                ("Scaled index, by B, W, D or Q", "<code>…[R1:D]</code>",
+                 "+ " + ", ".join(str(c[f"index.{n}"]) for n in (1, 2, 4, 8)))]
+        return [plain_table(["Addressing mode", "Example", "Clocks"], [[a, b, str(n)] for a, b, n in rows])]
+
+
+class CostAccuracy(GuideDirective):
+    """How close the cost model and the full model come to the measurements."""
+
+    def build(self) -> list[nodes.Node]:
+        accuracy = cost_model()["accuracy"]
+        rows = [[name, f"{a['mean']}%", f"{a['median']}%", f"{a['within_5']}%", f"{a['worst']}%"]
+                for name, a in (("This cost model", accuracy["rule"]), ("Full timing model", accuracy["full"]))]
+        return [plain_table([f"Against {accuracy['loops']:,} measured loops", "Mean error", "Median error",
+                             "Loops within 5%", "Worst error"], rows)]
+
+
 class BitFields(GuideDirective):
     """A register's layout. Content, most significant first: name | width | role. The role is
     one of operand0 to operand3, size, literal or reserved."""
@@ -425,7 +483,8 @@ def write_redirects(app, exception) -> None:
 
 def setup(app) -> dict:
     for name, directive in {"instruction": Instruction, "example": Example, "flags": Flags, "timings": Timings,
-                            "sweep": Sweep,
+                            "sweep": Sweep, "two-limits": TwoLimits, "operand-costs": OperandCosts,
+                            "cost-accuracy": CostAccuracy,
                             "bit-fields": BitFields, "address-sum": AddressSum,
                             "instruction-index": InstructionIndex,
                             "annotated-bibliography": AnnotatedBibliography}.items():

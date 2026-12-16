@@ -2,12 +2,41 @@
 
 How long instructions take, and why.
 
+| Page | Subject |
+|---|---|
+| [Cost model](cost-model.md) | Work out the time of any instruction sequence by hand |
+
+National's manual lists times for every instruction, but leaves out the time taken to fetch them
+{src}`ISR B-1`. So we measured some 1,900 loops on real hardware {src}`PROBE`, and built models from
+the results.
+
+## Reading the timing tables
+
+Each instruction's page has a table of times. They are in {term}`clocks <clock>`, for one instruction in a long
+run of the same instruction, and give three figures:
+
+Chip alone {evidence}`modelled`
+: What our full timing model gives for an NS32016 with no wait states, no MMU and no memory {term}`refresh`.
+  Start from this one.
+
+On the test board {evidence}`measured`
+: What we measured, on one NS32016 Rev. K and one NS32081 Rev. D. That board's refresh adds up to about 4%.
+
+National's estimate {evidence}`documented`
+: What the formulas in {src}`ISR B-1 to B-12` give, with no MMU.
+
+Fractions appear because the figures are averages over many repetitions.
+
 :::{admonition} Not written yet
 :class: note
 Planned for this section:
 
-- Where the time goes: fetching, the queue and the bus
-- Measured timings
-- The timing model
-- Adapting the figures to another board
+- All the measured timings in one table
+- The full timing model, step by step
+- Adapting the figures to a particular board
 :::
+
+```{toctree}
+:hidden:
+cost-model
+```

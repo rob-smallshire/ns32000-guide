@@ -12,6 +12,10 @@ bus cycle
   One transfer on the NS32016's bus, of one or two bytes. It takes four clocks without wait
   states.
 
+clock
+  One cycle of the processor's clock, the unit for every time in this guide. At 6 MHz it lasts
+  167 nanoseconds.
+
 displacement
   A signed number stored in an instruction in one, two or four bytes, and usually added to a
   register to form an address.

@@ -3,7 +3,7 @@
 The source of a website: a guide and reference to National Semiconductor's NS32000 family, for
 people writing software for these machines, studying old programs, or building emulators.
 
-It is a prototype. Six pages are written; the rest of the outline is in place.
+It is a prototype. Seven pages are written; the rest of the outline is in place.
 
 ## Building it
 
@@ -27,6 +27,7 @@ Then open <http://localhost:8000/>. Run the tests with `uv run pytest`.
 | `examples.json` | The bytes of every example, from panasm | `tools/refresh.sh` |
 | `timings.tsv` | Measured and modelled times, from ns32k-probe | `tools/refresh.sh` |
 | `sweeps.tsv` | Single measurements, for plotting | `tools/refresh.sh` |
+| `cost-model.json` | The model's internal clocks, and how accurate the cost model is | `tools/refresh.sh` |
 | `origins.json` | The commits those came from | `tools/refresh.sh` |
 
 After adding or changing an `example`, run `tools/refresh.sh`. It needs `ns32k-research`,
@@ -40,6 +41,8 @@ After adding or changing an `example`, run `tools/refresh.sh`. It needs `ns32k-r
 | ```` ```{example} ADDB R0, R1 ```` | An instruction with its bytes taken apart; `:values:` adds before and after |
 | ```` ```{timings} ```` | Rows of `probe case \| instruction \| operands \| National's figure` |
 | ```` ```{sweep} 2 ffsd ```` | A plot of measured clocks against National's range |
+| ```` ```{two-limits} ```` | Execution and bus time side by side: `instruction \| execution \| bus` |
+| ```` ```{operand-costs} address ````, ```` ```{cost-accuracy} ```` | The cost model's tables |
 | ```` ```{bit-fields} Title ```` | A register's layout: `name \| width \| role` |
 | ```` ```{address-sum} ```` | How an effective address is formed |
 | ``{insn}`ADDD` `` | A link to the instruction's page, or plain code until it is written |

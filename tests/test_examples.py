@@ -64,6 +64,8 @@ class Machine:
             return self.floating(family, mnemonic, operands)
         if name == "ACBi":
             return self.write(operands[1], size, self.read(operands[1], size) + int(operands[0]))
+        if name in SIGNAL:
+            return self.signal(name, operands)
         src, dest = operands
         if name == "ADDR":
             parts = re.fullmatch(r"(?:@(\d+)|(-?\d+)\((\w+)\))", src)
@@ -169,6 +171,22 @@ def _bits(self, name: str, size: int | None, operands: list[str]) -> None:
 
 Machine.bits = _bits
 
+
+SIGNAL = ("MULWD", "CMULD", "CMACD", "MACTD")
+
+
+def _signal(self, name: str, operands: list[str]) -> None:
+    (a1, a2), (b1, b2) = ([signed(self.read(o, 4) >> shift, 2) for shift in (0, 16)] for o in operands)
+    if name == "MULWD":
+        return self.write(operands[1], 4, a1 * b1)
+    if name == "MACTD":
+        return self.write("R0", 4, self.read("R0", 4) + a1 * b1 + a2 * b2)
+    old = [self.read(r, 4) if name == "CMACD" else 0 for r in ("R0", "R1")]
+    self.write("R0", 4, old[0] + a1 * b1 - a2 * b2)
+    self.write("R1", 4, old[1] + a1 * b2 + a2 * b1)
+
+
+Machine.signal = _signal
 
 CALLS = ("BSR", "RET", "CXP", "RXP", "ENTER", "EXIT", "SAVE", "RESTORE")
 

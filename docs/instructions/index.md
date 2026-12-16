@@ -27,10 +27,16 @@ addr
 adjspi
 andi
 ashi
+bband
+bbfor
+bbor
+bbstod
+bbxor
 bcond
 bici
 bicpsri
 bispsri
+bitwt
 bpt
 br
 bsr
@@ -39,12 +45,14 @@ cbiti
 cbitii
 checki
 cinv
+cmacd
 cmpf
 cmpi
 cmpmi
 cmpqi
 cmpsi
 cmpst
+cmuld
 comi
 cvtp
 cxp
@@ -56,6 +64,7 @@ divi
 dotf
 enter
 exit
+extblt
 exti
 extsi
 ffsi
@@ -73,6 +82,7 @@ logbf
 lpri
 lshi
 macf
+mactd
 meii
 modi
 movf
@@ -81,6 +91,7 @@ movi
 movif
 movlf
 movmi
+movmpi
 movqi
 movsi
 movst
@@ -92,6 +103,7 @@ movzbw
 movzid
 mulf
 muli
+mulwd
 negf
 negi
 nop
@@ -111,6 +123,8 @@ rxp
 save
 sbiti
 sbitii
+sbitps
+sbits
 scalbf
 scondi
 setcfg
@@ -126,6 +140,7 @@ subi
 subpi
 svc
 tbiti
+tbits
 truncfi
 wait
 wrval

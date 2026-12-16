@@ -19,7 +19,7 @@ the build and the markup.
 - **An instruction's Timing section** gives the figures, then a "Cost model" where we have one, then the
   reason for any disagreement with National, then what we haven't tested.
 - Syntax is National's, as panasm accepts it.
-- Until told otherwise, credit people as "Cruxinc (Elliot)", "Kortink" and "fesh0r".
+- Credit people as "Cruxinc (Elliot)", "Kortink" and "fesh0r".
 
 ## Conventions
 

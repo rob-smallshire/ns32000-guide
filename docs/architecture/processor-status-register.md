@@ -21,42 +21,42 @@ C | 1 | operand1
 
 ## The flags any program can use
 
-C, carry
+{anchor}`flag-c`C, carry
 : Set by a carry out of an addition, or a borrow in a subtraction.
 
-T, trace
+{anchor}`flag-t`T, trace
 : While set, Trap (TRC) follows every instruction, for single-stepping.
 
-L, low
+{anchor}`flag-l`L, low
 : The result of an *unsigned* comparison.
 
-F, flag
+{anchor}`flag-f`F, flag
 : A general-purpose flag. Addition and subtraction set it on signed overflow, and string and bit
   instructions use it to report what they found.
 
-Z, zero
+{anchor}`flag-z`Z, zero
 : Set when a comparison finds its operands equal.
 
-N, negative
+{anchor}`flag-n`N, negative
 : The result of a *signed* comparison.
 
 See {src}`ISR 2-7, 2-8` for the formal definitions.
 
 ## The supervisor's flags
 
-U, user
+{anchor}`flag-u`U, user
 : 1 in user mode, 0 in supervisor mode.
 
-S, stack
+{anchor}`flag-s`S, stack
 : Chooses the stack pointer: 0 for the interrupt stack (SP0), 1 for the user stack (SP1).
 
-P, trace pending
+{anchor}`flag-p`P, trace pending
 : Works with T, so that each instruction is traced once even when an interrupt intervenes.
 
-I, interrupt
+{anchor}`flag-i`I, interrupt
 : Enables maskable interrupts.
 
-The NS32532, NS32GX32 and NS32GX320 add **V**, in bit 4, which makes integer overflow cause a trap
+The NS32532, NS32GX32 and NS32GX320 add {anchor}`flag-v`**V**, in bit 4, which makes integer overflow cause a trap
 {src}`32532DS pdf 39`.
 
 ## Two surprises

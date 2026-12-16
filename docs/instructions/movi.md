@@ -37,18 +37,16 @@ Push a register. `MOVD TOS, R0` pops it again.
 ## Timing
 
 ```{timings}
-2 movd-rr | MOVD R1, R0 | Registers | 3
-3 m-immb | MOVB 5, R0 | Byte immediate | 7
-3 m-immd | MOVD H'12345678, R0 | Double-word immediate | 7
-3 m-relb0 | MOVB 0(R3), R0 | Byte from memory | 11
-3 m-rel0 | MOVD 0(R3), R0 | Double word from memory, even address | 15
-3 m-rel1 | MOVD 1(R3), R0 | Double word from memory, odd address | 19
-3 base-ma | MOVD R2, 4(R3) | Double word to memory, even address | 15
-3 base-mo | MOVD R2, 5(R3) | Double word to memory, odd address | 19
-3 m-mm0 | MOVD 0(R3), 8(R3) | Memory to memory, both even | 25
+2 movd-rr | MOVD R1, R0 | Registers
+3 m-immb | MOVB 5, R0 | Byte immediate
+3 m-immd | MOVD H'12345678, R0 | Double-word immediate
+3 m-relb0 | MOVB 0(R3), R0 | Byte from memory
+3 m-rel0 | MOVD 0(R3), R0 | Double word from memory, even address
+3 m-rel1 | MOVD 1(R3), R0 | Double word from memory, odd address
+3 base-ma | MOVD R2, 4(R3) | Double word to memory, even address
+3 base-mo | MOVD R2, 5(R3) | Double word to memory, odd address
+3 m-mm0 | MOVD 0(R3), 8(R3) | Memory to memory, both even
 ```
-
-[How to read these figures](../timing/index.md#reading-the-timing-tables)
 
 ### Cost model
 

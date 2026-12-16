@@ -2,7 +2,7 @@
 
 Directives: instruction, example, flags, timings, sweep, two-limits, operand-costs,
 cost-accuracy, effects-table, bit-fields, address-sum, instruction-index,
-annotated-bibliography. Roles: insn, src, evidence.
+annotated-bibliography. Roles: insn, mode, flag, trap, src, evidence, anchor.
 """
 from __future__ import annotations
 
@@ -21,7 +21,7 @@ from sphinx.util import logging
 from sphinx.util.docutils import SphinxDirective, SphinxRole
 from sphinxcontrib.bibtex.roles import CiteRole
 
-from ns32000_guide import cost, diagrams, isa, sources
+from ns32000_guide import cost, diagrams, isa, links, national, sources
 
 logger = logging.getLogger(__name__)
 
@@ -93,10 +93,6 @@ def badge(kind: str) -> str:
     return f'<span class="ns-evidence ns-{kind}" title="{EVIDENCE[kind]}">{kind}</span>'
 
 
-def page_exists(srcdir: Path, family: isa.Family) -> bool:
-    return (Path(srcdir) / "instructions" / f"{family.slug}.md").exists()
-
-
 class GuideDirective(SphinxDirective):
     """A directive whose mistakes are reported at its own line, and which depends on the data."""
 
@@ -162,7 +158,7 @@ def operand_length(family: isa.Family, operand: isa.Operand) -> str:
     return f"always a {LENGTHS[attribute].split(',')[0]}" if attribute in LENGTHS else "–"
 
 
-def flag_strip(flags: dict[str, str]) -> str:
+def flag_strip(flags: dict[str, str], srcdir: Path) -> str:
     unknown = set(flags) - set(PSR_BITS) - {"*"}
     if unknown:
         raise ValueError(f"not PSR flags: {sorted(unknown)}")
@@ -174,14 +170,16 @@ def flag_strip(flags: dict[str, str]) -> str:
              f"<tbody><tr>{cells}</tr></tbody></table>")
     if not flags:
         return strip + '<p class="ns-none">No PSR flags change.</p>'
-    return strip + effects(flags)
+    return strip + effects(flags, srcdir, "flag")
 
 
-def effects(what: dict[str, str], classes: str = "") -> str:
-    """Each flag, field or trap with its explanation; * stands for all of them."""
-    return f'<dl class="ns-effects {classes}">' + "".join(
-        f"<dt>{'All' if name == '*' else escape(name)}</dt><dd>{escape(text)}</dd>"
-        for name, text in what.items()) + "</dl>"
+def effects(what: dict[str, str], srcdir: Path | None = None, kind: str = "") -> str:
+    """Each flag, field or trap with its explanation; * stands for all of them. Those of a linked
+    `kind` lead to where it is described."""
+    def term(name: str) -> str:
+        return "All" if name == "*" else links.html(srcdir, kind, name) if kind else escape(name)
+    return '<dl class="ns-effects">' + "".join(
+        f"<dt>{term(name)}</dt><dd>{escape(text)}</dd>" for name, text in what.items()) + "</dl>"
 
 
 class Instruction(GuideDirective):
@@ -195,9 +193,10 @@ class Instruction(GuideDirective):
             f"<tr><td><code>{escape(name)} {', '.join(family.operand_names)}</code></td>"
             f"<td>{', '.join(LENGTHS[v] for v in chosen.values()) or '–'}</td></tr>"
             for name, chosen in family.members.items())
+        general = f'<a href="{links.SCHEME}addressing-modes/index">general</a>'
         operands = "".join(
             f'<tr><td><span class="ns-key ns-{diagrams.operand_role(family, o.name)}"></span>'
-            f"<code>{o.name}</code></td><td>{'general' if o.kind == 'gen' else escape(o.kind)}</td>"
+            f"<code>{o.name}</code></td><td>{general if o.kind == 'gen' else escape(o.kind)}</td>"
             f"<td>{ACCESS.get(o.access_class, '–')}</td><td>{operand_length(family, o)}</td></tr>" for o in family.operands)
         html = [
             f'<p class="ns-operation"><code>{escape(meaning["operation"])}</code></p>',
@@ -208,21 +207,20 @@ class Instruction(GuideDirective):
             f"<tbody>{operands}</tbody></table></div>",
             f'<p class="ns-label">Encoding: format {family.format}, {family.width // 8}-byte basic instruction</p>',
             diagrams.encoding(family),
-            flag_strip(meaning.get("flags", {})),
+            flag_strip(meaning.get("flags", {}), self.env.srcdir),
         ]
         if "fsr" in meaning:
             html.append('<p class="ns-label">FSR fields</p>' + effects(meaning["fsr"]))
         html.append('<p class="ns-label">Traps</p>' + (
-            effects(meaning["traps"], "ns-traps") if meaning.get("traps") else '<p class="ns-none">None of its own.</p>'))
+            effects(meaning["traps"], self.env.srcdir, "trap") if meaning.get("traps") else '<p class="ns-none">None of its own.</p>'))
         index = addnodes.index(entries=[
             ("single", f"{name} (instruction)", f"insn-{family.slug}", "", None)
             for name in (*family.members, *([] if family.name in family.members else [family.name]))])
-        target = nodes.target("", "", ids=[f"insn-{family.slug}"])
         cite = nodes.paragraph()
         cite += nodes.Text("Definition: ")
         cites, messages = self.parse_inline(f"{{src}}`{definition(family)}`")
         cite += cites
-        return [index, target, raw(f'<div class="ns-panel">{"".join(html)}</div>'), cite, *messages]
+        return [index, raw(f'<div class="ns-panel" id="insn-{family.slug}">{"".join(html)}</div>'), cite, *messages]
 
 
 class Example(GuideDirective):
@@ -246,6 +244,10 @@ class Example(GuideDirective):
                          f"<small>{escape(label)}</small></span>")
         html = (f'<div class="ns-example-code"><code>{escape(source)}</code></div>'
                 f'<div class="ns-bytes">{"".join(strip)}</div>')
+        modes = [f"{operand}: {self.mode(name)}" + (f" on {self.mode(base)}" if base else "")
+                 for operand, name, base in isa.operand_modes(mnemonic, bytes.fromhex(examples()[source]))]
+        if modes:
+            html += f'<p class="ns-modes">Addressing modes: {"; ".join(modes)}</p>'
         if "values" in self.options:
             rows = ""
             for line in self.options["values"].splitlines():
@@ -263,13 +265,16 @@ class Example(GuideDirective):
         box += self.parse_content_to_nodes()
         return [box]
 
+    def mode(self, name: str) -> str:
+        return links.html(self.env.srcdir, "mode", name)
+
 
 class Flags(GuideDirective):
     """A strip of PSR flags, for prose outside an instruction's page. Content: flag | effect."""
     has_content = True
 
     def build(self) -> list[nodes.Node]:
-        return [raw(flag_strip(dict(self.rows(2))))]
+        return [raw(flag_strip(dict(self.rows(2)), self.env.srcdir))]
 
 
 def _clocks(low: str, high: str) -> str:
@@ -279,20 +284,39 @@ def _clocks(low: str, high: str) -> str:
 
 class Timings(GuideDirective):
     """Measured clocks beside the model's and National's.
-    Content: PROBE number and case | instruction | operands | National's figure."""
+    Content: PROBE number and case, or - if we haven't timed it | instruction | operands. National's
+    figure is worked out from its table, unless a fourth cell gives it."""
     has_content = True
 
     def build(self) -> list[nodes.Node]:
         body = ""
-        for key, instruction, note, national in self.rows(4):
-            row = timings()[tuple(key.split())]
+        for line in filter(str.strip, self.content):
+            key, instruction, note, *given = (c.strip() for c in line.split("|"))
+            if given:
+                estimate, = given
+            else:
+                low, high = national.estimate(instruction)
+                estimate = str(low) if low == high else f"{low} to {high}"
+            modelled = measured = "–"
+            if key != "-":
+                row = timings()[tuple(key.split())]
+                if instruction not in row["body"]:
+                    raise ValueError(f"case {key} timed {row['body']}, not {instruction}")
+                modelled = _clocks(row["model_min"], row["model_max"])
+                measured = _clocks(row["measured_min"], row["measured_max"])
             body += (f"<tr><td><code>{escape(instruction)}</code></td><td>{escape(note)}</td>"
-                     f"<td>{_clocks(row['model_min'], row['model_max'])}</td>"
-                     f"<td>{_clocks(row['measured_min'], row['measured_max'])}</td><td>{escape(national)}</td></tr>")
+                     f"<td>{modelled}</td><td>{measured}</td><td>{escape(estimate)}</td></tr>")
         return [raw(
             '<div class="ns-scroll"><table class="ns-timings"><thead><tr><th>Instruction</th><th>Operands</th>'
             f"<th>Chip alone {badge('modelled')}</th><th>On the test board {badge('measured')}</th>"
-            f"<th>National's estimate {badge('documented')}</th></tr></thead><tbody>{body}</tbody></table></div>")]
+            f"<th>National's estimate {badge('documented')}</th></tr></thead><tbody>{body}</tbody></table></div>"),
+            self.how_to_read()]
+
+    def how_to_read(self) -> nodes.paragraph:
+        out = nodes.paragraph()
+        out += nodes.reference("", "", nodes.Text("How to read these figures"), internal=True,
+                               refuri=f"{links.SCHEME}timing/index#reading-the-timing-tables")
+        return out
 
 
 class Sweep(GuideDirective):
@@ -403,8 +427,9 @@ class EffectsTable(GuideDirective):
             head += self.row("Family", "Operation", "PSR flags", "Traps")
             for name, meaning in semantics().items():
                 if meaning["group"] == key:
-                    body += self.row(instruction_link(families[name].name, self.env), meaning["operation"],
+                    body += self.row(written_link(name, self.env), meaning["operation"],
                                      self.letters(meaning.get("flags", {})), self.traps(meaning.get("traps", {})))
+                    body[-1]["ids"].append(links.row_id(families[name]))
             group += [head, body]
             table += group
             section += table
@@ -448,8 +473,8 @@ class InstructionIndex(GuideDirective):
         for family in sorted(isa.families(), key=lambda f: f.slug):
             if family.name not in seen:
                 seen.add(family.name)
-                body += row(instruction_link(family.name, self.env),
-                            ", ".join(family.members) or "one for each condition", family.format,
+                body += row(written_link(family.name, self.env),
+                            ", ".join(family.members), family.format,
                             f"NS{family.since}")
         group += [head, body]
         return [table]
@@ -475,30 +500,33 @@ class AnnotatedBibliography(GuideDirective):
 
 # --- roles ------------------------------------------------------------------------------------
 
-def instruction_link(name: str, env) -> nodes.Node:
-    family = isa.family(name)
+def written_link(name: str, env) -> nodes.Node:
+    """A family's name, linked only if it has a page: for the tables that show which do."""
     literal = nodes.literal("", name)
-    if not page_exists(env.srcdir, family):
-        return literal
-    # Not a pending_xref: Sphinx would flatten the name to plain text, losing its type and italics.
-    return nodes.reference("", "", literal, internal=True, refuri="", ns_family=family.slug)
+    return links.node(env.srcdir, "insn", name, literal) if links.page_exists(env.srcdir, isa.family(name)) else literal
 
 
-def resolve_instruction_links(app, doctree, docname: str) -> None:
-    for link in doctree.findall(nodes.reference):
-        if "ns_family" in link:
-            link["refuri"] = app.builder.get_relative_uri(docname, f"instructions/{link['ns_family']}")
+class SubjectRole(SphinxRole):
+    """{insn}`ADDD`, {mode}`register relative`, {flag}`C` or {trap}`DVZ`: a link to where the subject is
+    described. Mnemonics in plain code are linked without this, once in each section."""
 
-
-class InstructionRole(SphinxRole):
-    """{insn}`ADDD`: a link to the page of the family, if it has been written."""
+    def __init__(self, kind: str):
+        self.kind = kind
 
     def run(self):
+        inner = nodes.literal("", self.text) if self.kind == "insn" else nodes.Text(self.text)
         try:
-            return [instruction_link(self.text, self.env)], []
+            return [links.node(self.env.srcdir, self.kind, self.text, inner)], []
         except KeyError:
-            message = self.inliner.reporter.error(f"no such instruction: {self.text}", line=self.lineno)
-            return [nodes.literal("", self.text)], [message]
+            message = self.inliner.reporter.error(f"no such {self.kind}: {self.text}", line=self.lineno)
+            return [inner], [message]
+
+
+class AnchorRole(SphinxRole):
+    """{anchor}`flag-c`: a place to link to, where Markdown gives no other way to mark one."""
+
+    def run(self):
+        return [nodes.target("", "", ids=[self.text])], []
 
 
 class SourceRole(SphinxRole):
@@ -533,7 +561,7 @@ def write_redirects(app, exception) -> None:
         return
     root = Path(app.outdir) / "instructions"
     for family in isa.families():
-        if page_exists(app.srcdir, family):
+        if links.page_exists(app.srcdir, family):
             for name in family.members:
                 target = root / name.lower()
                 if name.lower() != family.slug:
@@ -553,12 +581,15 @@ def setup(app) -> dict:
                             "instruction-index": InstructionIndex,
                             "annotated-bibliography": AnnotatedBibliography}.items():
         app.add_directive(name, directive)
-    for name, role in {"insn": InstructionRole, "src": SourceRole, "evidence": EvidenceRole}.items():
+    for name, role in {"src": SourceRole, "evidence": EvidenceRole, "anchor": AnchorRole}.items():
         app.add_role(name, role())
+    for kind in links.KINDS:
+        app.add_role(kind, SubjectRole(kind))
     static_dirpath = str(Path(__file__).parent / "static")
     app.connect("builder-inited", lambda app: app.config.html_static_path.append(static_dirpath))
     app.add_css_file("guide.css")
+    app.connect("doctree-read", links.link_mnemonics)
     app.connect("doctree-read", italicise_placeholders)
-    app.connect("doctree-resolved", resolve_instruction_links)
+    app.connect("doctree-resolved", links.resolve)
     app.connect("build-finished", write_redirects)
     return {"version": "0.1", "parallel_read_safe": True, "parallel_write_safe": True}

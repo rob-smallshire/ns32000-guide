@@ -35,8 +35,6 @@ Divide the double in F2 and F3 by a local variable.
 3 ml-divl-a | DIVL 8(R3), F0 | Divisor in memory, even address | 142
 ```
 
-[How to read these figures](../timing/index.md#reading-the-timing-tables)
-
 ### Cost model
 
 Start from the time between registers {evidence}`modelled`:

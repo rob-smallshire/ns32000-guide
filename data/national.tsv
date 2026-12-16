@@ -1,0 +1,63 @@
+# National's own timing table for the NS32016: ISR B-5 to B-10, for instructions with one or two general operands.
+# form: which operands are in memory (M) or registers (R); x is either. The columns from tea to tcy count each
+# kind of cost, and l is multiplied by the operation length in bytes. ns32000_guide.national adds them up.
+family	form	tea	topb	topw	topd	topi	tcy	l	note
+ABSi	any	2	0	0	0	2	8-9	0	8 when src is zero or positive, 9 when negative
+ADDi	xM	2	0	0	0	3	3	0	
+ADDi	MR	1	0	0	0	1	4	0	
+ADDi	RR	0	0	0	0	0	4	0	
+ADDCi	xM	2	0	0	0	3	3	0	
+ADDCi	MR	1	0	0	0	1	4	0	
+ADDCi	RR	0	0	0	0	0	4	0	
+SUBi	xM	2	0	0	0	3	3	0	
+SUBi	MR	1	0	0	0	1	4	0	
+SUBi	RR	0	0	0	0	0	4	0	
+SUBCi	xM	2	0	0	0	3	3	0	
+SUBCi	MR	1	0	0	0	1	4	0	
+SUBCi	RR	0	0	0	0	0	4	0	
+ANDi	xM	2	0	0	0	3	3	0	
+ANDi	MR	1	0	0	0	1	4	0	
+ANDi	RR	0	0	0	0	0	4	0	
+ORi	xM	2	0	0	0	3	3	0	
+ORi	MR	1	0	0	0	1	4	0	
+ORi	RR	0	0	0	0	0	4	0	
+XORi	xM	2	0	0	0	3	3	0	
+XORi	MR	1	0	0	0	1	4	0	
+XORi	RR	0	0	0	0	0	4	0	
+BICi	xM	2	0	0	0	3	3	0	
+BICi	MR	1	0	0	0	1	4	0	
+BICi	RR	0	0	0	0	0	4	0	
+ADDPi	any	2	0	0	0	3	16-18	0	16 without a decimal carry, 18 with one
+SUBPi	any	2	0	0	0	3	16-18	0	16 without a decimal carry, 18 with one
+ADDQi	M	1	0	0	0	2	6	0	
+ADDQi	R	0	0	0	0	0	4	0	
+ADDR	xM	2	0	0	1	0	2	0	
+ADDR	xR	1	0	0	0	0	3	0	
+ASHi	any	2	1	0	0	2	14-45	0	
+LSHi	any	2	1	0	0	2	14-45	0	
+ROTi	any	2	1	0	0	2	14-45	0	
+CMPi	xM	2	0	0	0	2	3	0	
+CMPi	MR	1	0	0	0	1	3	0	
+CMPi	RR	0	0	0	0	0	3	0	
+CMPQi	M	1	0	0	0	1	3	0	
+CMPQi	R	0	0	0	0	0	3	0	
+COMi	any	2	0	0	0	2	7	0	
+DEIi	xM	2	0	0	0	5	38	16	
+DEIi	xR	1	0	0	0	1	31	16	
+DIVi	any	2	0	0	0	3	58-68	16	
+MODi	any	2	0	0	0	3	54-73	16	
+QUOi	any	2	0	0	0	3	49-55	16	
+REMi	any	2	0	0	0	3	57-62	16	
+MEIi	any	2	0	0	0	4	23	16	
+MULi	any	2	0	0	0	3	15	16	
+MOVi	xM	2	0	0	0	2	1	0	
+MOVi	MR	1	0	0	0	1	3	0	
+MOVi	RR	0	0	0	0	0	3	0	
+MOVQi	M	1	0	0	0	1	2	0	
+MOVQi	R	0	0	0	0	0	3	0	
+MOVXBW	any	2	1	1	0	0	6	0	
+MOVXiD	any	2	0	0	1	1	6	0	
+MOVZBW	any	2	1	1	0	0	5	0	
+MOVZiD	any	2	0	0	1	1	5	0	
+NEGi	any	2	0	0	0	2	5	0	
+NOTi	any	2	0	0	0	2	5	0	

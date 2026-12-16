@@ -62,7 +62,7 @@ def test_every_manual_example_splits():
         try:
             isa.family(mnemonic)
         except KeyError:
-            continue            # Bcond and Scondi, whose members aren't listed
+            continue
         if row["status"] == "vector":
             tried += 1
             try:

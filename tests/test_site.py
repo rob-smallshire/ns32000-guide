@@ -1,7 +1,9 @@
 """The built site."""
+import re
 import shutil
 import subprocess
 import sys
+from html import unescape
 from pathlib import Path
 
 import pytest
@@ -57,3 +59,28 @@ def test_a_link_to_a_family_keeps_its_italics(site_dirpath):
         html = (site_dirpath / page / "index.html").read_text()
         link = html[html.index(f'<a class="reference internal" href="{target}"><code'):]
         assert '<em><span class="pre">i</span></em>' in link[:link.index("</a>")]
+
+
+def test_every_internal_link_leads_somewhere(site_dirpath):
+    pages = {p: p.read_text() for p in site_dirpath.rglob("index.html")}
+    ids = {p: set(re.findall(r'\bid="([^"]+)"', html)) for p, html in pages.items()}
+    broken = []
+    for page, html in pages.items():
+        for target in re.findall(r'<a [^>]*?href="([^"]+)"', html):
+            path, _, anchor = unescape(target).partition("#")
+            if re.match(r"[a-z]+:", path):
+                if path.startswith("ns:"):
+                    broken.append((page.parent.name, target))
+                continue
+            found = (page.parent / path).resolve() if path else page
+            found = found / "index.html" if found.is_dir() else found
+            if not found.exists() or anchor and anchor not in ids.get(found, {anchor}):
+                broken.append((str(page.relative_to(site_dirpath)), target))
+    assert not broken
+
+
+def test_links_go_to_a_page_or_else_to_a_table(site_dirpath):
+    page = (site_dirpath / "instructions/addi/index.html").read_text()
+    assert 'href="../../addressing-modes/register-relative/"' in page
+    assert 'href="../../architecture/processor-status-register/#flag-c"' in page
+    assert 'href="../effects/#trap-ovf"' in page

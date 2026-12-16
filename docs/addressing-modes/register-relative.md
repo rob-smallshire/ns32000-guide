@@ -42,13 +42,13 @@ National's formulas treat all eight registers alike {src}`ISR B-2`. What matters
 and whether the operand is at an even address.
 
 ```{timings}
-3 m-rel0 | MOVD 0(R3), R0 | Even, 1-byte displacement | 15
-3 m-rel-w | MOVD 0:W(R3), R0 | Even, 2-byte displacement | 15
-3 m-rel-d | MOVD 0:D(R3), R0 | Even, 4-byte displacement | 15
-3 m-rel1 | MOVD 1(R3), R0 | Odd, 1-byte displacement | 19
+3 m-rel0 | MOVD 0(R3), R0 | Even, 1-byte displacement
+3 m-rel-w | MOVD 0:W(R3), R0 | Even, 2-byte displacement
+3 m-rel-d | MOVD 0:D(R3), R0 | Even, 4-byte displacement
+3 m-rel1 | MOVD 1(R3), R0 | Odd, 1-byte displacement
 ```
 
-[How to read these figures](../timing/index.md#reading-the-timing-tables). `0:W(R3)` is how our assembler, panasm, is told to use a two-byte displacement.
+`0:W(R3)` is how our assembler, panasm, is told to use a two-byte displacement.
 
 The [cost model](../timing/cost-model.md) compares this mode with the others.
 

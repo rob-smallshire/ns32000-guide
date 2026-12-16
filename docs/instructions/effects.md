@@ -12,15 +12,15 @@ instruction's own page, once written, says exactly when.
 
 | Trap | Cause |
 |---|---|
-| ABT | The MMU refused a memory access |
-| BPT | `BPT` was executed |
-| DVZ | Integer division by zero |
-| FLG | `FLAG` was executed with F set |
-| FPU | The FPU found an exception. National's datasheets call this trap SLAVE |
-| ILL | A privileged operation in user mode |
-| OVF | Integer overflow, on later processors only |
-| SVC | `SVC` was executed |
-| UND | An undefined instruction, or one whose coprocessor isn't enabled |
+| {anchor}`trap-abt`ABT | The MMU refused a memory access |
+| {anchor}`trap-bpt`BPT | `BPT` was executed |
+| {anchor}`trap-dvz`DVZ | Integer division by zero |
+| {anchor}`trap-flg`FLG | `FLAG` was executed with F set |
+| {anchor}`trap-fpu`FPU | The FPU found an exception. National's datasheets call this trap SLAVE |
+| {anchor}`trap-ill`ILL | A privileged operation in user mode |
+| {anchor}`trap-ovf`OVF | Integer overflow, on later processors only |
+| {anchor}`trap-svc`SVC | `SVC` was executed |
+| {anchor}`trap-und`UND | An undefined instruction, or one whose coprocessor isn't enabled |
 
 Some traps can happen to almost any instruction, so the tables leave them out: ABT from an ordinary
 memory access, the trace trap TRC, and UND on a processor that doesn't have the instruction.

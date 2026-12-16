@@ -10,6 +10,7 @@ from pathlib import Path
 DATA_DIRPATH = Path(__file__).resolve().parents[2] / "data"
 INTEGER_LENGTHS = {"B": 1, "W": 2, "D": 4}
 FLOAT_LENGTHS = {"F": 4, "L": 8}
+CONDITIONS = ("EQ", "NE", "CS", "CC", "HI", "LS", "GT", "LE", "FS", "FC", "LO", "HS", "LT", "GE")
 
 
 @dataclass(frozen=True)
@@ -57,7 +58,9 @@ class Family:
     def members(self) -> dict[str, dict[str, str]]:
         """Each mnemonic of the family, with the suffix letters that make it."""
         if "cond" in self.suffixes:
-            return {}
+            lengths = INTEGER_LENGTHS if "i=" in self.suffixes else [""]
+            return {self.name.replace("cond", c).removesuffix("i") + n: {"cond": c, **({"i": n} if n else {})}
+                    for c in CONDITIONS for n in lengths}
         out = {self.name: {}}
         for part in self.suffixes.split():
             if "=" in part:
@@ -173,6 +176,34 @@ def split(mnemonic: str, data: bytes) -> list[Segment]:
             take("immediate", operand.name, 1)
     if at != len(data):
         raise ValueError(f"{mnemonic}: {data.hex(' ')} has {len(data)} bytes, but its fields take {at}")
+    return out
+
+
+MODE_NAMES = {0b10100: "immediate", 0b10101: "absolute", 0b10110: "external", 0b10111: "top of stack"}
+
+
+def mode_name(mode: int) -> str:
+    """The addressing mode that a five-bit field selects."""
+    return ("register" if mode < 8 else "register relative" if mode < 16 else MODE_NAMES.get(mode)
+            or ("memory relative" if mode < 0b10100 else "memory space" if mode < 0b11100 else "scaled index"))
+
+
+def operand_modes(mnemonic: str, data: bytes) -> list[tuple[str, str, str | None]]:
+    """Each general operand's name and addressing mode, and the base mode if it is scaled."""
+    ins = family(mnemonic)
+    word, position, at = int.from_bytes(data[:ins.width // 8], "little"), ins.width, ins.width // 8
+    values, out = {}, []
+    for field in ins.fields:
+        position -= field.width
+        if field.name:
+            values[field.name] = word >> position & (1 << field.width) - 1
+    for operand in ins.operands:
+        if operand.kind == "gen":
+            mode, base = values[operand.name], None
+            if mode >= 0b11100:
+                base = mode_name(data[at] >> 3)
+                at += 1
+            out.append((operand.name, mode_name(mode), base))
     return out
 
 

@@ -1,6 +1,11 @@
 # Programming guide
 
-A course in writing software for the NS32000.
+How to write software for the NS32000.
+
+| Page | Subject |
+|---|---|
+| [Dividing integers](integer-division.md) | Choosing between the five division instructions |
+| [Integers longer than 32 bits](long-integers.md) | Adding, comparing, multiplying and dividing in parts |
 
 :::{admonition} Not written yet
 :class: note
@@ -14,3 +19,9 @@ Planned for this section:
 - Floating point
 - Writing fast code
 :::
+
+```{toctree}
+:hidden:
+integer-division
+long-integers
+```

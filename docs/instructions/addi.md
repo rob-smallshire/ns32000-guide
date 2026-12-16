@@ -37,7 +37,7 @@ Memory to memory, adding a module's static variable to a procedure's local one. 
 positive number plus 1 overflows, so F is set.
 ```
 
-To add 64-bit integers, add the low halves with `ADDD`, then the high halves and the carry with
+To add [64-bit integers](../guide/long-integers.md), add the low halves with `ADDD`, then the high halves and the carry with
 {insn}`ADDCD`:
 
 ```
@@ -48,17 +48,15 @@ To add 64-bit integers, add the low halves with `ADDD`, then the high halves and
 ## Timing
 
 ```{timings}
-2 addd-rr | ADDD R1, R0 | Registers | 4
-3 addb-u8 | ADDB 5, R0 | Byte immediate | 8
-3 addw-u8 | ADDW H'1234, R0 | Word immediate | 8
-3 addd-u8 | ADDD H'12345678, R0 | Double-word immediate | 8
-3 mi-addd-a | ADDD 4(R3), R0 | From memory, even address | 16
-3 mi-addd-o | ADDD 5(R3), R0 | From memory, odd address | 20
-3 mi-addd-to-a | ADDD R1, 4(R3) | To memory, even address | 24
-3 mi-addd-to-o | ADDD R1, 5(R3) | To memory, odd address | 32
+2 addd-rr | ADDD R1, R0 | Registers
+3 addb-u8 | ADDB 5, R0 | Byte immediate
+3 addw-u8 | ADDW H'1234, R0 | Word immediate
+3 addd-u8 | ADDD H'12345678, R0 | Double-word immediate
+3 mi-addd-a | ADDD 4(R3), R0 | From memory, even address
+3 mi-addd-o | ADDD 5(R3), R0 | From memory, odd address
+3 mi-addd-to-a | ADDD R1, 4(R3) | To memory, even address
+3 mi-addd-to-o | ADDD R1, 5(R3) | To memory, odd address
 ```
-
-[How to read these figures](../timing/index.md#reading-the-timing-tables)
 
 ### Cost model
 

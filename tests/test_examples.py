@@ -1,8 +1,11 @@
 """The values shown in examples, and the programs in the guide, worked out by running them.
 
-The little machine here covers integer arithmetic, logic, shifts and moves, between any operands that an example names.
+The little machine here covers integer arithmetic, logic, shifts and moves, and floating
+point, between any operands that an example names.
 """
+import math
 import re
+import struct
 from pathlib import Path
 
 import pytest
@@ -57,6 +60,8 @@ class Machine:
             return self.bits(name, size, operands)
         if name in ("ADJSPi", "LPRi", "SPRi", "BICPSRi", "BISPSRi"):
             return self.control(name, size, operands)
+        if name in FLOATING or name in ("CMPf", "DOTf", "POLYf"):
+            return self.floating(family, mnemonic, operands)
         if name == "ACBi":
             return self.write(operands[1], size, self.read(operands[1], size) + int(operands[0]))
         src, dest = operands
@@ -236,6 +241,51 @@ def _control(self, name: str, size: int, operands: list[str]) -> None:
 Machine.control = _control
 
 
+def bits_of(number: float, size: int) -> int:
+    return int.from_bytes(struct.pack("<f" if size == 4 else "<d", number), "little")
+
+
+def number_of(bits: int, size: int) -> float:
+    return struct.unpack("<f" if size == 4 else "<d", bits.to_bytes(size, "little"))[0]
+
+
+# Python works in double precision, and rounds the result to single. That gives the same answer as rounding once.
+FLOATING = {"ADDf": lambda a, b: b + a, "SUBf": lambda a, b: b - a, "MULf": lambda a, b: b * a, "DIVf": lambda a, b: b / a,
+            "ABSf": lambda a, b: abs(a), "NEGf": lambda a, b: -a, "MOVf": lambda a, b: a, "MOVFL": lambda a, b: a,
+            "MOVLF": lambda a, b: a, "MOVif": lambda a, b: a, "ROUNDfi": lambda a, b: round(a),
+            "TRUNCfi": lambda a, b: math.trunc(a), "FLOORfi": lambda a, b: math.floor(a),
+            "SCALBf": lambda a, b: b * 2.0 ** math.trunc(a), "LOGBf": lambda a, b: math.floor(math.log2(abs(a)))}
+
+
+def _floating(self, family: isa.Family, mnemonic: str, operands: list[str]) -> None:
+    letters = family.members[mnemonic]
+
+    def value(text: str, letter: str) -> float:
+        size = {"F": 4, "L": 8, "B": 1, "W": 2, "D": 4}[letter]
+        if re.fullmatch(r"-?\d+(\.\d*)?", text):
+            return float(text)
+        bits = self.read(text, size)
+        return number_of(bits, size) if letter in "FL" else signed(bits, size)
+
+    source, dest = (letters.get(o.access[-1], o.access[-1]) for o in family.operands)
+    a, b = value(operands[0], source), None
+    size = {"F": 4, "L": 8, "B": 1, "W": 2, "D": 4}[dest]
+    if family.name in ("CMPf", "DOTf", "POLYf") or family.operands[1].access_class == "rmw":
+        b = value(operands[1], dest)
+    if family.name == "CMPf":
+        self.flags.update(Z=int(a == b), N=int(a > b), L=0)
+        return
+    if family.name in ("DOTf", "POLYf"):
+        total = value("F0", dest)
+        result, place = (total + a * b if family.name == "DOTf" else total * a + b), "F0"
+    else:
+        result, place = FLOATING[family.name](a, b), operands[1]
+    self.write(place, size, bits_of(result, size) if dest in "FL" else int(result))
+
+
+Machine.floating = _floating
+
+
 def divide(name: str, dividend: int, divisor: int) -> int:
     down = dividend // divisor
     towards_zero = abs(dividend) // abs(divisor) * (1 if (dividend < 0) == (divisor < 0) else -1)
@@ -412,6 +462,18 @@ def test_a_range_with_one_branch():
     for value in (9, 10, 20, 21, 0, -1):
         machine = Machine(R0=value & 0xFFFFFFFF)
         assert (execute(program("guide/branches.md", "-10(R0)"), machine) == "outside") == (not 10 <= value <= 20)
+
+
+def test_floating_point_programs():
+    page = "guide/floating-point.md"
+    machine = Machine(**{"F%d" % n: 0 for n in range(8)}, **{"4(SB)": bits_of(100.0, 4), "8(SB)": 0})
+    execute(program(page, "MOVF    4(SB), F0"), machine)
+    assert number_of(machine.places["8(SB)"], 4) == 212
+    for value in (1.0, 2.0, 3.9999, 100.0, 1e-30, 123456.0):
+        machine = Machine(**{"F%d" % n: 0 for n in range(8)}, TOS=0)
+        machine.places["F0"] = bits_of(value, 4)
+        execute(program(page, "MOVF    F0, TOS"), machine)
+        assert number_of(machine.places["F0"], 4) == pytest.approx(math.sqrt(value), rel=3e-7)
 
 
 def test_every_program_assembles():

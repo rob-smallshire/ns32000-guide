@@ -44,13 +44,18 @@ def example_sources(docs_dirpath: Path = DOCS_DIRPATH) -> list[str]:
 
 
 def assemble(source: str) -> str:
+    """The bytes of some source, for the original chips if they have all of its instructions, or else for
+    the first later processor set that does."""
+    from panasm import isa
     from panasm.assembler import Assembler
-    assembler = Assembler(load_address=0x1000)
-    assembly = assembler.assemble_text(source + "\n")
-    if assembly is None:
-        raise SystemExit(f"panasm rejects {source!r}:\n"
-                         + "\n".join(d.message for d in assembler.sink.diagnostics))
-    return assembly.image.hex(" ").upper()
+    first = None
+    for cpu in [isa.DEFAULT_PROCESSOR_SET, *(c for c in isa.PROCESSOR_SETS if c != isa.DEFAULT_PROCESSOR_SET)]:
+        assembler = Assembler(cpu, load_address=0x1000)
+        assembly = assembler.assemble_text(source + "\n")
+        if assembly is not None:
+            return assembly.image.hex(" ").upper()
+        first = first or assembler
+    raise SystemExit(f"panasm rejects {source!r}:\n" + "\n".join(d.message for d in first.sink.diagnostics))
 
 
 def timing_rows(results_dirpath: Path) -> tuple[list[dict], list[dict]]:

@@ -10,6 +10,7 @@ How to write software for the NS32000.
 | [Strings and blocks](strings.md) | Copying, comparing and searching |
 | [Dividing integers](integer-division.md) | Choosing between the five division instructions |
 | [Bits and bit fields](bits.md) | How to name any bit or group of bits, and use them |
+| [Floating-point programs](floating-point.md) | Mixing with integers, sums, polynomials and square roots |
 | [Integers longer than 32 bits](long-integers.md) | Adding, comparing, multiplying and dividing in parts |
 
 :::{admonition} Not written yet
@@ -18,7 +19,6 @@ Planned for this section:
 
 - A first program, assembled and run
 - Choosing addressing modes
-- Floating point
 - Writing fast code
 :::
 
@@ -31,4 +31,5 @@ strings
 integer-division
 long-integers
 bits
+floating-point
 ```

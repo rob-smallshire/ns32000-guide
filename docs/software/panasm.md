@@ -28,7 +28,16 @@ hello.s: 21 bytes at H'1000, exec H'1000; wrote hello, hello.inf, hello.adl
 - Directives that lay out modules, such as `.module` and `.import`, aren't there yet. It makes one program, and not object files.
 - The conditions `UF`, `UT` and the extra forms of {insn}`Scondi` have names.
 
-panasm isn't on the Python package index yet.
+## Getting it
+
+```sh
+uv tool install panasm
+```
+
+or `pip install panasm`. It needs Python 3.12 or later.
+
+- [Its documentation](https://rob-smallshire.github.io/panasm/) describes the whole language and every option.
+- [Its source](https://github.com/rob-smallshire/panasm) is under the MIT licence.
 
 ## See also
 

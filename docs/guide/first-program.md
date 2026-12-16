@@ -62,10 +62,10 @@ show:   MOVD    TOS, R1         ; now in the right order
 
 ## Assembling it
 
-The guide uses [panasm](../software/index.md), our assembler. It isn't published yet. From a copy of its source:
+The guide uses [panasm](../software/index.md), our assembler. It needs Python 3.12 or later, and installs with [uv](https://docs.astral.sh/uv/) or `pip`:
 
 ```sh
-uv tool install ./panasm
+uv tool install panasm
 panasm asm sum.s --disc sum.adl --boot -l sum.lst
 ```
 

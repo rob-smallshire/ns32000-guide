@@ -4,6 +4,8 @@ How to write software for the NS32000.
 
 | Page | Subject |
 |---|---|
+| [A first program](first-program.md) | Written, assembled and run |
+| [Choosing addressing modes](choosing-modes.md) | Which to use for what, and what each costs |
 | [Comparing, branching and looping](branches.md) | Decisions and loops |
 | [Procedures and stack frames](procedures.md) | Arguments, local variables and calling conventions |
 | [Arrays](arrays.md) | Finding elements, checking bounds and several dimensions |
@@ -13,24 +15,19 @@ How to write software for the NS32000.
 | [Floating-point programs](floating-point.md) | Mixing with integers, sums, polynomials and square roots |
 | [Drawing in memory](graphics.md) | The graphics instructions of the NS32CG16 |
 | [Integers longer than 32 bits](long-integers.md) | Adding, comparing, multiplying and dividing in parts |
-
-:::{admonition} Not written yet
-:class: note
-Planned for this section:
-
-- A first program, assembled and run
-- Choosing addressing modes
-- Writing fast code
-:::
+| [Writing fast code](fast-code.md) | What matters, in order |
 
 ```{toctree}
 :hidden:
+first-program
+choosing-modes
 branches
 procedures
 arrays
 strings
 integer-division
 long-integers
+fast-code
 bits
 floating-point
 graphics

@@ -412,6 +412,62 @@ class CostAccuracy(GuideDirective):
                              "Loops within 5%", "Worst error"], rows)]
 
 
+class ModelClocks(GuideDirective):
+    """Constants of the full timing model. Content: key | what it is for. `a + b` adds keys, for tables that
+    don't need the model's finer divisions."""
+    has_content = True
+
+    def build(self) -> list[nodes.Node]:
+        clocks = cost_model()["clocks"]
+        rows = [[re.sub(r"`(.+?)`", r"<code>\1</code>", escape(meaning)), str(sum(clocks[k.strip()] for k in keys.split(" + "))).replace("-", "−")]
+                for keys, meaning in self.rows(2)]
+        return [plain_table(["For", "Clocks"], rows)]
+
+
+def timed_statements(row: dict) -> list[str]:
+    """The instructions that a case's net time is for: its body, without its baseline's."""
+    def statements(text: str) -> list[str]:
+        return [s.strip() for s in text.split(";") if s.strip()]
+    left, base = statements(row["body"]), timings().get((row["probe"], row["baseline"]))
+    for statement in statements(base["body"]) if base else []:
+        if statement in left and len(left) > 1:
+            left.remove(statement)
+    return left
+
+
+class AllTimings(GuideDirective):
+    """Every timed case, in the groups that the instructions are in."""
+
+    def build(self) -> list[nodes.Node]:
+        srcdir, groups = Path(self.env.srcdir), {key: {} for key in semantics_groups()}
+        for row in timings().values():
+            left = timed_statements(row)
+            # The set-up of a string or block comes first, so the last instruction is the subject.
+            family = isa.family([s for s in left if not s.startswith(".")][-1].split()[0])
+            groups[semantics()[family.name]["group"]].setdefault(family.name, []).append((left, row))
+        out = []
+        for key, heading in semantics_groups().items():
+            if not groups[key]:
+                continue
+            section = nodes.section(ids=[f"timed-{key}"], names=[heading.lower()])
+            section += nodes.title("", heading)
+            for name, cases in sorted(groups[key].items()):
+                rows = [[self.source(left), _clocks(row["model_min"], row["model_max"]),
+                         _clocks(row["measured_min"], row["measured_max"]), row["rows"], f"PROBE{row['probe']} <code>{row['case']}</code>"]
+                        for left, row in sorted(cases, key=lambda c: "; ".join(c[0]))]
+                title = nodes.paragraph(classes=["ns-label"])
+                title += links.node(srcdir, "insn", name, nodes.literal("", name))
+                section += [title, plain_table(["Timed", "Chip alone", "On the board", "Values tried", "Case"], rows)]
+            out.append(section)
+        return out
+
+    @staticmethod
+    def source(left: list[str]) -> str:
+        if len(left) > 1 and len(set(left)) == 1:
+            return f"{len(left)} × <code>{escape(left[0])}</code>"
+        return "<br>".join(f"<code>{escape(s)}</code>" for s in left)
+
+
 class BitFields(GuideDirective):
     """A register's layout. Content, most significant first: name | width | role. The role is
     one of operand0 to operand3, size, literal or reserved."""
@@ -656,7 +712,7 @@ def write_redirects(app, exception) -> None:
 def setup(app) -> dict:
     for name, directive in {"instruction": Instruction, "example": Example, "flags": Flags, "timings": Timings,
                             "sweep": Sweep, "two-limits": TwoLimits, "operand-costs": OperandCosts,
-                            "cost-accuracy": CostAccuracy, "effects-table": EffectsTable,
+                            "cost-accuracy": CostAccuracy, "all-timings": AllTimings, "model-clocks": ModelClocks, "effects-table": EffectsTable,
                             "bit-fields": BitFields, "memory-picture": MemoryPicture, "address-sum": AddressSum,
                             "instruction-index": InstructionIndex,
                             "instruction-format": InstructionFormat, "first-byte-map": FirstByteMap,

@@ -1,0 +1,49 @@
+# NS32000 Guide
+
+The source of a website: a guide and reference to National Semiconductor's NS32000 family, for
+people writing software for these machines, studying old programs, or building emulators.
+
+It is a prototype. Six pages are written; the rest of the outline is in place.
+
+## Building it
+
+    uv sync
+    uv run sphinx-build -W -b dirhtml docs docs/_build
+    python3 -m http.server -d docs/_build 8000
+
+Then open <http://localhost:8000/>. Run the tests with `uv run pytest`.
+
+## How it fits together
+
+- `docs/` holds the pages, in MyST Markdown.
+- `src/ns32000_guide/` is the Sphinx extension that draws the tables and diagrams.
+- `data/` holds what the pages are generated from:
+
+| File | Contents | Changed by |
+|---|---|---|
+| `semantics.toml` | Operations, flags and traps of each instruction | Hand |
+| `sources.bib` | Every source, with our notes on it | Hand |
+| `instructions.tsv` | Encodings, copied from ns32k-research | `tools/refresh.sh` |
+| `examples.json` | The bytes of every example, from panasm | `tools/refresh.sh` |
+| `timings.tsv` | Measured and modelled times, from ns32k-probe | `tools/refresh.sh` |
+| `sweeps.tsv` | Single measurements, for plotting | `tools/refresh.sh` |
+| `origins.json` | The commits those came from | `tools/refresh.sh` |
+
+After adding or changing an `example`, run `tools/refresh.sh`. It needs `ns32k-research`,
+`ns32k-probe` and `panasm` beside this directory. The site itself builds without them.
+
+## Markup
+
+| Write | For |
+|---|---|
+| ```` ```{instruction} ADDi ```` | The reference panel at the head of an instruction's page |
+| ```` ```{example} ADDB R0, R1 ```` | An instruction with its bytes taken apart; `:values:` adds before and after |
+| ```` ```{timings} ```` | Rows of `probe case \| instruction \| operands \| National's figure` |
+| ```` ```{sweep} 2 ffsd ```` | A plot of measured clocks against National's range |
+| ```` ```{bit-fields} Title ```` | A register's layout: `name \| width \| role` |
+| ```` ```{address-sum} ```` | How an effective address is formed |
+| ``{insn}`ADDD` `` | A link to the instruction's page, or plain code until it is written |
+| ``{src}`ISR 5-15` `` | A citation, by short name and printed page |
+| ``{evidence}`measured` `` | How we know: documented, measured, modelled or inferred |
+
+No licence has been chosen yet.

@@ -1,0 +1,39 @@
+@manual{ISR,
+  title = {Series 32000 Instruction Set Reference Manual}, organization = {National Semiconductor},
+  month = jun, year = {1984}, note = {Revision B, publication 420010099-001B},
+  annotation = {The primary source for what each instruction does, how it is encoded, and National's own
+    estimates of its time. Precise on encodings. Its timing appendix ignores instruction fetching.}}
+@book{PRM,
+  author = {Hunter, Colin}, title = {Series 32000 Programmer's Reference Manual},
+  publisher = {Prentice-Hall}, year = {1987}, isbn = {0-13-806936-0},
+  annotation = {A revised and typeset retelling of the instruction set manual, covering later processors.}}
+@manual{32016DS,
+  title = {{NS32016-10} High-Performance Microprocessor}, organization = {National Semiconductor},
+  note = {Preliminary datasheet, undated},
+  annotation = {Pins, bus cycles, the instruction queue, and traps as the hardware sees them.}}
+@manual{32081DS,
+  title = {{NS32081-10/NS32081-15} Floating-Point Unit}, organization = {National Semiconductor},
+  month = jul, year = {1988},
+  annotation = {The FPU's registers, exceptions and slave protocol.}}
+@manual{UI85,
+  title = {User Information: {NS32016} Rev. {N}, {NS32082} Rev. {L}, {NS32081} Rev. {D} and {NS32202} Rev. {F}},
+  organization = {National Semiconductor}, year = {1985},
+  annotation = {National's published errata. Several have since been confirmed on hardware.}}
+@manual{ISM21,
+  title = {Series 32000 Instruction Set Manual}, organization = {cpu-ns32k.net},
+  year = {2021}, url = {http://cpu-ns32k.net/files/ismanual.pdf},
+  annotation = {A modern retyping of the instruction set manual, with the NS32532 and NS32381 added.}}
+@manual{HLL84,
+  title = {Series 32000 Architectural Support for {HLL} Code Generation Strategies},
+  organization = {National Semiconductor}, year = {1984},
+  annotation = {A booklet on why the instruction set suits compilers, from scaled indexing to procedure calls.
+    One of its comparisons overstates the case: see the notes on INDEX.}}
+@manual{ARCH84,
+  title = {The Specifics of 32-Bit Architecture and Implementation}, organization = {National Semiconductor},
+  year = {1984},
+  annotation = {A booklet giving the designers' reasons, such as why there are eight general registers.}}
+@misc{PROBE,
+  author = {{Cruxinc} and Smallshire, Robert}, title = {{ns32k-probe}: measurements of an {NS32016} and {NS32081}},
+  year = {2026}, note = {NS32016 Rev. K and NS32081 Rev. D, in an Acorn 32016 second processor at 6 MHz},
+  annotation = {Our own tests and their results: some 1,900 timed loops, and checks of behaviour that the manuals
+    leave open. The source of every figure in this guide marked as measured.}}

@@ -1,0 +1,78 @@
+/* Colours are by role: an operand has the same colour in its encoding and in its bytes. */
+body {
+  --ns-literal: #eceff3; --ns-operand0: #cfe3fb; --ns-operand1: #fbdcc4; --ns-operand2: #d6efd2;
+  --ns-operand3: #ecd9f5; --ns-size: #fbf0b8; --ns-reserved: transparent; --ns-ink: #1c2733; --ns-line: #73808f;
+}
+@media (prefers-color-scheme: dark) { body:not([data-theme="light"]) {
+  --ns-literal: #2c333b; --ns-operand0: #1f4468; --ns-operand1: #6a3d1d; --ns-operand2: #28502a;
+  --ns-operand3: #4f3360; --ns-size: #5a4d12; --ns-ink: #e6ebf0; --ns-line: #7d8b99; } }
+body[data-theme="dark"] {
+  --ns-literal: #2c333b; --ns-operand0: #1f4468; --ns-operand1: #6a3d1d; --ns-operand2: #28502a;
+  --ns-operand3: #4f3360; --ns-size: #5a4d12; --ns-ink: #e6ebf0; --ns-line: #7d8b99; }
+
+.ns-diagram { margin: .6rem 0 1.2rem; overflow-x: auto; }
+.ns-diagram svg { width: 100%; min-width: 30rem; height: auto; display: block; }
+.ns-diagram text { fill: var(--ns-ink); font-family: var(--font-stack); font-size: 13px; }
+.ns-diagram .ns-bits { font-family: var(--font-stack--monospace); font-size: 14px; }
+.ns-diagram .ns-name { font-weight: 600; }
+.ns-diagram .ns-suffix, code em { font-style: italic; }
+.ns-diagram .ns-number, .ns-diagram .ns-caption { fill: var(--color-foreground-secondary); font-size: 11px; }
+.ns-diagram .ns-operator { font-size: 20px; }
+.ns-cell { stroke: var(--ns-line); stroke-width: 1; fill: var(--ns-literal); }
+.ns-tick { stroke: var(--ns-line); }
+.ns-arrow { stroke: var(--ns-ink); fill: none; } .ns-arrowhead { fill: var(--ns-ink); }
+.ns-literal { fill: var(--ns-literal); background: var(--ns-literal); }
+.ns-operand0 { fill: var(--ns-operand0); background: var(--ns-operand0); }
+.ns-operand1 { fill: var(--ns-operand1); background: var(--ns-operand1); }
+.ns-operand2, .ns-result { fill: var(--ns-operand2); background: var(--ns-operand2); }
+.ns-operand3 { fill: var(--ns-operand3); background: var(--ns-operand3); }
+.ns-size { fill: var(--ns-size); background: var(--ns-size); }
+.ns-reserved, .ns-memory { fill: transparent; }
+
+.ns-panel { margin: 1rem 0; }
+.ns-operation code { font-size: 1.15rem; background: none; border: 0; padding: 0; }
+.ns-tables { display: flex; flex-wrap: wrap; gap: 1rem 2rem; }
+.ns-label, .ns-flags caption { font-weight: 600; text-align: left; margin: 1rem 0 .2rem; }
+.ns-panel table, .ns-example table, .ns-timings { border-collapse: collapse; font-size: .9rem; }
+.ns-panel th, .ns-panel td, .ns-example th, .ns-example td, .ns-timings th, .ns-timings td {
+  border: 1px solid var(--color-background-border); padding: .3rem .65rem; text-align: left; }
+.ns-panel th, .ns-example th, .ns-timings th { background: var(--color-background-secondary); }
+.ns-timings td:first-child code { white-space: nowrap; }
+.ns-timings th { vertical-align: bottom; } .ns-scroll { overflow-x: auto; }
+.ns-timings td:nth-child(n+3) { font-variant-numeric: tabular-nums; }
+.ns-timings td:nth-child(3) { font-weight: 600; }
+.ns-key { display: inline-block; width: .8em; height: .8em; margin-right: .4em; border: 1px solid var(--ns-line); }
+.ns-flags th, .ns-flags td { width: 2.1rem; height: 1.9rem; padding: 0 !important; text-align: center !important; }
+.ns-flags .ns-changed { background: var(--ns-size); color: var(--ns-ink); font-weight: 700; }
+.ns-effects { display: grid; grid-template-columns: max-content 1fr; gap: .25rem .9rem; margin: .6rem 0 1rem; }
+.ns-effects dt { font-weight: 700; } .ns-effects dd { margin: 0; }
+.ns-none { margin: .4rem 0 1rem; }
+
+div.ns-example.docutils.container { border-left: 3px solid var(--ns-line); padding: .2rem 0 .2rem 1rem; margin: 1.4rem 0; }
+.ns-example-code code { font-size: 1.05rem; font-weight: 600; background: none; border: 0; padding: 0; }
+.ns-bytes { display: flex; flex-wrap: wrap; gap: .3rem; margin: .6rem 0; }
+.ns-segment { display: inline-flex; flex-direction: column; align-items: center; padding: .3rem .7rem;
+  border: 1px solid var(--ns-line); color: var(--ns-ink); }
+.ns-segment code { background: none; border: 0; color: inherit; font-size: .95rem; }
+.ns-segment small { font-size: .7rem; }
+.ns-values tr.ns-changed td:last-child { font-weight: 700; }
+
+.ns-evidence { font-size: .68rem; font-weight: 600; padding: .05rem .4rem; border-radius: .6rem; white-space: nowrap;
+  border: 1px solid currentColor; vertical-align: middle; }
+.ns-evidence.ns-documented { color: #3f6fb0; } .ns-evidence.ns-measured { color: #2f7d3b; }
+.ns-evidence.ns-modelled { color: #8a6100; } .ns-evidence.ns-inferred { color: #8f4a9e; }
+body[data-theme="dark"] .ns-evidence { filter: brightness(1.5); }
+@media (prefers-color-scheme: dark) { body:not([data-theme="light"]) .ns-evidence { filter: brightness(1.5); } }
+
+/* Plots: one measured series, in blue, against a neutral band. */
+body { --ns-series: #257de0; --ns-surface: var(--color-background-primary); }
+body[data-theme="dark"] { --ns-series: #338ced; }
+@media (prefers-color-scheme: dark) { body:not([data-theme="light"]) { --ns-series: #338ced; } }
+.ns-grid { stroke: var(--color-background-border); stroke-width: 1; }
+.ns-band { fill: var(--ns-line); fill-opacity: .35; }
+.ns-dot { fill: var(--ns-series); stroke: var(--ns-surface); stroke-width: 1.5; }
+.ns-hit { fill: transparent; } .ns-point:hover .ns-dot { stroke: var(--ns-ink); }
+.ns-diagram .ns-note { font-size: 12px; }
+.ns-data { margin: 0 0 1.2rem; font-size: .9rem; } .ns-data summary { cursor: pointer; }
+.ns-data table { border-collapse: collapse; margin-top: .5rem; }
+.ns-data th, .ns-data td { border: 1px solid var(--color-background-border); padding: .15rem .65rem; text-align: left; }

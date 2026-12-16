@@ -1,0 +1,20 @@
+# Instructions
+
+Instructions are listed by *family*. An italic letter in the name stands for a length that you choose:
+*i* for an integer (`B`, `W` or `D`) and *f* for a floating-point number (`F` or `L`). In *cond*, you
+choose a condition. So
+`ADDi` covers `ADDB`, `ADDW` and `ADDD`, while `ADDf` covers `ADDF` and `ADDL`. The source comes
+first and the destination last.
+
+Families whose pages are written are links.
+
+```{instruction-index}
+```
+
+```{toctree}
+:hidden:
+addi
+divf
+ffsi
+movi
+```

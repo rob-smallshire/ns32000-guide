@@ -1,0 +1,32 @@
+# What each instruction does: the part of the reference that the instruction table doesn't hold.
+#
+# One table per family, named as in instructions.tsv:
+#   operation  a one-line statement, with <- for the assignment
+#   flags      PSR flags that can change, and how; a flag not listed is unaffected
+#   fsr        FSR fields that can change (floating point only)
+#   traps      traps the instruction itself can cause, and when
+# Each entry is checked by eye against the ISR page given in instructions.tsv.
+
+[ADDi]
+operation = "dest ← dest + src"
+[ADDi.flags]
+F = "Set if the sum overflows as a signed number; cleared otherwise."
+C = "Set if there is a carry out of the top bit; cleared otherwise."
+
+[MOVi]
+operation = "dest ← src"
+
+[DIVf]
+operation = "dest ← dest ÷ src"
+[DIVf.fsr]
+UF = "Set if the result underflows; otherwise unchanged."
+IF = "Set if the result is inexact; otherwise unchanged."
+TT = "Set to the kind of exception found, or to 0 if there was none."
+[DIVf.traps]
+UND = "The F bit of the configuration register is clear, so there is no FPU to use."
+FPU = "The FPU found an exception: division by zero, 0 ÷ 0, overflow, a reserved operand, or an underflow or inexact result whose trap is enabled."
+
+[FFSi]
+operation = "offset ← number of the first 1 bit in base, searching up from bit offset"
+[FFSi.flags]
+F = "Set if there is no 1 bit to find, in which case offset becomes 0; cleared if one is found."

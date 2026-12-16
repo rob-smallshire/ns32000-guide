@@ -1,0 +1,441 @@
+"""Directives and roles for the guide's technical tables and diagrams.
+
+Directives: instruction, example, flags, timings, sweep, bit-fields, address-sum, instruction-index,
+annotated-bibliography. Roles: insn, src, evidence.
+"""
+from __future__ import annotations
+
+import csv
+import json
+import re
+import tomllib
+from functools import cache
+from html import escape
+from pathlib import Path
+
+from docutils import nodes
+from docutils.parsers.rst import directives
+from sphinx import addnodes
+from sphinx.util import logging
+from sphinx.util.docutils import SphinxDirective, SphinxRole
+from sphinxcontrib.bibtex.roles import CiteRole
+
+from ns32000_guide import diagrams, isa, sources
+
+logger = logging.getLogger(__name__)
+
+EVIDENCE = {
+    "documented": "Stated by National Semiconductor",
+    "measured": "Observed on real hardware",
+    "modelled": "Calculated by our timing model, which is fitted to measurements",
+    "inferred": "Our conclusion, not directly stated or observed",
+}
+ACCESS = {"read": "read", "write": "written", "rmw": "read, then written", "addr": "its address is used",
+          "regaddr": "its address or register is used"}
+LENGTHS = {"B": "byte, 8 bits", "W": "word, 16 bits", "D": "double word, 32 bits",
+           "F": "single precision, 32 bits", "L": "double precision, 64 bits"}
+PSR_BITS = ("I", "P", "S", "U", "N", "Z", "F", "", "", "L", "T", "C")
+
+
+@cache
+def semantics() -> dict:
+    return tomllib.loads((isa.DATA_DIRPATH / "semantics.toml").read_text(encoding="utf-8"))
+
+
+@cache
+def examples() -> dict:
+    return json.loads((isa.DATA_DIRPATH / "examples.json").read_text(encoding="utf-8"))
+
+
+@cache
+def timings() -> dict:
+    with open(isa.DATA_DIRPATH / "timings.tsv", encoding="utf-8", newline="") as f:
+        return {(r["probe"], r["case"]): r for r in csv.DictReader(f, delimiter="\t")}
+
+
+@cache
+def sweeps() -> dict[tuple[str, str], list[tuple[int | None, float]]]:
+    out = {}
+    with open(isa.DATA_DIRPATH / "sweeps.tsv", encoding="utf-8", newline="") as f:
+        for r in csv.DictReader(f, delimiter="\t"):
+            out.setdefault((r["probe"], r["case"]), []).append((int(r["x"]) if r["x"] else None, float(r["measured"])))
+    return out
+
+
+def raw(html: str) -> nodes.raw:
+    return nodes.raw("", html, format="html")
+
+
+def badge(kind: str) -> str:
+    return f'<span class="ns-evidence ns-{kind}" title="{EVIDENCE[kind]}">{kind}</span>'
+
+
+def page_exists(srcdir: Path, family: isa.Family) -> bool:
+    return (Path(srcdir) / "instructions" / f"{family.slug}.md").exists()
+
+
+class GuideDirective(SphinxDirective):
+    """A directive whose mistakes are reported at its own line, and which depends on the data."""
+
+    def run(self) -> list[nodes.Node]:
+        for filepath in isa.DATA_DIRPATH.iterdir():
+            self.env.note_dependency(str(filepath))
+        try:
+            return self.build()
+        except (KeyError, ValueError) as exc:
+            raise self.error(f"{self.name}: {exc}") from exc
+
+    def rows(self, count: int) -> list[list[str]]:
+        """The content as rows of cells separated by |."""
+        out = []
+        for line in self.content:
+            if line.strip():
+                cells = [c.strip() for c in line.split("|")]
+                if len(cells) != count:
+                    raise ValueError(f"expected {count} cells separated by |: {line}")
+                out.append(cells)
+        return out
+
+
+def family_html(name: str) -> str:
+    return "<code>" + "".join(f"<em>{escape(piece)}</em>" if stands_in else escape(piece)
+                              for piece, stands_in in isa.placeholders(name)) + "</code>"
+
+
+def italicise_placeholders(app, doctree) -> None:
+    """Set the placeholder letters of every family named in code, such as the f of DIVf."""
+    names = {f.name for f in isa.families() if not f.name.isupper()}
+    for literal in list(doctree.findall(nodes.literal)):
+        name = literal.astext()
+        if name in names:
+            literal.children = []
+            for piece, stands_in in isa.placeholders(name):
+                literal += nodes.emphasis("", piece) if stands_in else nodes.Text(piece)
+
+
+def family_note(family: isa.Family) -> str:
+    """Says that the page's title is a family, not something to write in a program."""
+    names = [f"<code>{escape(name)}</code>" for name in family.members]
+    if len(names) < 2:
+        return ""
+    letters = " and ".join(f"<code><em>{part.split('=')[0]}</em></code>" for part in family.suffixes.split())
+    return (f'<p class="ns-family">{family_html(family.name)} names a family of instructions: {letters} '
+            f"stands for a length. In a program, write {', '.join(names[:-1])} or {names[-1]}.</p>")
+
+
+def operand_length(family: isa.Family, operand: isa.Operand) -> str:
+    """How long an operand is: whatever the suffix says, or fixed by the instruction."""
+    attribute = operand.access.partition(".")[2] if operand.access else ""
+    if attribute in ("i", "f"):
+        return "operation length"
+    return f"always a {LENGTHS[attribute].split(',')[0]}" if attribute in LENGTHS else "–"
+
+
+def flag_strip(flags: dict[str, str]) -> str:
+    unknown = set(flags) - set(PSR_BITS)
+    if unknown:
+        raise ValueError(f"not PSR flags: {sorted(unknown)}")
+    head = "".join(f"<th>{name or '–'}</th>" for name in PSR_BITS)
+    cells = "".join(f'<td class="{"ns-changed" if f in flags else ""}">'
+                    f'{"↕" if f in flags else ""}</td>' for f in PSR_BITS)
+    strip = (f'<table class="ns-flags"><caption>PSR flags</caption><thead><tr>{head}</tr></thead>'
+             f"<tbody><tr>{cells}</tr></tbody></table>")
+    if not flags:
+        return strip + '<p class="ns-none">No PSR flags change.</p>'
+    return strip + '<dl class="ns-effects">' + "".join(
+        f"<dt>{escape(f)}</dt><dd>{escape(text)}</dd>" for f, text in flags.items()) + "</dl>"
+
+
+class Instruction(GuideDirective):
+    """The reference panel at the head of an instruction's page."""
+    required_arguments = 1
+
+    def build(self) -> list[nodes.Node]:
+        family = isa.family(self.arguments[0])
+        meaning = semantics()[family.name]
+        forms = "".join(
+            f"<tr><td><code>{escape(name)} {', '.join(family.operand_names)}</code></td>"
+            f"<td>{', '.join(LENGTHS[v] for v in chosen.values()) or '–'}</td></tr>"
+            for name, chosen in family.members.items())
+        operands = "".join(
+            f'<tr><td><span class="ns-key ns-{diagrams.operand_role(family, o.name)}"></span>'
+            f"<code>{o.name}</code></td><td>{'general' if o.kind == 'gen' else escape(o.kind)}</td>"
+            f"<td>{ACCESS.get(o.access_class, '–')}</td><td>{operand_length(family, o)}</td></tr>" for o in family.operands)
+        html = [
+            f'<p class="ns-operation"><code>{escape(meaning["operation"])}</code></p>',
+            family_note(family),
+            '<div class="ns-tables"><table><thead><tr><th>Syntax</th><th>Operation length</th></tr></thead>'
+            f"<tbody>{forms}</tbody></table>",
+            "<table><thead><tr><th>Operand</th><th>Kind</th><th>Access</th><th>Length</th></tr></thead>"
+            f"<tbody>{operands}</tbody></table></div>",
+            f'<p class="ns-label">Encoding: format {family.format}, {family.width // 8}-byte basic instruction</p>',
+            diagrams.encoding(family),
+            flag_strip(meaning.get("flags", {})),
+        ]
+        if "fsr" in meaning:
+            html.append('<p class="ns-label">FSR fields</p><dl class="ns-effects">' + "".join(
+                f"<dt>{escape(f)}</dt><dd>{escape(t)}</dd>" for f, t in meaning["fsr"].items()) + "</dl>")
+        html.append('<p class="ns-label">Traps</p>' + (
+            '<dl class="ns-effects ns-traps">' + "".join(
+                f"<dt>{escape(t)}</dt><dd>{escape(why)}</dd>" for t, why in meaning["traps"].items()) + "</dl>"
+            if meaning.get("traps") else '<p class="ns-none">None of its own.</p>'))
+        index = addnodes.index(entries=[
+            ("single", f"{name} (instruction)", f"insn-{family.slug}", "", None)
+            for name in (*family.members, *([] if family.name in family.members else [family.name]))])
+        target = nodes.target("", "", ids=[f"insn-{family.slug}"])
+        cite = nodes.paragraph()
+        cite += nodes.Text("Definition: ")
+        book = "ISR" if family.since == "32016" else None
+        cites, messages = (self.parse_inline(f"{{src}}`{book} {family.page}`") if book
+                           else ([nodes.Text(family.page)], []))
+        cite += cites
+        return [index, target, raw(f'<div class="ns-panel">{"".join(html)}</div>'), cite, *messages]
+
+
+class Example(GuideDirective):
+    """One instruction, its bytes taken apart, and what it does to its operands."""
+    required_arguments = 1
+    final_argument_whitespace = True
+    option_spec = {"values": directives.unchanged}
+    has_content = True
+
+    def build(self) -> list[nodes.Node]:
+        source = " ".join(self.arguments[0].split())
+        if source not in examples():
+            raise ValueError(f"{source!r} has not been assembled: run tools/refresh.sh")
+        mnemonic = isa.mnemonic_of(source)
+        family = isa.family(mnemonic)
+        strip = []
+        for segment in isa.split(mnemonic, bytes.fromhex(examples()[source])):
+            role = "literal" if segment.role == "basic" else diagrams.operand_role(family, segment.role)
+            label = segment.label if segment.role == "basic" else f"{segment.role}: {segment.label}"
+            strip.append(f'<span class="ns-segment ns-{role}"><code>{segment.data.hex(" ").upper()}</code>'
+                         f"<small>{escape(label)}</small></span>")
+        html = (f'<div class="ns-example-code"><code>{escape(source)}</code></div>'
+                f'<div class="ns-bytes">{"".join(strip)}</div>')
+        if "values" in self.options:
+            rows = ""
+            for line in self.options["values"].splitlines():
+                if line.strip():
+                    cells = [c.strip() for c in line.split("|")]
+                    if len(cells) != 3:
+                        raise ValueError(f"a value needs operand | before | after: {line}")
+                    changed = ' class="ns-changed"' if cells[1] != cells[2] else ""
+                    rows += (f"<tr{changed}><td><code>{escape(cells[0])}</code></td>"
+                             f"<td>{escape(cells[1])}</td><td>{escape(cells[2])}</td></tr>")
+            html += ('<table class="ns-values"><thead><tr><th>Operand</th><th>Before</th><th>After</th></tr>'
+                     f"</thead><tbody>{rows}</tbody></table>")
+        box = nodes.container(classes=["ns-example"])
+        box += raw(html)
+        box += self.parse_content_to_nodes()
+        return [box]
+
+
+class Flags(GuideDirective):
+    """A strip of PSR flags, for prose outside an instruction's page. Content: flag | effect."""
+    has_content = True
+
+    def build(self) -> list[nodes.Node]:
+        return [raw(flag_strip(dict(self.rows(2))))]
+
+
+def _clocks(low: str, high: str) -> str:
+    a, b = f"{float(low):.1f}", f"{float(high):.1f}"
+    return a if a == b else f"{a} to {b}"
+
+
+class Timings(GuideDirective):
+    """Measured clocks beside the model's and National's.
+    Content: PROBE number and case | instruction | operands | National's figure."""
+    has_content = True
+
+    def build(self) -> list[nodes.Node]:
+        body = ""
+        for key, instruction, note, national in self.rows(4):
+            row = timings()[tuple(key.split())]
+            body += (f"<tr><td><code>{escape(instruction)}</code></td><td>{escape(note)}</td>"
+                     f"<td>{_clocks(row['model_min'], row['model_max'])}</td>"
+                     f"<td>{_clocks(row['measured_min'], row['measured_max'])}</td><td>{escape(national)}</td></tr>")
+        return [raw(
+            '<div class="ns-scroll"><table class="ns-timings"><thead><tr><th>Instruction</th><th>Operands</th>'
+            f"<th>Chip alone {badge('modelled')}</th><th>On the test board {badge('measured')}</th>"
+            f"<th>National's estimate {badge('documented')}</th></tr></thead><tbody>{body}</tbody></table></div>")]
+
+
+class Sweep(GuideDirective):
+    """A plot of measured clocks as one operand varies, against National's range."""
+    required_arguments = 2
+    option_spec = {"x-label": directives.unchanged_required, "national": directives.unchanged_required,
+                   "off-axis": directives.unchanged_required}
+
+    def build(self) -> list[nodes.Node]:
+        points = sweeps()[tuple(self.arguments)]
+        low, high = (float(v) for v in self.options["national"].split())
+        x_label, off_axis = self.options["x-label"], self.options.get("off-axis", "none")
+        rows = "".join(f"<tr><td>{off_axis if x is None else x}</td><td>{y:.1f}</td></tr>" for x, y in points)
+        return [raw(f'<p class="ns-label">Clocks {badge("measured")}</p>'
+                    + diagrams.sweep(points, (low, high), x_label, off_axis)
+                    + f'<details class="ns-data"><summary>The same figures as a table</summary><table><thead><tr>'
+                    f"<th>{escape(x_label)}</th><th>Clocks</th></tr></thead><tbody>{rows}</tbody></table></details>")]
+
+
+class BitFields(GuideDirective):
+    """A register's layout. Content, most significant first: name | width | role. The role is
+    one of operand0 to operand3, size, literal or reserved."""
+    required_arguments = 1
+    final_argument_whitespace = True
+    has_content = True
+
+    def build(self) -> list[nodes.Node]:
+        fields = [(name, int(width), role) for name, width, role in self.rows(3)]
+        spoken = ", ".join(f"{name or 'reserved'} ({width})" for name, width, _ in fields)
+        return [raw(diagrams.bit_fields(fields, f"{self.arguments[0]}, most significant bit first: {spoken}"))]
+
+
+class AddressSum(GuideDirective):
+    """Terms added to make an effective address. Content: name | value; the last two lines are
+    the result and the operand."""
+    has_content = True
+
+    def build(self) -> list[nodes.Node]:
+        *terms, (_, result), (_, operand) = self.rows(2)
+        return [raw(diagrams.address_sum([tuple(t) for t in terms], result, operand))]
+
+
+class InstructionIndex(GuideDirective):
+    """Every instruction family, linked where its page has been written."""
+
+    def build(self) -> list[nodes.Node]:
+        table = nodes.table(classes=["ns-index"])
+        group = nodes.tgroup(cols=4)
+        table += group
+        group += [nodes.colspec(colwidth=w) for w in (18, 46, 12, 24)]
+
+        def row(*cells) -> nodes.row:
+            out = nodes.row()
+            for cell in cells:
+                entry = nodes.entry()
+                paragraph = nodes.paragraph()
+                paragraph += cell if isinstance(cell, nodes.Node) else nodes.Text(cell)
+                entry += paragraph
+                out += entry
+            return out
+
+        head = nodes.thead()
+        head += row("Family", "Mnemonics", "Format", "First appears in")
+        body = nodes.tbody()
+        seen = set()
+        for family in sorted(isa.families(), key=lambda f: f.slug):
+            if family.name not in seen:
+                seen.add(family.name)
+                body += row(instruction_link(family.name, self.env),
+                            ", ".join(family.members) or "one for each condition", family.format,
+                            f"NS{family.since}")
+        group += [head, body]
+        return [table]
+
+
+class AnnotatedBibliography(GuideDirective):
+    """Everything read for the guide, with what each is good for."""
+
+    def build(self) -> list[nodes.Node]:
+        out = nodes.definition_list()
+        for key, entry in sorted(sources.entries().items(), key=lambda e: e[1].fields["title"].lower()):
+            item = nodes.definition_list_item()
+            title = re.sub(r"[{}]", "", entry.fields["title"])
+            term = nodes.term()
+            term += [nodes.Text(title + " ("), nodes.literal("", key), nodes.Text(")")]
+            about = entry.fields.get("annotation")
+            if not about:
+                raise ValueError(f"{key} has no annotation")
+            item += [term, nodes.definition("", nodes.paragraph("", " ".join(re.sub(r"[{}]", "", about).split())))]
+            out += item
+        return [out]
+
+
+# --- roles ------------------------------------------------------------------------------------
+
+def instruction_link(name: str, env) -> nodes.Node:
+    family = isa.family(name)
+    literal = nodes.literal("", name)
+    if not page_exists(env.srcdir, family):
+        return literal
+    # Not a pending_xref: Sphinx would flatten the name to plain text, losing its type and italics.
+    return nodes.reference("", "", literal, internal=True, refuri="", ns_family=family.slug)
+
+
+def resolve_instruction_links(app, doctree, docname: str) -> None:
+    for link in doctree.findall(nodes.reference):
+        if "ns_family" in link:
+            link["refuri"] = app.builder.get_relative_uri(docname, f"instructions/{link['ns_family']}")
+
+
+class InstructionRole(SphinxRole):
+    """{insn}`ADDD`: a link to the page of the family, if it has been written."""
+
+    def run(self):
+        try:
+            return [instruction_link(self.text, self.env)], []
+        except KeyError:
+            message = self.inliner.reporter.error(f"no such instruction: {self.text}", line=self.lineno)
+            return [nodes.literal("", self.text)], [message]
+
+
+class SourceRole(SphinxRole):
+    """{src}`ISR 5-15`: cite a source by short name and printed page."""
+
+    def run(self):
+        key, _, page = self.text.partition(" ")
+        if key not in sources.entries():
+            message = self.inliner.reporter.error(f"no such source: {key}", line=self.lineno)
+            return [nodes.Text(self.text)], [message]
+        text = f"{key}{{{'pp.' if ',' in page or ' to ' in page else 'p.'} {page}}}" if page else key
+        return CiteRole()("cite:p", f":cite:p:`{text}`", text, self.lineno, self.inliner, {}, [])
+
+
+class EvidenceRole(SphinxRole):
+    """{evidence}`measured`: how we know the claim beside it."""
+
+    def run(self):
+        if self.text not in EVIDENCE:
+            message = self.inliner.reporter.error(f"evidence is one of {', '.join(EVIDENCE)}", line=self.lineno)
+            return [nodes.Text(self.text)], [message]
+        return [raw(badge(self.text))], []
+
+
+# --- redirects --------------------------------------------------------------------------------
+
+def write_redirects(app, exception) -> None:
+    """Send /instructions/addd/ to /instructions/addi/, and so on for every written page."""
+    if exception or app.builder.name != "dirhtml":
+        return
+    root = Path(app.outdir) / "instructions"
+    for family in isa.families():
+        if page_exists(app.srcdir, family):
+            for name in family.members:
+                target = root / name.lower()
+                if name.lower() != family.slug:
+                    target.mkdir(exist_ok=True)
+                    (target / "index.html").write_text(
+                        f'<!doctype html><meta charset="utf-8"><title>{name}</title>'
+                        f'<link rel="canonical" href="../{family.slug}/">'
+                        f'<meta http-equiv="refresh" content="0; url=../{family.slug}/">'
+                        f'<a href="../{family.slug}/">{name} is described with {family.name}</a>\n', encoding="utf-8")
+
+
+def setup(app) -> dict:
+    for name, directive in {"instruction": Instruction, "example": Example, "flags": Flags, "timings": Timings,
+                            "sweep": Sweep,
+                            "bit-fields": BitFields, "address-sum": AddressSum,
+                            "instruction-index": InstructionIndex,
+                            "annotated-bibliography": AnnotatedBibliography}.items():
+        app.add_directive(name, directive)
+    for name, role in {"insn": InstructionRole, "src": SourceRole, "evidence": EvidenceRole}.items():
+        app.add_role(name, role())
+    static_dirpath = str(Path(__file__).parent / "static")
+    app.connect("builder-inited", lambda app: app.config.html_static_path.append(static_dirpath))
+    app.add_css_file("guide.css")
+    app.connect("doctree-read", italicise_placeholders)
+    app.connect("doctree-resolved", resolve_instruction_links)
+    app.connect("build-finished", write_redirects)
+    return {"version": "0.1", "parallel_read_safe": True, "parallel_write_safe": True}

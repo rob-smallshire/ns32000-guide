@@ -1,0 +1,21 @@
+[project]
+name = "ns32000-guide"
+version = "0.1.0"
+description = "A guide and reference to the National Semiconductor NS32000 family, as a website"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "furo",
+    "myst-parser>=5.2",
+    "sphinx>=9.0,<10",
+    "sphinxcontrib-bibtex>=2.7",
+]
+
+[build-system]
+requires = ["uv_build>=0.12.3,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]

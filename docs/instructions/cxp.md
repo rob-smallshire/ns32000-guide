@@ -57,4 +57,4 @@ Use 58 clocks for the execution, and add the [refill](../timing/cost-model.md#br
 
 ## See also
 
-{insn}`CXPD`, {insn}`RXP`, {insn}`BSR`, [Modules](../architecture/modules.md), [External mode](../addressing-modes/external.md)
+{insn}`CXPD`, {insn}`RXP`, {insn}`BSR`, [Modules](../architecture/modules.md), [External mode](../addressing-modes/external.md), [Object formats](../software/object-formats.md), [Recognising compiled code](../software/compiled-code.md)

@@ -57,4 +57,4 @@ Use 8 clocks for the operation in the [shared model](../timing/cost-model.md), a
 
 ## See also
 
-{insn}`CHECKi`, {insn}`JUMP`, {insn}`BR`, [Program memory](../addressing-modes/memory-space.md)
+{insn}`CHECKi`, {insn}`JUMP`, {insn}`BR`, [Program memory](../addressing-modes/memory-space.md), [Disassembling an old program](../software/disassembling.md)

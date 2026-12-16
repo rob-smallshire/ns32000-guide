@@ -46,7 +46,7 @@ Dynamic RAM must be refreshed. How that slows the processor depends on the board
 | Using gaps between the processor's accesses | Little or none |
 | An interrupt and a program | A regular pause |
 
-To work out the first, find the interval in clocks, and how many clocks the bus is held. Ours has 64 and 4, and the interval grows to 71 because the counter waits for the request to be served.
+To work out the first, find the interval in clocks, and how many clocks the bus is held. Ours loses 3 clocks in every 71 while the bus is busy. The counter asks after 64, and then has to wait for the request to be served. See [Acorn's board](../systems/acorn-32016.md#refresh).
 
 It matters most to straight, simple code, which keeps the bus busy. A long multiplication hardly notices.
 

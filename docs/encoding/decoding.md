@@ -63,4 +63,4 @@ Tables within a program, like those of {insn}`CASEi`, aren't instructions. No de
 
 ## See also
 
-[Map of the first byte](first-byte.md), [Formats](formats.md), [Displacements](displacements.md), [Undefined encodings](undefined.md), [Emulation](../emulation/index.md)
+[Map of the first byte](first-byte.md), [Formats](formats.md), [Displacements](displacements.md), [Undefined encodings](undefined.md), [Emulation](../emulation/index.md), [Custom slaves](custom-slaves.md), [Implied operands](implied-operands.md), [Emulation checklist](../emulation/checklist.md)

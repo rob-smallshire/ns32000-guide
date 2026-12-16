@@ -38,7 +38,7 @@ Details that are easy to overlook when writing an emulator. Each links to the pa
 
 ## Control
 
-- [ ] The return address of a trap is that of the instruction that caused it, and not the next. Even for {insn}`SVC`. [Traps](../architecture/traps.md)
+- [ ] The return address of a trap is that of the instruction that caused it, and not the next, even for {insn}`SVC`. Only a trace trap differs. [Traps](../architecture/traps.md)
 - [ ] {insn}`CXP` and {insn}`RXP` save and load MOD and SB. [Modules](../architecture/modules.md)
 - [ ] {insn}`RETT` and {insn}`RETI` load SB again from the module descriptor.
 - [ ] There are two stack pointers, and the S flag chooses. Traps always use the interrupt stack.

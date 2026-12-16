@@ -119,4 +119,4 @@ handler:
 
 ## See also
 
-{insn}`SVC`, {insn}`BPT`, {insn}`FLAG`, {insn}`RETT`, {insn}`RETI`, {insn}`WAIT`, {insn}`SETCFG`, [Processor Status Register](processor-status-register.md)
+{insn}`SVC`, {insn}`BPT`, {insn}`FLAG`, {insn}`RETT`, {insn}`RETI`, {insn}`WAIT`, {insn}`SETCFG`, [Processor Status Register](processor-status-register.md), [Support chips](../chips/support-chips.md)

@@ -84,3 +84,18 @@ def test_links_go_to_a_page_or_else_to_a_table(site_dirpath):
     assert 'href="../../addressing-modes/register-relative/"' in page
     assert 'href="../../architecture/processor-status-register/#flag-c"' in page
     assert 'href="../effects/#trap-ovf"' in page
+
+
+def test_first_use_of_a_term_is_linked_once(site_dirpath):
+    page = (site_dirpath / "timing" / "boards" / "index.html").read_text()
+    assert len(re.findall(r'href="[^"]*glossary/#term-wait-state"', page)) == 1
+
+
+def test_citations_of_named_parts_have_no_page_prefix(site_dirpath):
+    page = (site_dirpath / "systems" / "pandora" / "index.html").read_text()
+    assert "Pandora 2.1" in page and "p. Pandora" not in page and "p. F00000" not in page
+
+
+def test_nothing_is_left_to_write():
+    for filepath in DOCS_DIRPATH.rglob("*.md"):
+        assert "Not written yet" not in filepath.read_text(), filepath

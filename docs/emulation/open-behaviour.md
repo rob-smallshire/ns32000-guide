@@ -46,4 +46,4 @@ National lists some faults of the NS32016 Rev. N {src}`UI85 pdf 3`. Two of them 
 
 ## See also
 
-[Undefined encodings](../encoding/undefined.md), [Chips](../chips/index.md)
+[Undefined encodings](../encoding/undefined.md), [Chips](../chips/index.md), [Checklist](checklist.md), [Revisions and errata](../chips/errata.md)

@@ -32,4 +32,4 @@ reach bits far beyond the address they are given.
 
 ## See also
 
-[Register](register.md), [immediate](immediate.md), [top of stack](top-of-stack.md)
+[Register](register.md), [immediate](immediate.md), [top of stack](top-of-stack.md), [Codes of the addressing modes](../encoding/modes.md), [Choosing an addressing mode](../guide/choosing-modes.md)

@@ -49,4 +49,4 @@ for an eighth {src}`CG16PRS 2-10`. The NS32CG160 adds `DE`, for direct-exception
 
 ## See also
 
-{insn}`LPRi`, {insn}`LMR`, {insn}`RETI`, [Registers](../architecture/registers.md#configuration)
+{insn}`LPRi`, {insn}`LMR`, {insn}`RETI`, [Registers](../architecture/registers.md#configuration), [Implied operands](../encoding/implied-operands.md), [Embedded processors](../chips/embedded-processors.md)

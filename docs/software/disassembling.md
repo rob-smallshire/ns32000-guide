@@ -51,4 +51,4 @@ in a link table is the start of a procedure.
 
 ## See also
 
-[Recognising compiled code](compiled-code.md), [Encoding](../encoding/index.md), [Pandora and Panos](../systems/pandora.md)
+[Recognising compiled code](compiled-code.md), [Encoding](../encoding/index.md), [Pandora and Panos](../systems/pandora.md), [Implied operands](../encoding/implied-operands.md)

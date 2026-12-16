@@ -33,4 +33,4 @@ We have timed only whole system calls. Pandora's simplest takes about 525 clocks
 
 ## See also
 
-{insn}`RETT`, {insn}`BPT`, {insn}`FLAG`, [Traps and interrupts](../architecture/traps.md)
+{insn}`RETT`, {insn}`BPT`, {insn}`FLAG`, [Traps and interrupts](../architecture/traps.md), [Pandora and Panos](../systems/pandora.md)

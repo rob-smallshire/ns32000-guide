@@ -48,4 +48,4 @@ The execution takes 39 + 8*n* clocks with *n* registers {evidence}`modelled`. Th
 
 ## See also
 
-{insn}`RESTORE`, {insn}`ENTER`, {insn}`MOVi`, [Top of stack](../addressing-modes/top-of-stack.md)
+{insn}`RESTORE`, {insn}`ENTER`, {insn}`MOVi`, [Top of stack](../addressing-modes/top-of-stack.md), [Recognising compiled code](../software/compiled-code.md)

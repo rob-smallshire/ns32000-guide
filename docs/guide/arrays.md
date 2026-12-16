@@ -84,4 +84,4 @@ loop:   ADDD    0(R3), R2
 
 ## See also
 
-[Scaled index](../addressing-modes/scaled-index.md), {insn}`CHECKi`, {insn}`INDEXi`, {insn}`ADDR`, [Strings and blocks](strings.md)
+[Scaled index](../addressing-modes/scaled-index.md), {insn}`CHECKi`, {insn}`INDEXi`, {insn}`ADDR`, [Strings and blocks](strings.md), [Choosing an addressing mode](choosing-modes.md)

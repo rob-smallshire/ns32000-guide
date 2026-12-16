@@ -97,3 +97,6 @@ body[data-theme="dark"] { --ns-series: #338ced; --ns-series2: #e76624; }
 .ns-byte-map .ns-format-4 { background: var(--ns-operand0); }
 .ns-byte-map .ns-format-many { background: var(--ns-size); font-weight: 700; }
 .ns-literal-name { fill: var(--ns-literal); }
+
+/* A table written without headings: Markdown insists on a heading row, so hide the empty one. */
+table.docutils thead:not(:has(th p:not(:empty))) { display: none; }

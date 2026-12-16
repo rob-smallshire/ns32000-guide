@@ -138,4 +138,4 @@ Format 15 is for [custom slave processors](custom-slaves.md). Formats 10, 13, 16
 
 ## See also
 
-[Map of the first byte](first-byte.md), [The parts of an instruction](parts.md), [A decoding algorithm](decoding.md)
+[Map of the first byte](first-byte.md), [The parts of an instruction](parts.md), [A decoding algorithm](decoding.md), [Codes of the addressing modes](modes.md), [Custom slaves](custom-slaves.md)

@@ -675,6 +675,8 @@ class SourceRole(SphinxRole):
             return [nodes.Text(self.text)], [message]
         pdf, page = page.startswith("pdf "), page.removeprefix("pdf ")     # for a book without printed pages
         pages = f"{'PDF ' if pdf else ''}{'pp.' if ',' in page or ' to ' in page else 'p.'} {page}"
+        if re.match(r"[A-Z][a-z]+ |F0[0-9A-F]{4}$", page):      # a named part of a document, or an address in a ROM
+            pages = page
         text = f"{key}{{{pages}}}" if page else key
         return CiteRole()("cite:p", f":cite:p:`{text}`", text, self.lineno, self.inliner, {}, [])
 
@@ -726,6 +728,7 @@ def setup(app) -> dict:
     app.connect("builder-inited", lambda app: app.config.html_static_path.append(static_dirpath))
     app.add_css_file("guide.css")
     app.connect("doctree-read", links.link_mnemonics)
+    app.connect("doctree-read", links.link_terms)
     app.connect("doctree-read", italicise_placeholders)
     app.connect("doctree-resolved", links.resolve)
     app.connect("build-finished", write_redirects)

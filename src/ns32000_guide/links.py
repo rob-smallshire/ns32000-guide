@@ -11,6 +11,7 @@ from html import escape
 from pathlib import Path
 
 from docutils import nodes
+from sphinx import addnodes
 
 from ns32000_guide import isa
 
@@ -108,6 +109,36 @@ def link_mnemonics(app, doctree) -> None:
             continue
         already.add(family.name)
         literal.replace_self(node(app.srcdir, "insn", family.name, literal.deepcopy()))
+
+
+# Words that mean only one thing in this guide. "Page", "format" or "trap" would catch too much.
+TERMS = ("bus cycle", "displacement", "effective address", "instruction queue", "link table",
+         "procedure descriptor", "refresh", "scale factor", "slave processor", "supervisor mode", "wait state")
+TERM_PATTERN = re.compile(rf"\b({'|'.join(TERMS)})(s|es)?\b", re.IGNORECASE)
+
+
+def link_terms(app, doctree) -> None:
+    """Link the first use of each technical term on a page to the glossary, unless the page already does."""
+    docname = app.env.docname
+    if docname.startswith(("glossary", "bibliography", "references")):
+        return
+    seen = {x["reftarget"].lower() for x in doctree.findall(addnodes.pending_xref) if x.get("reftype") == "term"}
+    for text in list(doctree.findall(nodes.Text)):
+        if _within(text, nodes.reference, addnodes.pending_xref, nodes.title, nodes.term, nodes.literal, nodes.strong,
+                   nodes.literal_block, nodes.raw, nodes.comment, nodes.thead, addnodes.toctree):
+            continue
+        rest, pieces = str(text), []
+        while match := next((m for m in TERM_PATTERN.finditer(rest) if m[1].lower() not in seen), None):
+            seen.add(match[1].lower())
+            pieces += [nodes.Text(rest[:match.start()]), _term(docname, match[1].lower(), match[0])]
+            rest = rest[match.end():]
+        if pieces:
+            text.parent.replace(text, [*pieces, nodes.Text(rest)])
+
+
+def _term(docname: str, term: str, words: str) -> addnodes.pending_xref:
+    return addnodes.pending_xref("", nodes.inline("", words, classes=["std", "std-term"]), refdomain="std", reftype="term",
+                                 reftarget=term, refexplicit=True, refdoc=docname, refwarn=True)
 
 
 def _within(inner: nodes.Node, *kinds: type) -> bool:

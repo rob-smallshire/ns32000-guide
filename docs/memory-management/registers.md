@@ -126,4 +126,4 @@ Like the NS32532, with more: breakpoint registers of its own, and fields that re
 
 ## See also
 
-{insn}`LMR`, {insn}`SMR`, [Address translation](translation.md), [Aborts](aborts.md), [Debugging](debugging.md)
+{insn}`LMR`, {insn}`SMR`, [Address translation](translation.md), [Aborts](aborts.md), [Debugging](debugging.md), [Support chips](../chips/support-chips.md)

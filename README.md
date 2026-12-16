@@ -47,6 +47,9 @@ After adding or changing an `example`, run `tools/refresh.sh`. It needs `ns32k-r
 | ```` ```{sweep} 2 ffsd ```` | A plot of measured clocks against National's range |
 | ```` ```{two-limits} ```` | Execution and bus time side by side: `instruction \| execution \| bus` |
 | ```` ```{operand-costs} address ````, ```` ```{cost-accuracy} ```` | The cost model's tables |
+| ```` ```{all-timings} ````, ```` ```{model-clocks} ```` | Every measurement; the full model's internal clocks, as `key \| meaning` |
+| ```` ```{instruction-format} 4 ````, ```` ```{first-byte-map} ```` | The layout of a format; the map of all 256 first bytes |
+| ```` ```{memory-picture} Title ```` | Memory, highest address first: `address \| contents \| role` |
 | ```` ```{effects-table} ```` | Every family's operation, flags and traps |
 | ```` ```{bit-fields} Title ```` | A register's layout: `name \| width \| role` |
 | ```` ```{address-sum} ```` | How an effective address is formed |
@@ -54,7 +57,9 @@ After adding or changing an `example`, run `tools/refresh.sh`. It needs `ns32k-r
 | `` `ADDD` `` | The same, where a section first mentions it. Plain code links itself |
 | ``{mode}`register relative` ``, ``{flag}`C` ``, ``{trap}`DVZ` `` | A link to where each is described |
 | ``{anchor}`flag-c` `` | A place to link to |
-| ``{src}`ISR 5-15` `` | A citation, by short name and printed page |
+| ``{src}`ISR 5-15` `` | A citation, by short name and printed page, or `pdf` and the PDF page |
 | ``{evidence}`measured` `` | How we know: documented, measured, modelled or inferred |
+
+The first use on each page of certain technical terms, listed in `links.py`, links itself to the glossary.
 
 No licence has been chosen yet.

@@ -1,4 +1,5 @@
 # National's own timing table for the NS32016: ISR B-5 to B-10, for instructions with one or two general operands.
+# Floating point is in ns32000_guide.national.
 # form: which operands are in memory (M) or registers (R); x is either. The columns from tea to tcy count each
 # kind of cost, and l is multiplied by the operation length in bytes. ns32000_guide.national adds them up.
 family	form	tea	topb	topw	topd	topi	tcy	l	note
@@ -62,3 +63,26 @@ MOVZiD	any	2	0	0	1	1	5	0
 NEGi	any	2	0	0	0	2	5	0	
 NOTi	any	2	0	0	0	2	5	0	
 Scondi	any	1	0	0	0	1	9-10	0	9 if false, 10 if true
+TBITi	xM	2	1	0	0	1	14	0	
+TBITi	xR	1	0	0	0	1	4	0	
+SBITi	xM	2	2	0	0	1	15	0	
+SBITi	xR	1	0	0	0	1	7	0	
+SBITIi	xM	2	2	0	0	1	15	0	
+SBITIi	xR	1	0	0	0	1	7	0	
+CBITi	xM	2	2	0	0	1	15	0	
+CBITi	xR	1	0	0	0	1	7	0	
+CBITIi	xM	2	2	0	0	1	15	0	
+CBITIi	xR	1	0	0	0	1	7	0	
+IBITi	xM	2	2	0	0	1	17	0	
+IBITi	xR	1	0	0	0	1	9	0	
+CVTP	any	2	0	0	1	0	7	0	
+EXTi	Mx	2	0	0	1	1	19-29	0	the field in memory
+EXTi	Rx	2	0	0	0	1	17-51	0	the field in a register
+EXTSi	any	2	0	0	1	1	26-36	0	
+INSi	xM	2	0	0	2	1	29-39	0	the field in memory
+INSi	xR	1	0	0	0	1	28-96	0	the field in a register
+INSSi	any	2	0	0	2	1	39-49	0	
+INDEXi	any	2	0	0	0	2	25	16	
+ADJSPi	any	1	0	0	0	1	6	0	
+LPRi	any	1	0	0	0	1	19-33	0	
+SPRi	any	1	0	0	0	1	21-27	0	

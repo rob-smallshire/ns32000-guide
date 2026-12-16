@@ -49,7 +49,10 @@ class Machine:
         name, flags = family.name, self.flags
         if name == "Scondi":
             return self.write(rest.strip(), size, holds(mnemonic[1:-1], flags))
-        src, dest = (t.strip() for t in rest.split(","))
+        operands = [t.strip() for t in rest.split(",")]
+        if name[1:4] == "BIT" or name in ("CVTP", "EXTi", "EXTSi", "INSi", "INSSi"):
+            return self.bits(name, size, operands)
+        src, dest = operands
         if name == "ADDR":
             parts = re.fullmatch(r"(?:@(\d+)|(-?\d+)\((\w+)\))", src)
             if not parts:
@@ -107,6 +110,47 @@ class Machine:
             raise NotImplementedError(name)
         flags["F"] = int(exact != signed(exact, size))
         return self.write(dest, size, total)
+
+
+def _place(self, base: str, offset: int, size: int) -> tuple[str, int, int]:
+    """Where a bit is: the name of the register or memory that holds it, its length, and the bit within it."""
+    if re.fullmatch("R[0-7]", base):
+        return base, 4, offset
+    based = re.fullmatch(r"(\d+)\((R[0-7])\)", base)
+    if not based:
+        return base, 4, offset
+    address = int(based[1]) + self.places[based[2]] + offset // 8
+    return f"{'byte' if size == 1 else 'double word'} at H'{address:X}", size, offset % 8
+
+
+def _bits(self, name: str, size: int | None, operands: list[str]) -> None:
+    if name[1:4] == "BIT":
+        offset, base = operands
+        where, length, bit = _place(self, base, signed(self.read(offset, size), size), 1)
+        old = self.read(where, length)
+        self.flags["F"] = old >> bit & 1
+        if name[0] != "T":
+            self.write(where, length, {"S": old | 1 << bit, "C": old & ~(1 << bit), "I": old ^ 1 << bit}[name[0]])
+    elif name == "CVTP":
+        offset, base, dest = operands
+        shift, register = re.fullmatch(r"(\d+)\((\w+)\)", base).groups()
+        self.write(dest, 4, 8 * (int(shift) + self.places[register]) + self.places[offset])
+    else:
+        if name in ("EXTi", "INSi"):
+            offset, count = self.places[operands[0]], int(operands[3])
+            base, other = (operands[1], operands[2]) if name == "EXTi" else (operands[2], operands[1])
+        else:
+            offset, count = int(operands[2]), int(operands[3])
+            base, other = operands[:2] if name == "EXTSi" else operands[1::-1]
+        where, length, bit = _place(self, base, signed(offset, 4), 4)
+        mask, old = (1 << count) - 1, self.read(where, length)
+        if name.startswith("EXT"):
+            self.write(other, size, old >> bit & mask)
+        else:
+            self.write(where, length, old & ~(mask << bit) | (self.read(other, size) & mask) << bit)
+
+
+Machine.bits = _bits
 
 
 def divide(name: str, dividend: int, divisor: int) -> int:

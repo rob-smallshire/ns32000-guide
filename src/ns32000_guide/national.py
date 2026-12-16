@@ -59,13 +59,46 @@ def _address(text: str, access: str) -> int:
     return 7 + 7 if text.count("(") == 2 else 5
 
 
+# ISR B-12. For each form: addresses found, double words moved, and clocks. Where a pair is given, the
+# first is for single precision and the second for double.
+FLOATS = {
+    "MOVf": {"MM": (2, (2, 4), 23), "RR": (0, 0, 27), "MR": (1, (1, 2), 23), "RM": (0, (1, 2), 27)},
+    "ADDf": {"MM": (2, (3, 6), 70), "RR": (0, 0, 74), "MR": (1, (1, 2), 70), "RM": (1, (2, 4), 70)},
+    "MULf": {"MM": (2, (3, 6), (44, 58)), "RR": (0, 0, (48, 62)), "MR": (1, (1, 2), (44, 58)), "RM": (1, (2, 4), (44, 58))},
+    "DIVf": {"MM": (2, (3, 6), (85, 115)), "RR": (0, 0, (89, 119)), "MR": (1, (1, 2), (85, 115)), "RM": (1, (2, 4), (85, 115))},
+    "ABSf": {"MM": (1, (2, 4), 20), "RR": (0, 0, 24), "MR": (1, (1, 2), 20), "RM": (0, (1, 2), 24)},
+    "CMPf": {"MM": (2, (2, 4), 45), "RR": (0, 0, 49), "MR": (1, (1, 2), 45), "RM": (1, (1, 2), 45)},
+    "MOVLF": {"MM": (1, 3, 23), "RR": (0, 0, 27), "MR": (1, 2, 23), "RM": (0, 1, 27)},
+    "MOVFL": {"MM": (1, 3, 22), "RR": (0, 0, 26), "MR": (1, 1, 22), "RM": (0, 2, 26)}}
+FLOATS |= {"SUBf": FLOATS["ADDf"], "NEGf": FLOATS["ABSf"]}
+
+
+def _float(family: isa.Family, precision: str, texts: list[str]) -> int:
+    """A floating-point instruction: each double word costs 4 clocks to pass to or from the FPU, and its
+    transfer on the bus if it is in memory."""
+    form = "".join("R" if _is_register(text) else "M" for text in texts)
+    addresses, words, clocks = ((v[precision == "L"] if isinstance(v, tuple) else v) for v in FLOATS[family.name][form])
+    in_memory = [(text, o) for text, o in zip(texts, family.operands, strict=True) if not _is_register(text)]
+    chosen = in_memory if addresses == 2 else in_memory[:addresses]
+    total = clocks + 4 * words + sum(_address(text, o.access_class) for text, o in chosen)
+    size = {"F": 4, "L": 8}
+    for text, o in in_memory:
+        letter = precision if o.access.endswith(".f") else o.access[-1]
+        doubles = size[letter] // 4             # a double-precision number is two double words
+        total += _transfer(text, 4) * doubles * (2 if o.access_class == "rmw" else 1)
+    return total
+
+
 def estimate(source: str) -> tuple[int, int]:
     """The least and greatest clocks that National gives for one instruction."""
     mnemonic, _, rest = source.partition(" ")
     family = isa.family(mnemonic)
+    if family.name in FLOATS:
+        clocks = _float(family, family.members[mnemonic].get("f", ""), [t.strip() for t in re.split(r",(?![^\[]*\])", rest)])
+        return clocks, clocks
     length = isa.INTEGER_LENGTHS.get(family.members[mnemonic].get("i", ""), 0)
     texts = [t.strip() for t in re.split(r",(?![^\[]*\])", rest)]
-    general = [(text, o) for text, o in zip(texts, family.operands, strict=True) if o.kind == "gen"]
+    general = [(text, o) for text, o in zip(texts, family.operands) if o.kind == "gen"]   # offset+length is two texts
     if family.name not in table():
         raise ValueError(f"National's table has no entry for {source}")
     for form, row in table()[family.name].items():
@@ -75,6 +108,7 @@ def estimate(source: str) -> tuple[int, int]:
     else:
         raise ValueError(f"National's table has no form for {source}")
 
+    general = general[:2]
     addressed = general[:int(row["tea"])]
     if len(addressed) == 1 and len(general) == 2 and _is_register(general[0][0]):
         addressed = general[1:]                      # the one that isn't a register
@@ -87,8 +121,8 @@ def estimate(source: str) -> tuple[int, int]:
         clocks += sum(_transfer(text, length) * share for text, share in zip(sized, shares, strict=True))
     for column, size in (("topb", 1), ("topw", 2), ("topd", 4)):
         for text, operand in general:
-            if int(row[column]) and operand.access.endswith("." + {1: "B", 2: "W", 4: "D"}[size]):
-                clocks += _transfer(text, size)
+            if operand.access_class == "regaddr" or operand.access.endswith("." + {1: "B", 2: "W", 4: "D"}[size]):
+                clocks += _transfer(text, size) * int(row[column])
     clocks += int(row["l"]) * length
     low, _, high = row["tcy"].partition("-")
     return clocks + int(low), clocks + int(high or low)

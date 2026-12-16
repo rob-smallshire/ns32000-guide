@@ -3,6 +3,8 @@ name = "ns32000-guide"
 version = "0.1.0"
 description = "A guide and reference to the National Semiconductor NS32000 family, as a website"
 readme = "README.md"
+license = "MIT AND CC-BY-4.0"
+license-files = ["LICENSE-*.txt"]
 requires-python = ">=3.12"
 dependencies = [
     "furo",

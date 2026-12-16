@@ -7,7 +7,7 @@ root_doc = "index"
 exclude_patterns = ["_build"]
 nitpicky = True
 
-copyright = "2026, Robert Smallshire and contributors"
+copyright = "2026, Robert Smallshire and contributors. Text CC BY 4.0, code and data MIT"
 highlight_language = "none"
 
 html_theme = "furo"

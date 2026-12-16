@@ -62,4 +62,7 @@ After adding or changing an `example`, run `tools/refresh.sh`. It needs `ns32k-r
 
 The first use on each page of certain technical terms, listed in `links.py`, links itself to the glossary.
 
-No licence has been chosen yet.
+## Licence
+
+The text and diagrams are under [CC BY 4.0](LICENSE-CC-BY-4.0.txt). The code, the examples in the pages and
+the files in `data/` are under the [MIT licence](LICENSE-MIT.txt).

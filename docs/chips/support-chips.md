@@ -15,12 +15,18 @@ These are slaves with instructions of their own, such as {insn}`LMR`. They also 
 
 **A board must be designed for one.** The processor needs extra clocks and a different arrangement of address signals.
 
-## Clock: NS32201, NS32C201 and NS32301
+## Clock: NS32201 and NS32C201
 
 The *Timing Control Unit* divides a crystal by two, and gives the processor its two-phase clock. It also makes the read and write signals, and adds {term}`wait states <wait state>`
 when the memory asks {src}`DB86 pdf 536`.
 
 So a 12 MHz crystal means a 6 MHz processor.
+
+National also announced an **NS32301,** a 28-pin version for up to 15 MHz that supports the burst reads of the NS32332 {src}`DB86 4-49`.
+We have found no evidence that it was ever sold. Its datasheet is marked "Advanced Information", which National used for
+devices still to come {src}`DB86 1-11`.
+
+The NS32332 needs an external TCU {src}`DB86 pdf 90`. The NS32532 has no need of one {src}`CPUNS32K`.
 
 ## Interrupts: NS32202
 

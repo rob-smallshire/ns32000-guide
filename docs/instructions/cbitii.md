@@ -27,10 +27,11 @@ See [A lock](../guide/bits.md#a-lock) for the whole sequence.
 ## Timing
 
 ```{timings}
-- | CBITIB R1, 0(R3) | Bit in memory
+7 bits-cbitid-r | CBITID R1, R0 | Bit in a register
+7 bits-cbitib-m | CBITIB R1, 0(R3) | Bit in memory
 ```
 
-We haven't timed it. National gives it the same time as `CBITi`, and `SBITIi` did match `SBITi` {evidence}`measured`. See [the cost model](sbiti.md#cost-model).
+It takes the same time as {insn}`CBITi`, on a board that has no use for the signal. See [the cost model](sbiti.md#cost-model).
 
 ## Uses and pitfalls
 

@@ -64,6 +64,13 @@ All four cost the same as [register relative](register-relative.md#cost) {eviden
 3 m-pc0 | MOVD buf1+0, R0 | Program, even address, 4-byte displacement
 ```
 
+## Addresses beyond 24 bits
+
+The NS32016 has 24 address lines, so it can reach 16 MB. If an address comes to more, the top byte is ignored, and it wraps round to the beginning. That is so for loads and stores, whether the excess comes from a
+register, a displacement or a scaled index {evidence}`measured`. Nothing traps. Registers still hold all 32 bits, and {insn}`ADDR` gives them all.
+
+Don't keep flags in the top byte of a pointer to save space. A later processor, with 32 bits of address, would use them.
+
 ## Uses and pitfalls
 
 - **Put the busiest variables nearest the register.** Displacements from -64 to 63 take one byte. That covers 16 double

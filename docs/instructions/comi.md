@@ -28,18 +28,21 @@ The complement of 0 is -1.
 
 ## Timing
 
-We haven't timed `COMi`. National's figures are:
-
 ```{timings}
-- | COMD R1, R0 | Registers
-- | COMD 4(R3), R0 | From memory, even address
-- | COMD R1, 4(R3) | To memory, even address
+7 simple-comd-rr | COMD R1, R0 | Registers
+7 simple-comd-mr | COMD 4(R3), R0 | From memory, even address
+7 simple-comd-rm | COMD R1, 4(R3) | To memory, even address
 ```
 
 ### Cost model
 
-To match National between registers, allow 8 clocks for the operation in the [shared model](../timing/cost-model.md)
-{evidence}`inferred`.
+Use the [shared model](../timing/cost-model.md), with these clocks for the operation {evidence}`modelled`:
+
+```{model-clocks}
+COMi.register | Register to register
+COMi | Memory to register
+COMi.memory + register_to_memory | Register to memory
+```
 
 ## Uses and pitfalls
 

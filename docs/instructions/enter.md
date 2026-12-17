@@ -36,19 +36,19 @@ Between the old FP and the saved R0 lie 16 bytes for local variables. They hold 
 ## Timing
 
 ```{timings}
-3 enter-0 | ENTER [], 0; EXIT [] | No registers | 49
-3 enter-1 | ENTER [R0], 0; EXIT [R0] | One | 72
-3 enter-2 | ENTER [R0, R1], 0; EXIT [R0, R1] | Two | 95
-3 enter-7 | ENTER [R0, R1, R2, R3, R4, R5, R6], 0; EXIT [R0, R1, R2, R3, R4, R5, R6] | Seven | 210
-3 enter-local | ENTER [], 16; EXIT [] | With local variables | 49
+7 frames-enter-0 | ENTER [], 8 | No registers | –
+7 frames-enter-1 | ENTER [R0], 8 | One | –
+7 frames-enter-2 | ENTER [R0, R1], 8 | Two | –
+7 frames-enter-3 | ENTER [R0, R1, R2, R3], 8 | Four | –
+3 enter-2 | ENTER [R0, R1], 0; EXIT [R0, R1] | Two, with its `EXIT` | 95
 ```
 
-**The first register costs about 16 clocks more than each one after it.** National's table doesn't mention this
-{src}`ISR B-7`. The size of the local variables makes no difference.
+**The first register costs about 5 clocks more than each one after it.** National's table doesn't mention this
+{src}`ISR B-7`. The size of the local variables makes no difference {evidence}`measured`.
 
 ### Cost model
 
-The execution takes 28 clocks with an empty list, and 38 + 8*n* with *n* registers {evidence}`modelled`. The bus always has less to do. These take the
+The execution takes 23 clocks with an empty list, and 30 + 10*n* with *n* registers {evidence}`modelled`. The bus always has less to do. These take the
 stack to be even.
 
 ## Uses and pitfalls

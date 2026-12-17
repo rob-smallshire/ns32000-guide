@@ -31,6 +31,9 @@ Add a constant.
 3 addl | ADDL F4, F0 | Registers, double precision | 74
 3 mf-addf-a | ADDF 4(R3), F0 | Source in memory, even address | 86
 3 ml-addl-a | ADDL 8(R3), F0 | The same, double precision | 97
+7 float-addf-rm | ADDF F1, 4(R3) | Destination in memory, even address
+7 float-addl-rm | ADDL F4, 16(R3) | The same, double precision
+7 float-addf-mm | ADDF 4(R3), 8(R3) | Both in memory
 ```
 
 **The time depends on the numbers,** and National's single figure is nearly the worst case. Double precision takes no longer.

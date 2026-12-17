@@ -36,14 +36,14 @@ Adding -1 and the carry leaves R0 as it was, and carries out again.
 
 ## Timing
 
-National gives the same times as for `ADDi` {src}`ISR B-5`. We haven't timed it ourselves, so we assume they are
-the same on the chip {evidence}`inferred`. See [the cost model for ADDi](addi.md#cost-model).
-
 ```{timings}
-- | ADDCD R1, R0 | Registers
-- | ADDCD 4(R3), R0 | From memory, even address
-- | ADDCD R1, 4(R3) | To memory, even address
+7 simple-addcd-rr | ADDCD R1, R0 | Registers
+7 simple-addcd-mr | ADDCD 4(R3), R0 | From memory, even address
+7 simple-addcd-rm | ADDCD R1, 4(R3) | To memory, even address
+7 simple-addcd-mm | ADDCD 4(R3), 8(R3) | Memory to memory, both even
 ```
+
+It takes exactly as long as {insn}`ADDi` in every form {evidence}`measured`, so use [the cost model for ADDi](addi.md#cost-model).
 
 ## Uses and pitfalls
 

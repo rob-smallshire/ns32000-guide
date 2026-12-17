@@ -13,7 +13,7 @@ These figures are for an NS32081 with an NS32016, in clocks of the processor. We
 | {insn}`MOVFL` | 30 | | 26 |
 | {insn}`MOVLF` | | 33 | 27 |
 | {insn}`MOVif`, double word | 47 to 79 | | 59 |
-| {insn}`TRUNCfi` {insn}`ROUNDfi`, double word | 60 to 69 | 64 to 67 | 70 |
+| {insn}`TRUNCfi` {insn}`ROUNDfi`, double word | 60 to 73 | 64 to 73 | 70 |
 | {insn}`FLOORfi`, double word | 66 to 84 | 66 to 84 | 70 |
 
 {evidence}`measured`
@@ -45,21 +45,25 @@ The pages on {insn}`ADDf`, {insn}`MOVif` and the others show where it applies.
 The processor has to fetch the operand and pass it on. Add [its own cost](../timing/cost-model.md#operands), as for any instruction, and then this for the passing
 {evidence}`modelled`:
 
-| | Single | Double |
-|---|---|---|
-| Source in memory | 6 | 13 |
-| Destination in memory, only written | 12 | 18 |
+```{model-clocks}
+slave.load | Source in memory, single
+slave.load + slave.load.more | Source in memory, double
+slave.store | Destination in memory, single
+slave.store + slave.store.more | Destination in memory, double
+```
 
-With a one-byte displacement and an even address, these come to:
+With a one-byte displacement and an even address, we measured these as the whole difference:
 
 | In memory | Single | Double | National |
 |---|---|---|---|
-| Source | 17 | 32 | 12 or 23 |
-| Destination of `MOVf` | 23 | 37 | 11 or 22 |
+| Source | 17.5 | 33 | 12 or 23 |
+| Destination of `MOVf` | 23 | 38 | 11 or 22 |
 
 An odd address adds 4 clocks to a single, and 8 or 9 to a double.
 
-For a destination that is read as well as written, such as that of `ADDF F1, 4(R3)`, the model falls a little short. We measured 43 clocks more than between registers, or 49 at an odd address.
+An integer needs none of this. Take 2 clocks off its own cost as the source of {insn}`MOVif`, and 3 off as the result of {insn}`TRUNCfi` and the like.
+
+For a destination that is read as well as written, such as that of `ADDF F1, 4(R3)`, the model falls a little short. We measured 43 or 44 clocks more than between registers, or 49 at an odd address. In double precision it is 73.
 
 **So keep numbers in registers.** It takes less time to add two than to fetch and store them.
 

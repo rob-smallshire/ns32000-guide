@@ -48,11 +48,25 @@ An operating system's first steps after reset, to make stacks and traps work:
 ## Timing
 
 ```{timings}
-- | LPRD FP, R0 | From a register
-- | LPRD SB, 4(FP) | From memory
+7 system-lpr-fp | LPRD FP, R6 | From a register
+7 system-lpr-intbase | LPRD INTBASE, R6 | INTBASE or PSR
+7 system-lpr-upsr | LPRB UPSR, R6 | UPSR
+7 system-lpr-fp-m | LPRD FP, 4(R3) | From memory, even address
 ```
 
-National gives a range, without saying what decides it. We haven't timed it.
+SP, SB and MOD take as long as FP. **It is slow,** at ten times the cost of a move between general registers.
+
+### Cost model
+
+Use the [shared model](../timing/cost-model.md), with these clocks for the operation {evidence}`modelled`:
+
+```{model-clocks}
+LPRi.register | From a register
+LPRi | From memory
+LPRi.INTBASE | INTBASE, as well
+LPRi.PSR | PSR, as well
+LPRi.UPSR | UPSR, as well
+```
 
 ## Uses and pitfalls
 

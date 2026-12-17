@@ -59,8 +59,9 @@ Neither its timing nor that of the NS32332 is covered by this guide. With a pipe
 
 ## Telling them apart
 
-No instruction reports the type. A program can try something that only the later chips have, such as reading CFG with {insn}`SPRi`, and catch the {trap}`UND` trap.
-We haven't tested this {evidence}`inferred`.
+No instruction reports the type. A program can try something that only the later chips have, and catch the {trap}`UND` trap. {insn}`CINV` is one, as format 14 has no such operation on an NS32016, and it trapped on our Rev. K {evidence}`measured`. It needs supervisor mode.
+
+**Don't try reading CFG with {insn}`SPRi`.** Only the later chips have it, but on an NS32016 Rev. K it doesn't trap. It gives 8 {evidence}`measured`.
 
 ## See also
 

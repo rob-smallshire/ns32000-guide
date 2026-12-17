@@ -43,16 +43,25 @@ The largest product of two double words.
 3 meib | MEIB R1, R2 | Byte, registers
 3 meiw | MEIW R1, R2 | Word, registers
 2 meid | MEID R1, R2 | Double word, registers
-- | MEID 4(R3), R0 | From memory, even address
-- | MEID R1, 4(R3) | To memory, even address
+7 multiply-meid-mr | MEID 0(R3), R4 | Source in memory, even address
+7 multiply-meid-rm | MEID R1, 8(R3) | Destination in memory, even address
+7 multiply-meid-mm | MEID 0(R3), 8(R3) | Both in memory
 ```
 
 The operands' values make no difference {evidence}`measured`.
 
 ### Cost model
 
-Use the [shared model](../timing/cost-model.md). Between registers, the operation takes 31 clocks plus 16 for each byte of
-length: 47, 63 or 95 {evidence}`modelled`. We haven't timed it with operands in memory.
+In the [shared model](../timing/cost-model.md), the operation takes 16 clocks for each byte of length, and as well {evidence}`modelled`:
+
+```{model-clocks}
+MEIi.register | Both in registers
+MEIi | Source in memory
+MEIi.store | Destination in memory
+MEIi.memory | Both
+```
+
+**The destination moves in halves.** Count one transfer to read its low half, and two to write both halves, each of the length in the mnemonic. So `MEIB` to memory takes as many bus cycles as `MEIW` at an even address.
 
 ## Uses and pitfalls
 
@@ -60,7 +69,7 @@ length: 47, 63 or 95 {evidence}`modelled`. We haven't timed it with operands in 
 - **For signed numbers, correct the high half.** If one operand is negative, subtract the other from the high
   half. If both are, do both.
 - **Name the even register.** On an NS32016 Rev. K, `MEIW R2, R1` uses R1 for the low half and R0 for the high half
-  {evidence}`measured`, but National doesn't define it.
+  {evidence}`measured`. R3, R5 and R7 likewise pair with the even register below them, at every length. National doesn't define it.
 
 ## See also
 

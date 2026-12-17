@@ -45,16 +45,23 @@ To add 16-digit numbers, with the low half first:
 ```{timings}
 3 addpd | BICPSRB 1; MOVD R2, R0; ADDPD R1, R0 | Registers: without a carry, and with one | 20 or 22
 3 addpb | BICPSRB 1; MOVD R2, R0; ADDPB R1, R0 | Bytes | 20 or 22
-- | ADDPD 4(R3), R0 | Source in memory
-- | ADDPD R0, 4(R3) | Destination in memory
+7 bits-addpd-mr | ADDPD 4(R3), R0 | Source in memory
+7 bits-addpd-rm | ADDPD R5, 4(R3) | Destination in memory
 ```
 
-The times are for `ADDPi` alone. **It takes half as long again as National says,** and all lengths take the same time.
+The times are for `ADDPi` alone. **Between registers it takes half as long again as National says,** and all lengths take the same time.
 
 ### Cost model
 
-Between registers it takes 29 clocks, or 31 if C is set at the end {evidence}`modelled`. For operands in memory, add them as in the
-[shared model](../timing/cost-model.md).
+Use the [shared model](../timing/cost-model.md), with these clocks for the operation {evidence}`modelled`:
+
+```{model-clocks}
+decimal | Destination in a register
+decimal.carry | … if C is set at the end
+decimal + decimal.memory + register_to_memory | Register to memory
+```
+
+We only timed the last without a carry.
 
 ## Uses and pitfalls
 

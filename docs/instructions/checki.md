@@ -39,11 +39,13 @@ done:
 
 ```{timings}
 3 checkd | CHECKD R0, 0(R3), R1 | Bounds in memory, even address | 28 to 32
+7 bits-checkb-rm | CHECKB R0, 0(R3), R1 | Bytes, inside the bounds | 24
+7 bits-checkd-mm | CHECKD R0, 4(R3), 16(R3) | The number in memory too, inside the bounds | 42
 ```
 
-The times depend on the number {evidence}`measured`:
+The times depend on the number {evidence}`measured`. For `CHECKD`:
 
-| | Clocks | National |
+|  | Clocks | National |
 |---|---|---|
 | Inside | 36.5 | 32 |
 | Too low | 35.5 | 31 |
@@ -53,11 +55,11 @@ The times depend on the number {evidence}`measured`:
 
 Use the [shared model](../timing/cost-model.md), with these clocks for the operation {evidence}`modelled`:
 
-| | Clocks |
+|  | Clocks |
 |---|---|
 | Inside | 12, and count both bounds read |
 | Too low | 11, and count both |
-| Too high | 17, and count only the upper |
+| Too high | 18, and count only the upper |
 
 ## Uses and pitfalls
 

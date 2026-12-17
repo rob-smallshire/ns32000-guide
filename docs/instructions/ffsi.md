@@ -12,6 +12,8 @@ becomes 0 and F is set {src}`ISR 5-68`. Bit 0 is the least significant.
 **Set the offset before you start.** It is an input as well as the result. It must lie within the
 base: 0 to 7 for `FFSB`, 0 to 15 for `FFSW` and 0 to 31 for `FFSD`. Otherwise the result is undefined.
 
+**Bits below the start don't count.** If the only 1 bits are there, the result is the same as for a base of zero {evidence}`measured`.
+
 **The offset is always a byte,** whatever the length of the base. In a register, the top three bytes
 keep their old value, so clear them first if you want to use the whole register afterwards.
 
@@ -51,16 +53,26 @@ from 31 to 131, depending on where the first 1 bit was {src}`PROBE`:
 :national: 124 128
 ```
 
+```{timings}
+7 bits-ffsd | FFSD R1, R0 | Registers, starting at bits from 0 to 31 | 124 to 128
+7 bits-ffsb | FFSB R1, R0 | The same for a byte, from 0 to 7 | 52 to 56
+7 bits-ffsd-m | FFSD 4(R3), R0 | Base in memory, even address | 134 to 138
+```
+
 ### Cost model
 
-For operands in registers and a search starting at bit 0 {evidence}`measured`:
+Use these as the whole time between registers, with decoding included {evidence}`modelled`. *s* is the bit that the search starts at, and *p* the one that it finds:
 
-| Case | Clocks |
-|---|---|
-| First 1 bit at position *p* | 38 + 3*p* |
-| Base is zero | 31 |
+| Case | From bit 0 | From a later bit |
+|---|---|---|
+| Found | 38 + 3*p* | 40 + *s* + 3 × (*p* − *s*) |
+| Not found | 31 | 33 + *s* |
 
-The length makes no difference: `FFSB` and `FFSW` take the same time as `FFSD` to find the same bit.
+The length makes no difference: `FFSB` and `FFSW` take the same time as `FFSD` to find the same bit. For a base in memory, add
+[the operand's own cost](../timing/cost-model.md#operands).
+
+It looks as if the chip first shifts the base down by *s* places, and stops if nothing is left. Otherwise it looks at one bit after another {evidence}`inferred`.
+**So starting late is quicker than searching from 0,** if there is something to find: each bit skipped costs 1 clock, and each one searched costs 3.
 
 ### Why National's figure differs
 
@@ -78,13 +90,6 @@ operands into account {src}`ISR B-1`, but nothing in the table says this is such
 Two differences remain. The true worst case is about 3 clocks over National's. And a base of zero, which
 you'd expect to take longest, is the quickest of all, so the chip probably checks for zero before it
 searches {evidence}`inferred`.
-
-:::{admonition} What we haven't tested
-:class: note
-We timed one chip, an NS32016 Rev. K, and only searches that start at bit 0. A search that starts higher up,
-or a base whose only 1 bits are below the start, may behave differently. Both are
-[open questions](../open-questions/index.md).
-:::
 
 ## Uses and pitfalls
 

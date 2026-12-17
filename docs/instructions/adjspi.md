@@ -31,15 +31,20 @@ Make room for as many bytes as a local variable says.
 ## Timing
 
 ```{timings}
-- | ADJSPB 16 | Immediate | 10
-- | ADJSPD R0 | Register
-- | ADJSPD -4(FP) | Double word in memory
+7 system-adjspb-i | ADJSPB 0 | Immediate | 10
+7 system-adjspd-r | ADJSPD R5 | Register
+7 system-adjspd-m | ADJSPD 4(R3) | Double word in memory
 ```
 
 ### Cost model
 
-We haven't timed it. To match National for a register, allow 5 clocks for the operation in the [shared model](../timing/cost-model.md)
-{evidence}`inferred`.
+Use the [shared model](../timing/cost-model.md), with these clocks for the operation {evidence}`modelled`:
+
+```{model-clocks}
+ADJSPi.immediate | Immediate
+ADJSPi.register | Register
+ADJSPi | Memory
+```
 
 ## Uses and pitfalls
 

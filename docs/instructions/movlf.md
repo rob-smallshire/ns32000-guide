@@ -24,8 +24,9 @@ Round the double in F0 and F1, and store it.
 ## Timing
 
 ```{timings}
-3 movlf | MOVLF F2, F0 | Registers | 27
-- | MOVLF F2, 4(R3) | Destination in memory
+3 movlf | MOVLF F2, F0 | Registers
+7 float-movlf-mr | MOVLF 8(R3), F0 | Source in memory
+7 float-movlf-rm | MOVLF F4, 16(R3) | Destination in memory
 ```
 
 ### Cost model

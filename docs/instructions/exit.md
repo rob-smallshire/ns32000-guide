@@ -32,16 +32,17 @@ Whatever lies between the registers and the old FP is discarded.
 ## Timing
 
 ```{timings}
-3 enter-0 | ENTER [], 0; EXIT [] | No registers | 49
-3 enter-1 | ENTER [R0], 0; EXIT [R0] | One | 72
-3 enter-2 | ENTER [R0, R1], 0; EXIT [R0, R1] | Two | 95
-3 enter-7 | ENTER [R0, R1, R2, R3, R4, R5, R6], 0; EXIT [R0, R1, R2, R3, R4, R5, R6] | Seven | 210
+7 frames-exit-0 | EXIT [] | No registers | –
+7 frames-exit-1 | EXIT [R0] | One | –
+7 frames-exit-2 | EXIT [R0, R1] | Two | –
+7 frames-exit-3 | EXIT [R0, R1, R2, R3] | Four | –
+3 enter-2 | ENTER [R0, R1], 0; EXIT [R0, R1] | Two, with its `ENTER` | 95
 ```
 
 ### Cost model
 
-The execution takes 18 clocks with an empty list, and 23 + 16*n* with *n* registers {evidence}`modelled`. The bus always has less to do. These take the
-stack to be even.
+The execution takes 27 clocks with an empty list, and 35 + 13*n* with *n* registers {evidence}`modelled`. The bus always has less to do. These take the
+stack to be even. It comes out about 3 clocks too high.
 
 ## Uses and pitfalls
 

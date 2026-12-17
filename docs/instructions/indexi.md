@@ -30,14 +30,22 @@ The element at row R1, column R2 of a matrix of words with 17 columns, numbered 
 ## Timing
 
 ```{timings}
-3 indexd | MOVQD 0, R0; INDEXD R0, R1, R2 | Registers | 93
-- | INDEXB R0, 20(SB), -4(FP) | Both operands in memory
+7 bits-indexd-rr | INDEXD R0, R1, R2 | Registers
+7 bits-indexb-rr | INDEXB R0, R1, R2 | Registers, bytes
+7 bits-indexd-mm | INDEXD R0, 4(R3), 8(R3) | Both operands in memory, even addresses
 ```
+
+**The length makes no difference,** except to the transfers. National's table charges 16 clocks a byte, as for {insn}`MULi`, so `INDEXB` is far slower than it says. The
+chip seems always to multiply double words {evidence}`inferred`.
 
 ### Cost model
 
-Between registers it takes 30 clocks, and 16 more for each byte of the operation's length {evidence}`modelled`. So `INDEXB` should take 46, and
-`INDEXD` 94. We have timed only `INDEXD`.
+Use the [shared model](../timing/cost-model.md), with these clocks for the operation {evidence}`modelled`:
+
+```{model-clocks}
+INDEXi | Registers
+INDEXi.memory | Both operands in memory
+```
 
 ## Uses and pitfalls
 

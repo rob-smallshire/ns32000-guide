@@ -9,7 +9,7 @@
 comes back at the other {src}`ISR 5-134`.
 
 The count is always a **signed byte**, whatever the length of the destination. From a register, only the low byte counts.
-Keep it shorter than the destination: -7 to 7 for a byte, -15 to 15 for a word and -31 to 31 for a double word. Beyond that, National
+Keep it shorter than the destination: -7 to 7 for a byte, -15 to 15 for a word and -31 to 31 for a double word. [Beyond that](ashi.md#counts), National
 doesn't define the result {src}`ISR 3-16`.
 
 No flags change. In particular {flag}`C` doesn't take part.
@@ -41,7 +41,8 @@ To reverse all four bytes of a double word, for data from a machine that stores 
 National gives every shift the same range, without saying what chooses the figure. It's the count:
 
 ```{timings}
-2 rotd | ROTD R1, R0 | Registers, counts from -32 to 31
+7 shifts-rotd-r | ROTD R1, R0 | Registers, counts from -128 to 127
+7 shifts-rotd-m | ROTD R1, 4(R3) | Destination in memory, counts of 0, 1, 5 and -5
 ```
 
 The [plot for ASHi](ashi.md#timing) applies here too.
@@ -50,14 +51,17 @@ The [plot for ASHi](ashi.md#timing) applies here too.
 
 Use the [shared model](../timing/cost-model.md), with these clocks for the operation {evidence}`modelled`:
 
-| Count | Clocks |
-|---|---|
-| 0 | 14 |
-| *n*, or -*n* | 19 + *n* |
+| Count | In a register | In memory |
+|---|---|---|
+| 0 | 11 | 3 |
+| *n*, to the left | 16 + *n* | 8 + *n* |
+| -*n*, to the right | 17 + *n* | 9 + *n* |
 
-Add 1 if the count is in memory. We haven't timed a destination in memory. `ASHi`, `LSHi` and `ROTi` all take
-the same time. So does `ASHB`, though we haven't timed a word. Between
-registers, this model gives about 2 clocks too many.
+Add 1 if the count is in memory. Here *n* is the remainder when the count is divided by 32, since that is
+[all that counts](ashi.md#counts). `ASHi`, `LSHi` and `ROTi` all take the same time, and the length makes no difference
+except to the transfers {evidence}`measured`.
+
+**A shift in memory is quicker than you might think.** The operation takes 8 clocks less there, which nearly pays for moving a byte or word.
 
 ## Uses and pitfalls
 

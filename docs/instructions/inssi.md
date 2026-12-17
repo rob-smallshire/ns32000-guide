@@ -30,19 +30,22 @@ Set the low two bits of a register to 3.
 ```{timings}
 3 inssd-0-8 | INSSD R2, R0, 0, 8 | Into a register, offset 0
 3 inssd-7-8 | INSSD R2, R0, 7, 8 | Into a register, offset 7
-- | INSSD R2, 4(R3), 0, 8 | Into memory
+7 bits-inssd-m-0-8 | INSSD R2, 0(R3), 0, 8 | Into memory, offset 0
+7 bits-inssd-m-7-8 | INSSD R2, 0(R3), 7, 8 | Into memory, offset 7
 ```
 
 ### Cost model
 
 Use the [shared model](../timing/cost-model.md), with these clocks for the operation {evidence}`modelled`:
 
-| Offset *k* | Clocks |
-|---|---|
-| 0 | 46 |
-| 1 to 7 | 52 + 2*k* |
+| Offset *k* | Into a register | Into memory |
+|---|---|---|
+| 0 | 46 | 39 |
+| 1 or more | 52 + 2*k* | 45 + 2*k* |
 
-We haven't timed it in memory. It takes 14 clocks longer than `INSi`, so in a loop it may be worth loading an offset register.
+Into memory, count a double word read and written. At offset 0 that gives 4 to 5 clocks too many.
+
+It takes 14 clocks longer than {insn}`INSi` in a register, so in a loop it may be worth loading an offset register.
 
 ## Uses and pitfalls
 

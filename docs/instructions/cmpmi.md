@@ -44,9 +44,9 @@ including the one that differs:
 
 | | Clocks |
 |---|---|
-| `CMPMB` | 20 + 16*n* |
-| `CMPMW` | 24 + 16*n* |
-| `CMPMD` | 24 + 24*n* |
+| `CMPMB` | 23 + 16*n* |
+| `CMPMW` | 26 + 16*n* |
+| `CMPMD` | 26 + 24*n* |
 
 National's table allows for the whole block, so it is too high when the blocks differ early.
 

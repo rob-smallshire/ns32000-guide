@@ -48,7 +48,7 @@ positive:
 
 ### Cost model
 
-Use 11 clocks for the execution if it is taken, and add the [refill](../timing/cost-model.md#branches). Use 7 if it isn't {evidence}`modelled`.
+Use 12 clocks for the execution if it is taken, and add the [refill](../timing/cost-model.md#branches). Use 7 if it isn't {evidence}`modelled`.
 
 **Arrange for the common case not to branch.** It saves about 10 clocks.
 

@@ -11,7 +11,7 @@ from __future__ import annotations
 from pathlib import Path
 
 MEMORY = 1                  # clocks added to an instruction that moves data to or from memory
-REFILL = 2                  # clocks added by a taken branch, besides fetching its target
+REFILL = 3                  # clocks added by a taken branch, besides fetching its target
 FETCH = 2                   # clocks to fetch one byte of instruction: 4 for every 2
 BUS_CYCLE = 4
 FLUSHES = ("BICPSRi", "BISPSRi")
@@ -79,11 +79,11 @@ def estimate(steps) -> float:
 
 def check(results_dirpath: Path) -> dict:
     """How close the rule and the full model come to every measured loop."""
-    from ns32k_probe.timing.oracle import compare
+    from ns32k_probe.timing.oracle import PROBE_NUMBERS, compare
     from ns32k_probe.timing.kernels import Kernels
 
     traces = {}
-    for number in (2, 3, 4):
+    for number in PROBE_NUMBERS:
         for row, steps in Kernels.load(results_dirpath, number).traces():
             traces[number, row["index"]] = steps
     timed = compare(results_dirpath)

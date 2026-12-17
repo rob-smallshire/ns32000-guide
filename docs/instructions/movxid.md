@@ -29,15 +29,21 @@ A positive number gets zeros.
 ## Timing
 
 ```{timings}
-3 mi-movxbd-a | MOVXBD 4(R3), R0 | Byte from memory
-- | MOVXWD 4(R3), R0 | Word from memory, even address
-- | MOVXBD R1, R0 | Registers
+7 simple-movxbd-rr | MOVXBD R1, R0 | Registers
+7 simple-movxbd-mr | MOVXBD 4(R3), R0 | Byte from memory
+7 simple-movxwd-mr | MOVXWD 4(R3), R0 | Word from memory, even address
+7 simple-movxbd-rm | MOVXBD R1, 4(R3) | To memory, even address
 ```
 
 ### Cost model
 
-Use 8 clocks for the operation in the [shared model](../timing/cost-model.md) {evidence}`modelled`. We measured it only with
-a byte from memory into a register, and assume the same for other operands.
+Use the [shared model](../timing/cost-model.md), with these clocks for the operation {evidence}`modelled`:
+
+```{model-clocks}
+MOVXiD.register | Register to register
+MOVXiD | Memory to register
+MOVXiD.memory + register_to_memory | Register to memory
+```
 
 ## Uses and pitfalls
 

@@ -26,7 +26,7 @@ The return address is that of the instruction after this one.
 
 ### Cost model
 
-Use 14 clocks for the execution, and add the [refill](../timing/cost-model.md#branches) {evidence}`modelled`. It moves two
+Use 17 clocks for the execution, and add the [refill](../timing/cost-model.md#branches) {evidence}`modelled`. It moves two
 {term}`bus cycles <bus cycle>` of data, so its bus time is 12 clocks with a one-byte {term}`displacement`, or 18 with a four-byte one.
 These take the stack to be even.
 

@@ -42,12 +42,11 @@ done:
 
 ## Timing
 
-For *n* bytes, it takes 60 + 37*n* clocks, not counting the setting up of registers {evidence}`measured`. National gives 54 + 36*n* {src}`ISR B-8`. We haven't timed it
-with options.
+For *n* bytes, it takes 61 + 37*n* clocks, not counting the setting up of registers {evidence}`measured`. National gives 54 + 36*n* {src}`ISR B-8`. `U` makes no difference, and a count of zero takes 12.
 
 ### Cost model
 
-Use the measured figures as the whole time. For *n* = 0 use 16 clocks.
+Use the measured figures as the whole time. For *n* = 0 use 12 clocks.
 
 ## Uses and pitfalls
 

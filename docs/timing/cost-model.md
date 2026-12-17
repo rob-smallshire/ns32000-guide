@@ -11,13 +11,13 @@ data and to fetch the instructions to come. Each instruction takes as long as th
 > clocks = the larger of *execution* and *bus*, plus a *refill* if it branches
 
 ```{two-limits}
-MOVD R1, R0 | 2 | 4
-ADDD H'12345678, R0 | 7 | 12
+MOVD R1, R0 | 4 | 4
+ADDD H'12345678, R0 | 9 | 12
 ADDD 4(R3), R0 | 17 | 14
 MOVD 1000(R3), R0 | 15 | 16
 ```
 
-The first, second and fourth wait for the bus. The third is held up by its own execution.
+The second and fourth wait for the bus. The third is held up by its own execution. In the first, the two take equally long.
 
 In principle the {term}`instruction queue` could even things out, by fetching ahead during a slow
 instruction for the benefit of quick ones after it. In practice it hides only a few clocks, so the model
@@ -43,6 +43,7 @@ Add up:
    is both
 4. the **operation**, from the instruction's own page
 5. **1 clock** if the instruction moves any data to or from memory
+6. **1 clock** if it is a *long* one, and the instruction before it isn't. The long ones are {insn}`MULi`, {insn}`MEIi`, the divisions, the shifts and {insn}`FFSi`
 
 ### Operands
 
@@ -71,13 +72,13 @@ are the wrong ones.
 
 | Instruction | Execution, taken | Execution, not taken |
 |---|---|---|
-| `BR` | 11 | |
-| `BEQ` and the other conditional branches | 11 | 7 |
-| `ACBB`, `ACBW` or `ACBD`, counting in a register | 14 | 12 |
+| `BR` | 12 | |
+| `BEQ` and the other conditional branches | 12 | 7 |
+| `ACBB`, `ACBW` or `ACBD`, counting in a register | 13 | 11 |
 
-> refill = 2 + 4 for each bus cycle needed to fetch the target's {term}`basic instruction` and index bytes
+> refill = 3 + 4 for each bus cycle needed to fetch the target's {term}`basic instruction` and index bytes
 
-That is 6 clocks if the target's first part is one word at an even address, and 10 if it spans two words.
+That is 7 clocks if the target's first part is one word at an even address, and 11 if it spans two words.
 A branch's bus time is 2 clocks a byte, like any other instruction's.
 
 ## Examples
@@ -87,7 +88,7 @@ A branch's bus time is 2 clocks a byte, like any other instruction's.
 | | Clocks |
 |---|---|
 | Bus: 3 bytes × 2, and 2 cycles × 4 | 14 |
-| Execution: decode 3, address 3, transfer 7, operation 3, memory 1 | **17** |
+| Execution: decode 3, address 2, transfer 7, operation 4, memory 1 | **17** |
 
 We measured 17.0.
 
@@ -100,13 +101,15 @@ loop:   ADDD    -4(R1)[R2:D], R0
 
 | Instruction | Bytes | Bus | Execution | Clocks |
 |---|---|---|---|---|
-| `ADDD` | 4 | 8 + 8 = 16 | 3 + (3 + 12) + 7 + 3 + 1 = 29 | 29 |
-| `ACBD`, taken | 3 | 6 | 14 | 14 |
-| Refill: a two-byte basic instruction and an index byte | | | | 10 |
+| `ADDD` | 4 | 8 + 8 = 16 | 3 + (2 + 12) + 7 + 4 + 1 = 29 | 29 |
+| `ACBD`, taken | 3 | 6 | 13 | 13 |
+| Refill: a two-byte basic instruction and an index byte | | | | 11 |
 | **Each element** | | | | **53** |
 
-The full timing model gives 50 with the loop at an even address, and 51 at an odd one. We haven't timed
-this loop on hardware.
+We measured 51.0 clocks for each element with the loop at an odd address, and **46.3 at an even one** {evidence}`measured`. So the rule is 4% too high for the first, and 14% for the second. The array itself was at an even address both times. The
+[full model](full-model.md) says 51 for both. We don't know what saves 4 clocks: see [open questions](../open-questions/index.md#times-that-surprise-us).
+
+Few differences are as bad as that. Most sequences come out much nearer.
 
 ## What the board adds
 
@@ -129,9 +132,8 @@ The measurements include that board's refresh, which this model leaves out. So e
 low for code that keeps the bus busy.
 
 The model's clocks come from fitting the full timing model to these same loops. The fit shows that they
-work together, not that the chip is built this way {evidence}`inferred`. The worst errors are in taken
-branches with long displacements, and in string instructions that follow several quick ones. External
-mode comes out about 9% low.
+work together, not that the chip is built this way {evidence}`inferred`. The worst errors are in a push and a pop of the same stack, one straight after the other, which is quicker than the rule says, and in taken
+branches with long displacements, which are slower. Comparing with memory, adding a byte to memory and counting in memory come out about 10% low.
 
 The full model gains its accuracy by following the queue and the bus clock by clock, which needs a program.
 
@@ -139,6 +141,5 @@ The full model gains its accuracy by following the queue and the bus clock by cl
 
 - **Other processors.** The NS32008 and NS32032 have buses of a different width, and later processors
   have caches and pipelines.
-- **Traps, interrupts and the memory management instructions,** which we haven't measured.
-- **`SUB`, `OR`, `XOR`, `BIC`, `ADDC` and `SUBC`.** National gives them the same times as `ADD`
-  {src}`ISR B-5, B-9, B-10`, so we assume the same here {evidence}`inferred`.
+- **Interrupts and the memory management instructions,** which we haven't measured.
+- **Traps,** which take about 150 clocks with their return. See [How long a trap takes](../architecture/traps.md#how-long-a-trap-takes).

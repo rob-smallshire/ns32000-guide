@@ -26,12 +26,12 @@ Find out whether any result so far was rounded:
 
 ```{timings}
 3 sfsr | SFSR R0 | Register | 17
-- | SFSR 4(R3) | Memory | 24
+7 float-sfsr-m | SFSR 4(R3) | Memory | 24
 ```
 
 ### Cost model
 
-To a register it takes 33 clocks {evidence}`modelled`.
+To a register it takes 33 clocks {evidence}`modelled`. To memory, add [the cost of the operand](../timing/cost-model.md#operands), and 1 more.
 
 ## Uses and pitfalls
 

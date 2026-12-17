@@ -2,47 +2,32 @@
 
 What we don't know yet, and what would settle it. If you can help, please do.
 
+In December 2026 two more test programs ran on the Acorn second processor, and answered most of the questions that used to be here. The answers are in [What the manuals leave open](../emulation/open-behaviour.md).
+
 ## Behaviour
 
-For any NS32016:
-
 | Question | Where it matters |
 |---|---|
-| What does a shift give if the count is as long as the operand, or longer? | {insn}`ASHi`, {insn}`LSHi`, {insn}`ROTi` |
-| What does {insn}`DEIi` leave if the quotient doesn't fit? | [Dividing integers](../guide/integer-division.md) |
-| What is the most negative number divided by −1? | [Dividing integers](../guide/integer-division.md) |
-| Does division by zero leave everything as it was? National says so | {insn}`DIVi` |
-| Does {insn}`ADDR` keep all 32 bits of its sum, when addresses have 24? | [Multiplying by a constant](../instructions/muli.md#multiplying-by-a-constant) |
-| What happens if a constant is the *destination*? | [Immediate mode](../addressing-modes/immediate.md) |
-| Do undefined operations trap inside formats that are otherwise valid? Whole formats do | [Undefined encodings](../encoding/undefined.md) |
-| What does {insn}`MEIi` do with R3, R5 and R7? With R1 it uses R0 for the rest | {insn}`MEIi` |
-| Do addresses above 24 bits wrap round for data, as they do for branches? | [Memory space](../addressing-modes/memory-space.md) |
-
-For an NS32081:
-
-| Question | Where it matters |
-|---|---|
-| What does double precision do with an odd register? It doesn't trap | [FPU registers](../floating-point/registers.md) |
+| When does {insn}`DEIi` get the remainder wrong, if the quotient doesn't fit? | [Dividing integers](../guide/integer-division.md) |
+| What does {insn}`FFSi` do from a start of 32 or more? Two tries gave no clear rule | {insn}`FFSi` |
+| What do {insn}`BISPSRi` and {insn}`BICPSRi` of a double word do in *user* mode? | {insn}`BISPSRi` |
+| What else does a constant as the destination do, besides changing SP? Two of our tests crashed | [Immediate mode](../addressing-modes/immediate.md) |
 
 ## Times that surprise us
 
-- **`ADDF` to memory** takes 5 to 7 clocks more than we expect.
-- **`DIVF` and `DIVL`** have a step of 6 clocks that depends on the numbers, and we haven't found the rule.
-- **{insn}`FFSi`:** does the time depend on how many bits are searched, or on where the 1 is? We always started at 0.
+- **`ADDF` to memory** takes 5 to 7 clocks more than we expect. So do the other operations that read and write a number in memory.
+- **`DIVF` and `DIVL`** sometimes take 6 clocks more. We know roughly when, but our rule is wrong one time in five. See [its page](../instructions/divf.md#the-correction).
+- **A short loop over an array** takes 46 clocks an element, when our [best model](../timing/full-model.md) says 51. That is with the loop at an even address. At an odd one the model is right.
 
 ## Instructions that we haven't timed
 
-Their pages give National's figures:
+- **{insn}`RETI`,** and any interrupt
+- **{insn}`RETT`** apart from its trap
+- **{insn}`WAIT`** and {insn}`SETCFG`
+- **Those that need an MMU:** {insn}`LMR`, {insn}`SMR`, {insn}`RDVAL`, {insn}`WRVAL`
+- **Those that only later chips have**
 
-| Group | Instructions |
-|---|---|
-| Arithmetic | {insn}`ADDQi` {insn}`ADDCi` {insn}`SUBi` {insn}`SUBCi` {insn}`NEGi` {insn}`ABSi` |
-| Logic | {insn}`ORi` {insn}`XORi` {insn}`BICi` {insn}`COMi` {insn}`NOTi` {insn}`Scondi` {insn}`CBITIi` |
-| Moves | {insn}`CMPQi` {insn}`MOVXBW` {insn}`MOVZBW` |
-| Translated strings | {insn}`CMPST` {insn}`SKPST` |
-| System | {insn}`SVC` {insn}`BPT` {insn}`FLAG` {insn}`RETT` {insn}`RETI` {insn}`LPRi` {insn}`SPRi` {insn}`ADJSPi` {insn}`BISPSRi` {insn}`CXPD` {insn}`CVTP` |
-
-Many of the others have been timed only with registers, or only with one kind of memory operand. [All the measurements](../timing/measurements.md) shows which.
+[All the measurements](../timing/measurements.md) shows the rest.
 
 ## Hardware that we haven't tried
 
@@ -54,7 +39,7 @@ Many of the others have been timed only with registers, or only with one kind of
 
 - **Breakpoints in the NS32082.** Hunter's manual and National's 1986 databook exchange the meaning of two bits. See [Debugging](../memory-management/debugging.md).
 - **{insn}`SBITPS`.** National's example sets five bits and shows six.
-- **`FFSi`.** National's times don't fit ours: see [its page](../instructions/ffsi.md).
+- **`FFSi`.** National's times allow for the worst case, and ours depend on where the 1 is: see [its page](../instructions/ffsi.md).
 - **Displacements.** National first limited the longest to 24 bits, then allowed 30. See [Displacements](../encoding/displacements.md).
 
 ## Documents that we would like to see

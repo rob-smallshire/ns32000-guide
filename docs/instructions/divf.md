@@ -29,10 +29,12 @@ Divide the double in F2 and F3 by a local variable.
 ## Timing
 
 ```{timings}
-3 divf | DIVF F1, F0 | Registers, single precision | 89
-3 divl | DIVL F4, F0 | Registers, double precision | 119
+7 divide-divf | DIVF F1, F0 | Registers, single precision | 89
+7 divide-divl | DIVL F4, F0 | Registers, double precision | 119
 3 mf-divf-a | DIVF 4(R3), F0 | Divisor in memory, even address | 101
-3 ml-divl-a | DIVL 8(R3), F0 | Divisor in memory, even address | 142
+3 ml-divl-a | DIVL 8(R3), F0 | The same, double precision | 142
+7 float-divf-rm | DIVF F1, 4(R3) | Dividend in memory, even address
+7 float-divl-rm | DIVL F4, 16(R3) | The same, double precision
 ```
 
 ### Cost model
@@ -41,20 +43,34 @@ Start from the time between registers {evidence}`modelled`:
 
 | | `DIVF` | `DIVL` |
 |---|---|---|
-| Between registers | 79 | 114 |
+| Between registers | 79 | 108 |
 | The dividend's fraction is smaller than the divisor's | + 2 | + 2 |
-| The divisor is in memory, besides the [operand's own cost](../timing/cost-model.md#operands) | + 6 | + 13 |
+| The chip has to correct the quotient | + 6 | + 6 |
+| The dividend is zero | 32 in all | not measured |
+
+For operands in memory, see [speed](../floating-point/speed.md#operands-in-memory). The CPU waits for the whole of that time. It doesn't run other instructions while the FPU divides
+{evidence}`measured`.
 
 Between two numbers from 1 to 2, the dividend's fraction is the smaller when the quotient is below 1.
 
-The CPU waits for the whole of that time. It doesn't run other instructions while the FPU divides
-{evidence}`measured`.
+### The correction
 
-### What the model leaves out
+Of two divisions that look alike, one may take 6 clocks more. It depends on the bits of the quotient beyond those that are kept. To predict it {evidence}`modelled`:
 
-- **Zero is quick.** Zero divided by anything else takes only about 32 clocks {evidence}`measured`.
-- **Some divisions take 6 clocks longer than others,** depending on the operands' bits. We haven't found
-  the rule {evidence}`measured`. The model doesn't include this step, so it can be about 5% out.
+1. Divide the dividend's fraction by the divisor's, both taken from 1 to 2, to many more places than the result has.
+2. Multiply by 2²⁵ for `DIVF`, or 2⁵⁴ for `DIVL`.
+3. Look at the part after the point. If it is more than about 0.4, add 6.
+
+| The part after the point | Corrected? {evidence}`measured` |
+|---|---|
+| 0, when the division is exact | Never |
+| Below 0.13 | Never |
+| Between | Sometimes |
+| Above 0.76 | Always |
+
+So the rule is wrong for about one division in five, and then about 6 clocks out. The bounds come from 97 tries of `DIVF`. The 32 of `DIVL` fit within them.
+
+It looks as if the FPU works out several bits at a time from an estimate. If the last step takes too much, it has to add some back {evidence}`inferred`.
 
 ## Uses and pitfalls
 

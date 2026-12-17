@@ -26,18 +26,21 @@ Push the opposite of a Boolean in memory.
 
 ## Timing
 
-We haven't timed `NOTi`. National's figures are:
-
 ```{timings}
-- | NOTD R1, R0 | Registers
-- | NOTD 4(R3), R0 | From memory, even address
-- | NOTD R1, 4(R3) | To memory, even address
+7 simple-notd-rr | NOTD R1, R0 | Registers
+7 simple-notd-mr | NOTD 4(R3), R0 | From memory, even address
+7 simple-notd-rm | NOTD R1, 4(R3) | To memory, even address
 ```
 
 ### Cost model
 
-To match National between registers, allow 6 clocks for the operation in the [shared model](../timing/cost-model.md)
-{evidence}`inferred`.
+Use the [shared model](../timing/cost-model.md), with these clocks for the operation {evidence}`modelled`:
+
+```{model-clocks}
+NEGi.register | Register to register
+NEGi | Memory to register
+NEGi.memory + register_to_memory | Register to memory
+```
 
 ## Uses and pitfalls
 

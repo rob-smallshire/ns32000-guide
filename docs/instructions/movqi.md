@@ -32,15 +32,23 @@ Push a constant.
 
 ```{timings}
 2 movqd | MOVQD 1, R0 | Register
-- | MOVQD 0, 4(R3) | Double word in memory, even address
+7 simple-movqd-m | MOVQD 1, 4(R3) | Double word in memory, even address
+7 simple-movqb-m | MOVQB 1, 4(R3) | Byte in memory
 - | MOVQD 0, 5(R3) | Double word in memory, odd address
 ```
 
 ### Cost model
 
-Use 0 clocks for the operation in the [shared model](../timing/cost-model.md) {evidence}`modelled`. In a register,
-fetching the instruction's two bytes takes longer than executing it, so it takes 4 clocks in a run. We haven't timed
-it with a destination in memory.
+Use the [shared model](../timing/cost-model.md), with these clocks for the operation {evidence}`modelled`:
+
+```{model-clocks}
+MOVQi | Register
+MOVQi.memory | Memory
+```
+
+In a register it takes 4 clocks in a run, because fetching its two bytes takes longer than executing it.
+
+**Storing a constant is quicker than storing a register.** `MOVQD 1, 4(R3)` takes 15.4 clocks, and `MOVD R1, 4(R3)` takes 18.6 {evidence}`measured`.
 
 ## Uses and pitfalls
 

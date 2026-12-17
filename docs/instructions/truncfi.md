@@ -27,6 +27,7 @@ Convert the double in F2 and F3.
 ```{timings}
 2 truncfd | TRUNCFD F1, R0 | To a register, depending on the number | 70
 3 truncld | TRUNCLD F2, R0 | From double precision | 70
+7 float-truncfd-rm | TRUNCFD F1, 8(R3) | To memory, even address | 77
 3 mf-truncfd-a | TRUNCFD 4(R3), R0 | From memory, even address | 73
 ```
 

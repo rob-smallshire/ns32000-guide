@@ -38,12 +38,15 @@ In the procedure that receives it, the descriptor is the last argument pushed, s
 ## Timing
 
 ```{timings}
-- | CXPD 8(SB) | One module to another, even addresses | 58
+7 calls-cxpd | CXPD link | Together with the `RXP 0` it calls, to another module | 92
 ```
+
+It takes 8 clocks less than {insn}`CXP`, since it doesn't look in the link table {evidence}`measured`.
 
 ### Cost model
 
-We haven't timed it. It should take a little less than {insn}`CXP`, since it doesn't look up the link table {evidence}`inferred`.
+Use 41 clocks for the execution, besides the [address](../timing/cost-model.md#operands) of the descriptor, and add the [refill](../timing/cost-model.md#branches) {evidence}`modelled`. It moves 9 {term}`bus cycles <bus cycle>` of data.
+This takes every table and the stack to be even.
 
 ## Uses and pitfalls
 

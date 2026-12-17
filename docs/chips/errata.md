@@ -18,7 +18,8 @@ The revision is a letter marked on the package.
 | A request for DMA at certain moments may stop the machine | Synchronising it | {src}`UI85 pdf 4` |
 | Above 40 °C, one NMI may be taken twice | | {src}`UI85 pdf 4` |
 
-**Our Rev. K** gave right results for the two shift and address faults {evidence}`measured`, but we tried each form only once {src}`PROBE`.
+**Our Rev. K** doesn't seem to have the two faults with `R3[R4:B]` and `TOS`. We tried four forms of each, 2,000 times, and every result was right {evidence}`measured` {src}`PROBE`. They were {insn}`ADDR` after an `ADDD`
+to memory, and {insn}`ASHi` and {insn}`LSHi` of a double word.
 
 Rev. K also limits {insn}`MOVMi` and {insn}`CMPMi` in a way of its own: see [What the manuals leave open](../emulation/open-behaviour.md).
 

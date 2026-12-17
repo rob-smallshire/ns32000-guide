@@ -30,7 +30,7 @@ Return, and discard four double words of arguments. SP rises by 24 altogether.
 
 ### Cost model
 
-Use 27 clocks for the execution, and add the [refill](../timing/cost-model.md#branches) {evidence}`modelled`. It reads 5
+Use 23 clocks for the execution, and add the [refill](../timing/cost-model.md#branches) {evidence}`modelled`. It reads 5
 {term}`bus cycles <bus cycle>` of data. This takes the stack and the module's descriptor to be even.
 
 ## Uses and pitfalls

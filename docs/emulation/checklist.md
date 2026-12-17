@@ -10,7 +10,7 @@ Details that are easy to overlook when writing an emulator. Each links to the pa
 - [ ] Any displacement may be longer than it needs to be. [Displacements](../encoding/displacements.md)
 - [ ] The length of a constant is that of its operand, which may differ from the instruction's. [Decoding](../encoding/decoding.md)
 - [ ] The register list is reversed for {insn}`RESTORE` and {insn}`EXIT`. [Lists](../encoding/implied-operands.md#lists-of-registers)
-- [ ] Whole undefined formats trap. [Undefined encodings](../encoding/undefined.md)
+- [ ] Undefined formats trap, and so do undefined operations in the others. [Undefined encodings](../encoding/undefined.md)
 
 ## Operands
 
@@ -25,6 +25,7 @@ Details that are easy to overlook when writing an emulator. Each links to the pa
 
 - [ ] {insn}`CMPi` compares the second operand with the first: {flag}`N` and {flag}`L` are set if the *second* is *less*. [PSR](../architecture/processor-status-register.md)
 - [ ] {insn}`ADDi` and {insn}`SUBi` set {flag}`C` and {flag}`F`, but leave Z, N and L alone.
+- [ ] Division by zero traps, and changes no flag.
 - [ ] {insn}`MOVi`, the logical instructions and the shifts change no flags.
 - [ ] {insn}`CMPf` clears L.
 - [ ] String instructions set F if `U` or `W` ended them, and {insn}`CMPSi` sets Z, N and L as well.
@@ -34,7 +35,8 @@ Details that are easy to overlook when writing an emulator. Each links to the pa
 - [ ] {insn}`QUOi` and {insn}`REMi` round towards zero. {insn}`DIVi` and {insn}`MODi` round down. [Dividing integers](../guide/integer-division.md)
 - [ ] {insn}`ADDPi` and {insn}`SUBPi` take in and give back the carry.
 - [ ] {insn}`MEIi` and {insn}`DEIi` use a pair of registers, with the low half in the even one.
-- [ ] {insn}`FFSi` starts at the offset, and adds to it.
+- [ ] {insn}`FFSi` starts at the offset, and gives a bit number counted from bit 0.
+- [ ] A shift count is taken modulo 32, whatever the length. [Counts](../instructions/ashi.md#counts)
 
 ## Control
 
@@ -55,7 +57,7 @@ Details that are easy to overlook when writing an emulator. Each links to the pa
 
 ## The machine
 
-- [ ] Addresses have 24 bits on an NS32016, and wrap round.
+- [ ] Addresses have 24 bits on an NS32016, and wrap round, but {insn}`ADDR` keeps all 32. [Memory space](../addressing-modes/memory-space.md#addresses-beyond-24-bits)
 - [ ] Memory that isn't there must behave as it does on the board.
 - [ ] After a reset, execution starts at address 0, so a ROM must appear there. Some boards move it away afterwards. [Registers](../architecture/registers.md)
 

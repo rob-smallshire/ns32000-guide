@@ -36,7 +36,8 @@ Stepping back from the start of a circular buffer of eight entries lands on the 
 3 modb | MODB R1, R0 | Byte, registers
 3 modw | MODW R1, R0 | Word, registers
 3 modd | MODD R1, R0 | Double word, registers
-- | MODD 4(R3), R0 | Divisor in memory, even address
+7 multiply-modd-mr | MODD 0(R3), R0 | Divisor in memory, even address
+7 multiply-modd-rm | MODD R1, 4(R3) | Dividend in memory, even address
 ```
 
 ### Cost model
@@ -44,12 +45,12 @@ Stepping back from the start of a circular buffer of eight entries lands on the 
 In the [shared model](../timing/cost-model.md), the operation takes 16 clocks for each byte of length, plus an amount that depends on the signs
 (dividend, then divisor) {evidence}`modelled`:
 
-| | +, + | -, + | +, - | -, - |
+|  | +, + | -, + | +, - | -, - |
 |---|---|---|---|---|
-| Exact | 61 | 61 | 62 | 59 |
-| Not exact | 74 | 76 | 76 | 73 |
+| Exact | 59 | 58 | 59 | 56 |
+| Not exact | 72 | 73 | 73 | 70 |
 
-Add 1 if the divisor is in memory. We haven't timed a dividend in memory.
+Add 1 if the divisor is in memory. If the dividend is in memory, take off 7 instead.
 
 ## Uses and pitfalls
 

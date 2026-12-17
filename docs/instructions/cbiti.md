@@ -32,13 +32,12 @@ Bit 76 from H'1000 is bit 4 of the ninth byte after it.
 
 ```{timings}
 3 cbitd | CBITD R1, R0 | Bit in a register
-- | CBITB R1, 0(R3) | Bit in memory
+7 bits-cbitb-m | CBITB R1, 0(R3) | Bit in memory
 ```
 
 ### Cost model
 
-It is the same as [for SBITi](sbiti.md#cost-model). We timed `CBITi` only in a register, where the two agree, and National gives
-them the same figures everywhere {src}`ISR B-6, B-10`.
+It is the same as [for SBITi](sbiti.md#cost-model).
 
 ## Uses and pitfalls
 

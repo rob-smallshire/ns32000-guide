@@ -35,6 +35,9 @@ done:
 ```{timings}
 3 jsr-abs | JSR @t_ret | Absolute, and its `RET 0` | 52
 3 jsr-rel | JSR 0(R3) | Register relative, and its `RET 0` | 53
+7 calls-jsr-register | JSR R6 | Register, and its `RET 0` | –
+7 calls-jsr-index | JSR 0(R6)[R5:B] | Scaled index, and its `RET 0` | –
+7 calls-jsr-memory | JSR 0(0(SB)) | Memory relative, and its `RET 0` | –
 ```
 
 National's table counts one transfer too many for `JSR`: an operand, besides the return address {src}`ISR B-7`. We took it for a double
@@ -42,7 +45,7 @@ word, which gives figures close to what we measured.
 
 ### Cost model
 
-Use 7 clocks for the operation in the [shared model](../timing/cost-model.md), 7 for pushing the return address to an even stack, and 1 for
+Use 9 clocks for the operation in the [shared model](../timing/cost-model.md), 7 for pushing the return address to an even stack, and 1 for
 using memory. Then add the [refill](../timing/cost-model.md#branches) {evidence}`modelled`.
 
 ## Uses and pitfalls

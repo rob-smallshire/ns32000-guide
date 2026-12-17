@@ -39,12 +39,19 @@ done:
 
 ```{timings}
 3 case | CASEB *+4[R1:B] | Byte table in program memory | 30
+7 calls-casew-table | CASEW t[R5:W] | Word table | –
+7 calls-cased-table | CASED t[R5:D] | Double-word table | –
+7 calls-cased-register | CASED R2 | Register, any length | –
 ```
 
 ### Cost model
 
-Use 8 clocks for the operation in the [shared model](../timing/cost-model.md), and add the
-[refill](../timing/cost-model.md#branches) {evidence}`modelled`.
+Use the [shared model](../timing/cost-model.md), with these clocks for the operation, and add the [refill](../timing/cost-model.md#branches) {evidence}`modelled`:
+
+```{model-clocks}
+CASEi.before | From memory
+CASEi.register | From a register
+```
 
 ## Uses and pitfalls
 

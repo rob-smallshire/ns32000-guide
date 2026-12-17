@@ -27,6 +27,8 @@ Convert the double in F2 and F3.
 ```{timings}
 3 floorfd | FLOORFD F1, R0 | To a register, depending on the number | 70
 3 floorld | FLOORLD F2, R0 | From double precision | 70
+7 float-floorfd-mr | FLOORFD 4(R3), R0 | From memory, even address | 73
+7 float-floorfd-rm | FLOORFD F1, 8(R3) | To memory, even address | 77
 ```
 
 ### Cost model

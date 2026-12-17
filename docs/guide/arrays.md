@@ -52,7 +52,7 @@ Pascal and C keep the elements of a *row* together, so start with the first subs
 
 ## Without multiplying
 
-`INDEXi` takes 46, 62 or 94 clocks, for byte, word or double word operands {evidence}`modelled`. A loop that goes through a whole array can avoid it. Step a pointer instead, and let the index count:
+`INDEXi` takes 92 clocks between registers, whatever its length {evidence}`measured`. A loop that goes through a whole array can avoid it. Step a pointer instead, and let the index count:
 
 ```
         MOVQD   0, R2

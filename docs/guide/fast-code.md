@@ -42,7 +42,7 @@ A branch that is taken throws away the instructions already fetched. It costs 17
 | {insn}`MULi`, double word | 87 |
 | … word | 55 |
 | {insn}`QUOi`, double word | 126 |
-| A shift by *n* | 20 + *n* |
+| A shift by *n* | 19 + *n* |
 | `ADDD R0, R0` | 4 |
 | `ADDR` with a scaled index | About 20 |
 

@@ -58,18 +58,18 @@ index + index.8 | … by `Q`
 ## Operations
 
 ```{model-clocks}
-ADDi | `ADD`, `SUB` and similar, with a source in memory
-ADDi.register | … with a source in a register, or a constant
-ADDi.memory | … to memory
-ANDi | `AND`
-CMPi | `CMP`
-MOVi | `MOV` from memory to a register
-MOVi.register | `MOV` from a register or constant
-MOVi.memory | `MOV` to memory
-MOVQi | `MOVQ`
-MOVXiD | `MOVX`
-MOVZiD | `MOVZ`
-register_to_memory | Any of these from a register to memory, as well
+ADDi.register | `ADD` and the seven that match it, between registers
+ADDi | … from memory to a register
+ADDi.store | … from a register to memory
+ADDi.memory | … from memory to memory
+CMPi | `CMP`, with the first operand in memory
+MOVi.register | `MOV` between registers
+MOVi | … from memory to a register
+MOVi.memory | … to memory
+MOVQi | `MOVQ` to a register
+MOVXiD | `MOVX` from memory
+MOVZiD | `MOVZ` from memory
+register_to_memory | Any instruction from a register to memory, as well, unless it has a figure of its own
 ```
 
 ```{model-clocks}
@@ -77,23 +77,25 @@ multiply.byte | Multiplying and dividing: for each byte of the length
 MULi | … and for `MUL`
 MEIi | … `MEI`
 DEIi | … `DEI`
-INDEXi | … `INDEX`
 QUOi.++ | … `QUO`, both positive
 REMi.++ | … `REM`, both positive
 DIVi.++.inexact | … `DIV`, both positive, with a remainder
 MODi.++.inexact | … `MOD`, the same
-long.memory_source | All these and shifts, if the source is in memory
+long.memory_source | `MUL`, these four and shifts, if the source is in memory
+long.after_short | All of these, shifts and `FFS`, after an instruction that isn't one
 ```
 
-{insn}`DIVi` has the figures for other signs.
+{insn}`DIVi` has the figures for other signs. `INDEX` takes the same time at any length. An instruction's own page has the figures for operands in memory.
 
 ```{model-clocks}
 shift.base | A shift
 shift.some | … unless the count is a multiple of 32
 shift.bit | … for each bit
+shift.right | … if it goes right
 FFSi.found | `FFS`, if there is a 1
 FFSi.bit | … for each bit before it
 FFSi.none | `FFS`, if there isn't
+FFSi.start | … if it doesn't start at bit 0. Add 1 more for each bit skipped
 bit.test | `TBIT` in a register
 bit.set | `SBIT` or `CBIT` in a register
 bit.invert | `IBIT` in a register
@@ -131,7 +133,7 @@ registers.write | … for each register pushed, besides the bus
 registers.read | `RESTORE` and `EXIT`, for each register, besides the bus
 ```
 
-We only timed these in pairs, so the split between a pair is a guess.
+We timed these in pairs and one at a time.
 
 ## Strings and blocks
 
@@ -160,13 +162,32 @@ board](boards.md) says what to change for another.
 ```{cost-accuracy}
 ```
 
-These are the same measurements that it was fitted to. When we left some out, and fitted the rest, the average error on those left out was 0.7 to 1.0%.
+These are the same measurements that it was fitted to. When we left some out, and fitted the rest, the average error on those left out was 0.7% in one trial and 0.9% in another.
 
 Some things it doesn't explain:
 
-- A step of 6 clocks in {insn}`DIVf`, for some values
+- Exactly which values make {insn}`DIVf` take a step of 6 clocks. The model's rule is wrong one time in five
 - 5 to 7 extra clocks for {insn}`ADDf` to memory
+- 4 clocks that a [loop over an array](cost-model.md#examples) saves at an even address
 - Anything that we didn't measure. It refuses those
+
+## Is there a pipeline?
+
+The manuals say that the processor overlaps its work. One instruction is decoded while the last is executed {src}`PRM 1-11`, and a result is written to memory while the next instruction begins {src}`ISR B-1`. This model has no such stages, only a queue. Does it matter?
+
+We tried adding them, and fitted each version to the same loops. The errors are averages, before rounding the clocks to whole numbers:
+
+| Version | Error |
+|---|---|
+| As above | 0.59% |
+| … with decoding as a stage of its own | 0.59% |
+| … and writing as well | 1.06% |
+
+**Decoding in parallel fits, but explains nothing more.** It would take 3 clocks for a short opcode and 5 for a long one. All that shows is the clock that a long instruction loses after a short one, which the model has as a rule.
+
+**Writing in parallel doesn't fit.** A double word written takes 4 clocks more than a byte, the whole of another bus cycle. If the next instruction could hide it, some would be missing {evidence}`measured`.
+
+So the chip may well be built as they say, but a program can hardly tell {evidence}`inferred`.
 
 ## Getting it
 

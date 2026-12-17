@@ -32,25 +32,23 @@ Take the fourth hexadecimal digit, counting from 0, out of a register.
 ## Timing
 
 ```{timings}
-3 extd-8 | EXTD R1, R2, R0, 8 | From a register, offset 0 or 7
-3 extd-m-8 | EXTD R1, 0(R3), R0, 8 | From memory, starting at bit 0 of a byte
+7 bits-extd-r | EXTD R1, R2, R0, 8 | From a register, offsets from 0 to 31
+7 bits-extd-m | EXTD R1, 0(R3), R0, 8 | From memory, offsets from 0 to 15
 ```
 
 The field's length makes no difference {evidence}`measured`. National doesn't say what chooses a figure within its range. It is the offset:
+the further the field is from bit 0 of the register, or of its first byte in memory, the longer it takes.
 
 ### Cost model
 
 Use the [shared model](../timing/cost-model.md), with these clocks for the operation {evidence}`modelled`:
 
-| Starting bit *k*, in the register or the byte | Clocks |
-|---|---|
-| 0 | 21 |
-| 1 or more | 23 + *k* |
+| Starting bit *k*, in the register or the byte | From a register | From memory |
+|---|---|---|
+| 0 | 21 | 23 |
+| 1 or more | 23 + *k* | 25 + *k* |
 
 From memory, count a double word read.
-
-We measured only offsets 0 and 7 in a register. National's upper limit suggests that the time keeps rising to bit 31
-{evidence}`inferred`.
 
 ## Uses and pitfalls
 

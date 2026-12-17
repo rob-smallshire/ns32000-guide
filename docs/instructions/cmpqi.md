@@ -45,18 +45,21 @@ There is no "test" instruction, and neither moves nor arithmetic set Z. `CMPQD 0
 
 ## Timing
 
-We haven't timed `CMPQi`. National's figures are:
-
 ```{timings}
-- | CMPQD 0, R0 | Register
-- | CMPQD 0, 4(R3) | Double word in memory, even address
-- | CMPQB 0, 4(R3) | Byte in memory
+7 simple-cmpqd-r | CMPQD 1, R0 | Register
+7 simple-cmpqd-m | CMPQD 1, 4(R3) | Double word in memory, even address
+7 simple-cmpqb-m | CMPQB 1, 4(R3) | Byte in memory
 ```
 
 ### Cost model
 
-In the [shared model](../timing/cost-model.md), assume 1 clock for the operation, as for `CMPi` {evidence}`inferred`. In a register, its two
-bytes should limit it to 4 clocks in a run.
+Use the [shared model](../timing/cost-model.md), with this for the operation {evidence}`modelled`:
+
+```{model-clocks}
+CMPQi | Register or memory
+```
+
+In a register, its two bytes limit it to 4 clocks in a run.
 
 ## Uses and pitfalls
 

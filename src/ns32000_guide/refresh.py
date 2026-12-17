@@ -19,7 +19,7 @@ from ns32000_guide.isa import DATA_DIRPATH
 
 DOCS_DIRPATH = DATA_DIRPATH.parent / "docs"
 EXAMPLE = re.compile(r"^`{3,}\{example\}[ \t]+(.+?)[ \t]*$", re.MULTILINE)
-PROBES = ("2", "3", "4")
+PROBES = ("2", "3", "4", "7")
 
 
 def _first_set_bit(row: dict) -> int | None:
@@ -61,7 +61,7 @@ def assemble(source: str) -> str:
 def timing_rows(results_dirpath: Path) -> tuple[list[dict], list[dict]]:
     """Each timed case's clocks for one instruction, less its baseline, measured and modelled;
     and the same for every point of the cases in SWEEPS."""
-    manifests = {p: json.loads(next(results_dirpath.glob(f"manifest{p}-*.json")).read_text()) for p in PROBES}
+    manifests = {p: json.loads(next(results_dirpath.rglob(f"manifest{p}-*.json")).read_text()) for p in PROBES}
     loops, unroll, places = defaultdict(list), {}, defaultdict(list)
     with open(results_dirpath / "timing-oracle.tsv", encoding="utf-8", newline="") as f:
         for row in csv.DictReader(f, delimiter="\t"):
@@ -85,11 +85,17 @@ def timing_rows(results_dirpath: Path) -> tuple[list[dict], list[dict]]:
                     "measured": f"{measured:.2f}", "model": f"{model:.2f}"}
                    for x, measured, model in zip(places.get((probe, name), []), *net)
                    if x in SWEEPS[probe, name][1]]
-        out.append({"probe": probe, "case": name, "body": "; ".join(case["body"].split("\n")),
+        out.append({"probe": probe, "case": name, "body": _source(case["body"]),
                     "baseline": case["baseline"], "rows": len(rows),
                     "measured_min": f"{min(net[0]):.2f}", "measured_max": f"{max(net[0]):.2f}",
                     "model_min": f"{min(net[1]):.2f}", "model_max": f"{max(net[1]):.2f}"})
     return out, points
+
+
+def _source(body: str) -> str:
+    """A case's instructions, without the labels that its program gave some of them."""
+    statements = (re.sub(r"^\{k\}\w+:\s*", "", line.strip()) for line in body.split("\n"))
+    return "; ".join(s.replace("{k}", "") for s in statements if s)
 
 
 def _write_table(filename: str, rows: list[dict]) -> None:
@@ -111,7 +117,7 @@ def main(projects_dirpath: Path) -> None:
     shutil.copyfile(research / "docs/spec/instructions.tsv", DATA_DIRPATH / "instructions.tsv")
     assembled = {source: assemble(source) for source in example_sources()}
     (DATA_DIRPATH / "examples.json").write_text(json.dumps(assembled, indent=2) + "\n", encoding="utf-8")
-    results_dirpath = next((probe / "results").glob("*-cruxinc"))
+    results_dirpath = probe / "results"
     rows, points = timing_rows(results_dirpath)
     _write_table("timings.tsv", rows)
     _write_table("sweeps.tsv", points)

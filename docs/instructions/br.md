@@ -33,7 +33,7 @@ National's own entry for `BR` seems to be a misprint. It repeats the `CASEi` ent
 
 ### Cost model
 
-Use 11 clocks for the execution, and add the [refill](../timing/cost-model.md#branches) {evidence}`modelled`. A four-byte displacement takes
+Use 12 clocks for the execution, and add the [refill](../timing/cost-model.md#branches) {evidence}`modelled`. A four-byte displacement takes
 one more fetch, about 4 clocks.
 
 ## Uses and pitfalls

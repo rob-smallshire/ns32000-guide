@@ -32,22 +32,22 @@ Clear one byte of a register.
 ## Timing
 
 ```{timings}
-3 insd-8 | INSD R1, R2, R0, 8 | Into a register, offset 0 or 7
-- | INSD R1, R2, 0(R3), 8 | Into memory
+7 bits-insd-r | INSD R1, R2, R0, 8 | Into a register, offsets from 0 to 31
+7 bits-insd-m | INSD R1, R2, 0(R3), 8 | Into memory, offsets from 0 to 15
 ```
 
-The field's length makes no difference {evidence}`measured`.
+The field's length makes no difference {evidence}`measured`. The offset does: each bit of it costs 2 clocks.
 
 ### Cost model
 
 Use the [shared model](../timing/cost-model.md), with these clocks for the operation {evidence}`modelled`:
 
-| Starting bit *k*, in the register or the byte | Clocks |
-|---|---|
-| 0 | 32 |
-| 1 or more | 38 + 2*k* |
+| Starting bit *k*, in the register or the byte | Into a register | Into memory |
+|---|---|---|
+| 0 | 32 | 34 |
+| 1 or more | 38 + 2*k* | 40 + 2*k* |
 
-We haven't timed it in memory, nor above bit 7 of a register.
+Into memory, count a double word read and written.
 
 ## Uses and pitfalls
 

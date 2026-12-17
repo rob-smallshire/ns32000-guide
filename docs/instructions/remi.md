@@ -35,15 +35,16 @@ of the divisor. [Dividing integers](../guide/integer-division.md) compares them.
 3 remb | REMB R1, R0 | Byte, registers
 3 remw | REMW R1, R0 | Word, registers
 3 remd | REMD R1, R0 | Double word, registers
-- | REMD 4(R3), R0 | Divisor in memory, even address
+7 multiply-remd-mr | REMD 0(R3), R0 | Divisor in memory, even address
+7 multiply-remd-rm | REMD R1, 4(R3) | Dividend in memory, even address
 ```
 
 ### Cost model
 
-In the [shared model](../timing/cost-model.md), the operation takes 16 clocks for each byte of length, plus 64, or 62 if both
+In the [shared model](../timing/cost-model.md), the operation takes 16 clocks for each byte of length, plus 62, or 60 if both
 operands are negative {evidence}`modelled`.
 
-Add 1 if the divisor is in memory. We haven't timed a dividend in memory.
+Add 1 if the divisor is in memory. If the dividend is in memory, take off 7 instead.
 
 ## Uses and pitfalls
 

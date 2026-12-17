@@ -4,6 +4,7 @@ Every case that we timed, on one NS32016 Rev. K and one NS32081 Rev. D at 6 MHz 
 
 - **Timed:** one or more instructions. The figure is for all of them together.
 - **Chip alone** {evidence}`modelled`: what the [full model](full-model.md) gives without {term}`refresh`.
+- **Traps** are timed with a short handler and its return. These are the cases whose names begin `traps-`, except `traps-step` and `traps-flag-clear`.
 - **On the board** {evidence}`measured`: what we measured, refresh included. A range covers the different values tried, which may be numbers, shift counts or lengths.
 
 The same figures are in the guide's source, as `data/timings.tsv`.

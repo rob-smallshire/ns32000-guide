@@ -39,11 +39,12 @@ lead there.
 
 ```{timings}
 3 cxp | CXP EXT(2) | Together with the `RXP 0` it calls, in one module | 92
+7 calls-cxp | CXP EXT(0) | The same, into another module | 92
 ```
 
 ### Cost model
 
-Use 58 clocks for the execution, and add the [refill](../timing/cost-model.md#branches) {evidence}`modelled`. It moves 11
+Use 53 clocks for the execution, and add the [refill](../timing/cost-model.md#branches) {evidence}`modelled`. It moves 11
 {term}`bus cycles <bus cycle>` of data, so the bus has less to do than the rest. This takes every table and the stack to be even.
 
 **A call and return cost about twice what `BSR` and `RET` do.** For a procedure in the same module, use those.

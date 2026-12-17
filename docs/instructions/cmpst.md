@@ -18,11 +18,11 @@ Compare R0 bytes of string 1, translated, with string 2.
 
 ## Timing
 
-We haven't timed it. National gives 53 + 47*n* clocks for *n* pairs {src}`ISR B-6`, against 53 + 41*n* for {insn}`CMPSi`.
+For *n* pairs, it takes 59 + 51*n* clocks, not counting the setting up of registers {evidence}`measured`. National gives 53 + 47*n* {src}`ISR B-6`. {insn}`CMPSi` takes 43 for each pair. `U` makes no difference, and a count of zero takes 14.
 
 ### Cost model
 
-To keep in step with the other string instructions, use 58 + 49*n* clocks as the whole time {evidence}`inferred`.
+Use the measured figures as the whole time.
 
 ## Uses and pitfalls
 

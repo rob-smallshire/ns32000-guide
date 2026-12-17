@@ -36,14 +36,14 @@ Borrowing from zero gives -1, and borrows again.
 
 ## Timing
 
-National gives the same times as for `ADDi` {src}`ISR B-5, B-10`. We haven't timed it ourselves, so we assume they are
-the same on the chip {evidence}`inferred`. See [the cost model for ADDi](addi.md#cost-model).
-
 ```{timings}
-- | SUBCD R1, R0 | Registers
-- | SUBCD 4(R3), R0 | From memory, even address
-- | SUBCD R1, 4(R3) | To memory, even address
+7 simple-subcd-rr | SUBCD R1, R0 | Registers
+7 simple-subcd-mr | SUBCD 4(R3), R0 | From memory, even address
+7 simple-subcd-rm | SUBCD R1, 4(R3) | To memory, even address
+7 simple-subcd-mm | SUBCD 4(R3), 8(R3) | Memory to memory, both even
 ```
+
+It takes exactly as long as {insn}`ADDi` in every form {evidence}`measured`, so use [the cost model for ADDi](addi.md#cost-model).
 
 ## Uses and pitfalls
 

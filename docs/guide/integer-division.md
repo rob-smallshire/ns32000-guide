@@ -94,11 +94,12 @@ That takes about 225 clocks, against 260 for `QUOD` and `REMD` {evidence}`modell
 ## What can go wrong
 
 Dividing by zero
-: Causes Trap ({trap}`DVZ`) in all five. The destination keeps its old value {src}`ISR 3-6`.
+: Causes Trap ({trap}`DVZ`) in all five. The destination keeps its old value {src}`ISR 3-6`, and the flags don't change {evidence}`measured`.
 
 The most negative number ÷ -1
-: The quotient is one too large to represent. The NS32016 doesn't report it. Later processors trap if the {flag}`V` flag is
+: The quotient is one too large to represent. The NS32016 doesn't report it. On a Rev. K, `QUOi` and `DIVi` leave the dividend as it was, and `REMi` and `MODi` give 0 {evidence}`measured`. Later processors trap if the {flag}`V` flag is
   set.
 
 A quotient too long for `DEIi`
 : This happens when the high half of the dividend isn't less than the divisor. Again, only later processors can report it.
+  A Rev. K usually keeps the low half of the quotient and gives the right remainder, but not always {evidence}`measured`. See {insn}`DEIi`.

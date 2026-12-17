@@ -24,7 +24,8 @@ Subtract the double in F2 and F3 from one in memory.
 ```{timings}
 2 subf | SUBF F1, F0 | Registers, including zeros | 74
 3 mf-subf-a | SUBF 4(R3), F0 | Source in memory, even address | 86
-- | SUBL F4, F0 | Registers, double precision | 74
+7 float-subf-rm | SUBF F1, 4(R3) | Destination in memory, even address
+7 float-subl-rm | SUBL F4, 16(R3) | The same, double precision
 ```
 
 ### Cost model

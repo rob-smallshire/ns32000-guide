@@ -443,7 +443,10 @@ class AllTimings(GuideDirective):
         for row in timings().values():
             left = timed_statements(row)
             # The set-up of a string or block comes first, so the last instruction is the subject.
-            family = isa.family([s for s in left if not s.startswith(".")][-1].split()[0])
+            instructions = [s for s in left if not s.startswith(".")]
+            if not instructions:
+                continue                    # bytes that are no instruction, timed for their trap
+            family = isa.family(instructions[-1].split()[0])
             groups[semantics()[family.name]["group"]].setdefault(family.name, []).append((left, row))
         out = []
         for key, heading in semantics_groups().items():

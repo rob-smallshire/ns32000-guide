@@ -30,25 +30,25 @@ Step a pointer to the next double word.
 
 ## Timing
 
-We haven't timed `ADDQi`. National's figures are:
-
 ```{timings}
-- | ADDQD 1, R0 | Register
-- | ADDQB 1, 4(R3) | Byte in memory
-- | ADDQD 1, 4(R3) | Double word in memory, even address
+7 simple-addqd-r | ADDQD 1, R0 | Register
+7 simple-addqb-m | ADDQB 1, 4(R3) | Byte in memory
+7 simple-addqd-m | ADDQD 1, 4(R3) | Double word in memory, even address
 - | ADDQD 1, 5(R3) | Double word in memory, odd address
 ```
 
+A word takes as long as a byte.
+
 ### Cost model
 
-In a register, it can't beat 4 clocks in a run of such instructions, because its two bytes take that long to
-fetch. `ADDD` and `MOVQD` do just that {evidence}`measured`, so we assume that `ADDQi` does too. In the
-[shared model](../timing/cost-model.md), use these clocks for the operation {evidence}`inferred`:
+Use the [shared model](../timing/cost-model.md), with these clocks for the operation {evidence}`modelled`:
 
-| Destination | Clocks |
-|---|---|
-| Register | 0 |
-| Memory | 3 |
+```{model-clocks}
+ADDQi.register | Register
+ADDQi.memory | Memory
+```
+
+In a register it takes 4 clocks in a run, because its two bytes take that long to fetch.
 
 ## Uses and pitfalls
 

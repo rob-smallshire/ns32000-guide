@@ -27,12 +27,12 @@ Round towards zero from now on, and leave the other fields alone:
 
 ```{timings}
 3 lfsr | LFSR R1 | Register | 24
-- | LFSR 4(R3) | Memory | 34
+7 float-lfsr-m | LFSR 4(R3) | Memory | 34
 ```
 
 ### Cost model
 
-From a register it takes 34 clocks {evidence}`modelled`.
+From a register it takes 34 clocks {evidence}`modelled`. From memory, add [the cost of the operand](../timing/cost-model.md#operands), less 2.
 
 ## Uses and pitfalls
 

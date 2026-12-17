@@ -40,14 +40,14 @@ As signed numbers 3 - 5 = -2, which fits, so F is clear. As unsigned numbers it 
 
 ## Timing
 
-National gives the same times as for `ADDi` {src}`ISR B-5, B-10`. We haven't timed it ourselves, so we assume they are
-the same on the chip {evidence}`inferred`. See [the cost model for ADDi](addi.md#cost-model).
-
 ```{timings}
-- | SUBD R1, R0 | Registers
-- | SUBD 4(R3), R0 | From memory, even address
-- | SUBD R1, 4(R3) | To memory, even address
+7 simple-subd-rr | SUBD R1, R0 | Registers
+7 simple-subd-mr | SUBD 4(R3), R0 | From memory, even address
+7 simple-subd-rm | SUBD R1, 4(R3) | To memory, even address
+7 simple-subd-mm | SUBD 4(R3), 8(R3) | Memory to memory, both even
 ```
+
+It takes exactly as long as {insn}`ADDi` in every form {evidence}`measured`, so use [the cost model for ADDi](addi.md#cost-model).
 
 ## Uses and pitfalls
 

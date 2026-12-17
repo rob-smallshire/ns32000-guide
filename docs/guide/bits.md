@@ -18,7 +18,7 @@ which counts bits from bit 0 of the base. Bit 0 is the least significant. A fiel
 its lowest bit, and its length.
 
 **In a register,** the offset is simply the bit number, 0 to 31. Anything else is undefined, and so is a field that runs off
-the top of the register {src}`ISR 3-18, 3-21`.
+the top of the register {src}`ISR 3-18, 3-21`. A Rev. K uses only the low five bits of the number {evidence}`measured`.
 
 **In memory,** the offset can be any signed number, so a base can have up to 2³¹ bits on either side of it {src}`ISR 3-19`:
 
@@ -51,6 +51,8 @@ in its byte {src}`ISR 3-22`:
 | 26 | 6 |
 | 28 | 4 |
 | 32 | 0 |
+
+On an NS32016 Rev. K a longer one is cut off: {insn}`EXTSi` fills the missing bits with copies of the last one it has, and {insn}`INSSi` leaves the fifth byte alone {evidence}`measured`.
 
 That reading has other effects:
 

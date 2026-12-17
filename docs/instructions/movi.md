@@ -52,12 +52,13 @@ Push a register. `MOVD TOS, R0` pops it again.
 
 Use the [shared model](../timing/cost-model.md), with these clocks for the operation {evidence}`modelled`:
 
-| Source | Destination | Clocks |
-|---|---|---|
-| Register or immediate | Register | -1 |
-| Memory | Register | 1 |
-| Register | Memory | 5 |
-| Memory | Memory | 3 |
+```{model-clocks}
+MOVi.immediate | Immediate to register
+MOVi.register | Register to register
+MOVi | Memory to register
+MOVi.memory + register_to_memory | Register to memory
+MOVi.memory | Memory to memory
+```
 
 The test ran many moves in a row, so each had to wait for its own two bytes to be fetched. That is why
 a register move takes 4 clocks rather than National's 3.

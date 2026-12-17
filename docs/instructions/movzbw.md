@@ -23,15 +23,23 @@ For signed bytes, use `MOVXBW`.
 
 ## Timing
 
-We haven't timed `MOVZBW`. National gives it the same clocks as `MOVZiD` with the same transfers {src}`ISR B-9`:
-
 ```{timings}
-- | MOVZBW R1, R0 | Registers
-- | MOVZBW 4(R3), R0 | Byte from memory
-- | MOVZBW R1, 4(R3) | To a word in memory, even address
+7 simple-movzbw-rr | MOVZBW R1, R0 | Registers
+7 simple-movzbw-mr | MOVZBW 4(R3), R0 | Byte from memory
+7 simple-movzbw-rm | MOVZBW R1, 4(R3) | To a word in memory, even address
 ```
 
-So in the [shared model](../timing/cost-model.md), assume 4 clocks for the operation, as for `MOVZiD` {evidence}`inferred`.
+From memory or between registers, it takes exactly as long as {insn}`MOVZiD`.
+
+### Cost model
+
+Use the [shared model](../timing/cost-model.md), with these clocks for the operation {evidence}`modelled`:
+
+```{model-clocks}
+MOVZiD.register | Register to register
+MOVZiD | Memory to register
+MOVZiD.memory + register_to_memory | Register to memory
+```
 
 ## Uses and pitfalls
 

@@ -43,18 +43,22 @@ To work out `R0 > R1 AND R2 = R3` without branching:
 
 ## Timing
 
-We haven't timed `Scondi`. National's figures are one clock more if the condition is true:
-
 ```{timings}
-- | SEQD R0 | Register
-- | SEQD 4(R3) | Double word in memory, even address
-- | SEQB 4(R3) | Byte in memory
+7 simple-seqd-r | SEQD R0 | Register, condition true
+7 simple-sned-r | SNED R0 | Register, condition false
+7 simple-seqd-m | SEQD 4(R3) | Double word in memory, even address
+7 simple-seqb-m | SEQB 4(R3) | Byte in memory
 ```
 
 ### Cost model
 
-To match National for a register, allow 8 clocks for the operation in the [shared model](../timing/cost-model.md), or 9 if the condition
-is true {evidence}`inferred`.
+Use the [shared model](../timing/cost-model.md), with these clocks for the operation {evidence}`modelled`:
+
+```{model-clocks}
+Scondi | Register
+Scondi.true | … if the condition is true, as well
+Scondi.memory | Memory, either way
+```
 
 **It can be quicker than a branch.** A taken branch costs about 17 clocks on our board {evidence}`measured`, so computing a Boolean with one
 would usually take longer.

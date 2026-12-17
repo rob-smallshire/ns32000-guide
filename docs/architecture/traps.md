@@ -102,6 +102,24 @@ Devices aren't protected by this, as they look like memory. Only an MMU can keep
 A program leaves user mode only by a trap or an interrupt. The operating system enters it by making a stack frame with U set in the saved PSR, and executing
 `RETT`.
 
+## How long a trap takes
+
+A trap and its return cost about 150 clocks, or 25 microseconds at 6 MHz. These are measured from the instruction to the one after it, on our [test board](../timing/index.md), with no wait states:
+
+| Cause | With this handler | Without its 28 clocks |
+|---|---|---|
+| {insn}`SVC`, {insn}`BPT` | 175 | 147 |
+| {insn}`FLAG` | 179 | 151 |
+| Undefined instruction | 174 | 146 |
+| Division by zero, `DEID` | 189 | 161 |
+| Division by zero, `QUOD` | 196 | 168 |
+
+{evidence}`measured`
+
+The handler is the shortest one useful: `ADDQD 1, 0(SP)`, which takes 28, and `RETT 0`. National's figures for `SVC` and {insn}`RETT` come to 138 {src}`ISR B-9, B-10`. A trap that is not taken costs little: `FLAG` takes 6.
+
+So a system call costs more than a {insn}`CXP` and its return, at 98, but not twice as much.
+
 ## Writing a handler
 
 This one counts calls to `SVC` in its module's first static variable:

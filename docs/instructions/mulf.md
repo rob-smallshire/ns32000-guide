@@ -26,6 +26,8 @@ Multiply a static double by a local one.
 3 ml-mull-r | MULL F4, F0 | Registers, double precision | 62
 3 mf-mulf-a | MULF 4(R3), F0 | Source in memory, even address | 60
 3 ml-mull-a | MULL 8(R3), F0 | The same, double precision | 85
+7 float-mulf-rm | MULF F1, 4(R3) | Destination in memory, even address
+7 float-mull-rm | MULL F4, 16(R3) | The same, double precision
 ```
 
 ### Cost model

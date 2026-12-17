@@ -31,14 +31,17 @@ Go to the address in R3. This is one byte shorter than `JUMP 0(R3)`.
 
 ```{timings}
 3 jump | JUMP *+3 | Program memory | 17 or 20
+7 calls-jump-register | JUMP R6 | Register | –
+7 calls-jump-relative | JUMP 0(R6) | Register relative | –
+7 calls-jump-absolute | JUMP @n | Absolute | –
 ```
 
 National's figure depends on the target: 17 if the first part of the instruction there is one word at an even address, and 20 if it crosses
-into another. Our test alternated between the two.
+into another. Our first test alternated between the two.
 
 ### Cost model
 
-Use 7 clocks for the operation in the [shared model](../timing/cost-model.md), and add the
+Use 8 clocks for the operation in the [shared model](../timing/cost-model.md), and add the
 [refill](../timing/cost-model.md#branches) {evidence}`modelled`.
 
 ## Uses and pitfalls

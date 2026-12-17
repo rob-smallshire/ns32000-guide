@@ -32,13 +32,19 @@ Invert bit 4 of the byte at H'100A.
 
 ```{timings}
 3 ibitd | IBITD R1, R0 | Bit in a register
-- | IBITB R1, 0(R3) | Bit in memory
+7 bits-ibitb-m | IBITB R1, 0(R3) | Bit in memory
 ```
 
 ### Cost model
 
-In a register, use 9 clocks for the operation in the [shared model](../timing/cost-model.md) {evidence}`modelled`. We haven't timed it
-in memory. National makes it 2 clocks slower than `SBITi` there too, which would be 21 {evidence}`inferred`.
+Use the [shared model](../timing/cost-model.md), with these clocks for the operation {evidence}`modelled`:
+
+```{model-clocks}
+bit.invert | Bit in a register
+bit.memory + bit.memory.set | Bit in memory: count one byte read and written
+```
+
+In memory, that is 2 clocks too few: inverting a bit takes about 2 more than setting it {evidence}`measured`.
 
 ## Uses and pitfalls
 

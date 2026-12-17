@@ -37,17 +37,31 @@ To keep the flags across some other work:
 ## Timing
 
 ```{timings}
-- | SPRD FP, R0 | To a register
-- | SPRD SB, 4(FP) | To memory
+7 system-spr-fp | SPRD FP, R0 | To a register
+7 system-spr-intbase | SPRD INTBASE, R0 | INTBASE or PSR
+7 system-spr-upsr | SPRB UPSR, R0 | UPSR
+7 system-spr-fp-m | SPRD FP, 4(R3) | To memory, even address
 ```
 
-National gives a range, without saying what decides it. We haven't timed it.
+SP, SB and MOD take as long as FP.
+
+### Cost model
+
+Use the [shared model](../timing/cost-model.md), with these clocks for the operation {evidence}`modelled`:
+
+```{model-clocks}
+SPRi | To a register
+SPRi.memory | To memory
+SPRi.INTBASE | INTBASE or PSR, as well
+SPRi.UPSR | UPSR, as well
+```
 
 ## Uses and pitfalls
 
-- **`ADDR 0(FP), R0` also copies FP,** or SP or SB, and National's figure for it is much less than for `SPRD`.
+- **`ADDR 0(FP), R0` also copies FP,** or SP or SB, and takes 8 clocks to `SPRD`'s 26 {evidence}`measured`.
 - **To see whether you are in user mode,** you can't just read the PSR: that traps if you are.
-- **CFG can't be read on the NS32016.** On the NS32532 and NS32GX32, use `SPRD CFG`.
+- **CFG can't be read on the NS32016.** `SPRD CFG` doesn't trap on a Rev. K, but gave 8 when we tried it {evidence}`measured`, though only F, worth 2, should have been set. On the NS32532 and NS32GX32 it works.
+- **Other register numbers give the general registers.** See [what the manuals leave open](../emulation/open-behaviour.md#register-numbers).
 
 ## See also
 

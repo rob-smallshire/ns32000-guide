@@ -43,17 +43,24 @@ Addresses, characters and sizes are unsigned. To keep the answer as a value, use
 ## Timing
 
 ```{timings}
-3 mi-cmpd-a | CMPD 4(R3), R0 | From memory, even address
-3 mi-cmpd-o | CMPD 5(R3), R0 | From memory, odd address
-- | CMPD R1, R0 | Registers
-- | CMPD R1, 4(R3) | With memory, even address
-- | CMPD 4(R3), 8(R3) | Both in memory, even addresses
+7 simple-cmpd-rr | CMPD R1, R0 | Registers
+7 simple-cmpd-mr | CMPD 4(R3), R0 | With memory first, even address
+7 simple-cmpd-rm | CMPD R1, 4(R3) | With memory, even address
+3 mi-cmpd-o | CMPD 5(R3), R0 | With memory first, odd address
+7 simple-cmpd-mm | CMPD 4(R3), 8(R3) | Both in memory, even addresses
 ```
 
 ### Cost model
 
-Use 1 clock for the operation in the [shared model](../timing/cost-model.md) {evidence}`modelled`. We have timed it only with the first
-operand in memory. Between registers, its two bytes should limit it to 4 clocks in a run {evidence}`inferred`.
+Use the [shared model](../timing/cost-model.md), with these clocks for the operation {evidence}`modelled`:
+
+```{model-clocks}
+CMPi | Both registers, or only the first in memory
+CMPi.store | Only the second in memory
+CMPi.memory | Both in memory
+```
+
+Between registers, its two bytes limit it to 4 clocks in a run.
 
 ## Uses and pitfalls
 

@@ -23,8 +23,10 @@ F2 here means the pair F2 and F3.
 ## Timing
 
 ```{timings}
-2 movfl | MOVFL F1, F2 | Registers | 26
-- | MOVFL 4(R3), F0 | Source in memory
+2 movfl | MOVFL F1, F2 | Registers
+7 float-movfl-mr | MOVFL 4(R3), F0 | Source in memory
+7 float-movfl-rm | MOVFL F1, 8(R3) | Destination in memory
+7 float-movfl-mm | MOVFL 4(R3), 8(R3) | Both in memory
 ```
 
 ### Cost model

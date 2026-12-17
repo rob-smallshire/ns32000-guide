@@ -40,6 +40,8 @@ To start a program in user mode, an operating system makes a frame as if the pro
 - | RETT 0 | To an instruction of one word | 65
 ```
 
+We have timed it only together with the trap that it returns from. The pair takes about 150 clocks {evidence}`measured`, which is about 9 more than National's figures come to. See [how long a trap takes](../architecture/traps.md#how-long-a-trap-takes).
+
 ## Uses and pitfalls
 
 - **After `SVC`, move the return address on first.** It points to the `SVC` itself: see {insn}`SVC`.

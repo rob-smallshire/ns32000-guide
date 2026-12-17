@@ -11,7 +11,7 @@ Note the order: `DIVD R1, R0` computes R0 ÷ R1.
 Rounding down isn't the same as dropping the fraction: -97 ÷ 20 is -4.85, which `DIVi` makes -5 and `QUOi` makes -4
 {src}`ISR 5-59`. [Dividing integers](../guide/integer-division.md) compares them.
 
-**Division by zero traps,** and the destination keeps its old value {src}`ISR 3-6`.
+**Division by zero traps,** and the destination keeps its old value {src}`ISR 3-6`, as do the flags {evidence}`measured`.
 
 ## Examples
 
@@ -35,7 +35,8 @@ Rounding down isn't the same as dropping the fraction: -97 ÷ 20 is -4.85, which
 3 divb | DIVB R1, R0 | Byte, registers
 3 divw | DIVW R1, R0 | Word, registers
 3 divd | DIVD R1, R0 | Double word, registers
-- | DIVD 4(R3), R0 | Divisor in memory, even address
+7 multiply-divd-mr | DIVD 0(R3), R0 | Divisor in memory, even address
+7 multiply-divd-rm | DIVD R1, 4(R3) | Dividend in memory, even address
 ```
 
 ### Cost model
@@ -43,12 +44,12 @@ Rounding down isn't the same as dropping the fraction: -97 ÷ 20 is -4.85, which
 In the [shared model](../timing/cost-model.md), the operation takes 16 clocks for each byte of length, plus an amount that depends on the signs
 (dividend, then divisor) {evidence}`modelled`:
 
-| | +, + | -, + | +, - | -, - |
+|  | +, + | -, + | +, - | -, - |
 |---|---|---|---|---|
-| Exact | 70 | 70 | 71 | 67 |
-| Not exact | 65 | 71 | 73 | 63 |
+| Exact | 67 | 67 | 68 | 64 |
+| Not exact | 63 | 69 | 70 | 60 |
 
-Add 1 if the divisor is in memory. We haven't timed a dividend in memory.
+Add 1 if the divisor is in memory. If the dividend is in memory, take off 7 instead.
 
 ## Uses and pitfalls
 
@@ -57,7 +58,7 @@ Add 1 if the divisor is in memory. We haven't timed a dividend in memory.
 - **For languages that round towards zero,** such as C, use `QUOi`.
 - **For unsigned numbers,** use `DEIi`.
 - **One division overflows:** the most negative number by -1. Its quotient doesn't fit, and the NS32016 gives no sign.
-  National doesn't say what the result is.
+  National doesn't say what the result is. A Rev. K leaves the dividend as it was {evidence}`measured`.
 
 ## See also
 

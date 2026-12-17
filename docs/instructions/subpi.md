@@ -35,15 +35,15 @@ If a digit isn't from 0 to 9, the result and C are undefined.
 
 ```{timings}
 3 subpd | BICPSRB 1; MOVD R2, R0; SUBPD R1, R0 | Registers: without a borrow, and with one | 20 or 22
-- | SUBPD 4(R3), R0 | Source in memory
-- | SUBPD R0, 4(R3) | Destination in memory
+7 bits-subpd-mr | SUBPD 4(R3), R0 | Source in memory
+7 bits-subpd-rm | SUBPD R5, 4(R3) | Destination in memory
 ```
 
-The times are for `SUBPi` alone. It takes half as long again as National says.
+The times are for `SUBPi` alone. Between registers it takes half as long again as National says.
 
 ### Cost model
 
-The same as {insn}`ADDPi`: 29 clocks between registers, or 31 if C is set at the end {evidence}`modelled`.
+The same as [for ADDPi](addpi.md#cost-model).
 
 ## Uses and pitfalls
 

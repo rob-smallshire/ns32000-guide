@@ -43,16 +43,16 @@ at even addresses:
 
 | | Clocks |
 |---|---|
-| `MOVMB` | 18 + 10*n* |
-| `MOVMW` | 22 + 10*n* |
-| `MOVMD` | 22 + 18*n* |
+| `MOVMB` | 21 + 9*n* |
+| `MOVMW` | 24 + 9*n* |
+| `MOVMD` | 24 + 17*n* |
 
 At odd addresses, add 8 for each word or double word.
 
 ## What we learnt by measuring
 
 National says that the length of a longer block is undefined {src}`ISR 3-30`. The assembler won't let you write one, but it can be encoded. On an NS32016 Rev. K, only the
-low four bits of the stored length count. So a length of 6 double words, stored as 20, takes the same time as 2 {evidence}`measured`.
+low four bits of the stored length count. So `MOVMD` of 6 double words, stored as 20, moves only 2, and takes as long as 2 {evidence}`measured`.
 
 ## Uses and pitfalls
 

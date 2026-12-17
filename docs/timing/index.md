@@ -5,14 +5,14 @@ How long instructions take, and why.
 | Page | Subject |
 |---|---|
 | [Cost model](cost-model.md) | Work out the time of any instruction sequence by hand |
-| [All the measurements](measurements.md) | Some 480 cases, by instruction |
+| [All the measurements](measurements.md) | Some 1,000 cases, by instruction |
 | [The full model](full-model.md) | Clock by clock, for a program to follow |
 | [Adapting to a board](boards.md) | Wait states, refresh, an MMU and clock speed |
 
 For advice rather than figures, see [Writing fast code](../guide/fast-code.md).
 
 National's manual lists times for every instruction, but leaves out the time taken to fetch them
-{src}`ISR B-1`. So we measured some 1,900 loops on real hardware {src}`PROBE`, and built models from
+{src}`ISR B-1`. So we measured some 2,800 loops on real hardware {src}`PROBE`, and built models from
 the results.
 
 ## Reading the timing tables

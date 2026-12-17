@@ -30,19 +30,20 @@ Bits 20 to 22 of the double word at `0(R1)`.
 ```{timings}
 3 extsd-0-8 | EXTSD R2, R0, 0, 8 | From a register, offset 0
 3 extsd-7-8 | EXTSD R2, R0, 7, 8 | From a register, offset 7
-- | EXTSD 4(R3), R0, 0, 8 | From memory
+7 bits-extsd-m-0-8 | EXTSD 0(R3), R0, 0, 8 | From memory, offset 0
+7 bits-extsd-m-7-8 | EXTSD 0(R3), R0, 7, 8 | From memory, offset 7
 ```
 
 ### Cost model
 
 Use the [shared model](../timing/cost-model.md), with these clocks for the operation {evidence}`modelled`:
 
-| Offset *k* | Clocks |
-|---|---|
-| 0 | 32 |
-| 1 to 7 | 34 + *k* |
+| Offset *k* | From a register | From memory |
+|---|---|---|
+| 0 | 32 | 32 |
+| 1 or more | 34 + *k* | 34 + *k* |
 
-From memory, count a double word read {evidence}`inferred`.
+From memory, count a double word read.
 
 **The short form is the slower one.** It takes 11 clocks longer than `EXTi`, although it has less to fetch. If the offset is already in a
 register, or a loop extracts the same field many times, `EXTi` is quicker.

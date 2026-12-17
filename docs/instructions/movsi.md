@@ -59,16 +59,17 @@ For *n* elements at even addresses, not counting the setting up of registers {ev
 |---|---|---|
 | `MOVSB` or `MOVSW` | 39 + 21.1*n* | 18 + 19*n* |
 | `MOVSD` | 39 + 29.4*n* | 18 + 27*n* |
-| `MOVSB B` | 62 + 30.4*n* | 54 + 30*n* |
+| `MOVSB` or `MOVSW`, with `B`, `U` or `W` | 62 + 30.4*n* | 54 + 30*n* |
+| `MOVSD`, the same | 61 + 36.2*n* | 54 + 38*n* |
 | *n* = 0 | 9 to 15 | 18 or 54 |
 
 **A word takes no longer than a byte,** and a double word only half as long again. So `MOVSD` copies a block nearly three times as fast as `MOVSB`.
 
-We haven't timed `U` and `W`.
+An odd address costs 8 clocks more for each word or double word, if both strings are at one.
 
 ### Cost model
 
-The figures in the table above are the model: they are the whole time, with decoding included. For *n* = 0 use 16 clocks.
+The figures in the table above are the model: they are the whole time, with decoding included. For *n* = 0 use 12 clocks.
 
 ## Uses and pitfalls
 

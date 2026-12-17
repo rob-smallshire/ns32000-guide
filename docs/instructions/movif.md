@@ -33,8 +33,10 @@ The integer comes from a general register, and the result goes to a floating-poi
 2 movdf | MOVDF R1, F0 | From a register, depending on the number | 59
 3 movwf | MOVWF R1, F0 | Word | 57
 3 movbf | MOVBF R1, F0 | Byte | 57
+7 float-movdl-rr | MOVDL R1, F0 | To double precision | 59
 3 mf-movdf-a | MOVDF 4(R3), F0 | From memory, even address | 69
-- | MOVDL R1, F0 | To double precision | 59
+7 float-movdf-rm | MOVDF R1, 8(R3) | To memory, even address | 73
+7 float-movdl-rm | MOVDL R1, 8(R3) | The same, double precision | 84
 ```
 
 ### Cost model
@@ -49,7 +51,7 @@ for 1, 3 for 5, and 8 for 200. Then it takes {evidence}`modelled`:
 | A negative number | 6 more |
 | Zero | 47 to 49 |
 
-For an integer in memory, add [the operand's own cost](../timing/cost-model.md#operands), less 2.
+For an integer in memory, add [the operand's own cost](../timing/cost-model.md#operands), less 2. For a result in memory, add its cost, and 8 more, or 15 for a double.
 
 ## Uses and pitfalls
 

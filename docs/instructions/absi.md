@@ -30,18 +30,24 @@ The size of -5 is 5. The top three bytes of R6 are untouched.
 
 ## Timing
 
-We haven't timed `ABSi`. National's figures depend on the sign, with a negative source taking one clock more:
-
 ```{timings}
-- | ABSD R1, R0 | Registers
-- | ABSD 4(R3), R0 | From memory, even address
-- | ABSD R1, 4(R3) | To memory, even address
+7 simple-absd-rr | ABSD R1, R0 | Registers, both signs
+7 simple-absd-mr | ABSD 4(R3), R0 | From memory, even address, both signs
+7 simple-absd-rm | ABSD R1, 4(R3) | To memory, even address, both signs
 ```
+
+A negative source takes 1 to 2 clocks more from a register or memory.
 
 ### Cost model
 
-To match National between registers, allow 9 clocks for the operation in the
-[shared model](../timing/cost-model.md), or 10 if the source is negative {evidence}`inferred`.
+Use the [shared model](../timing/cost-model.md), with these clocks for the operation {evidence}`modelled`:
+
+```{model-clocks}
+ABSi.register | Register to register
+ABSi | Memory to register
+ABSi.memory + register_to_memory | Register to memory
+ABSi.negative | If the source is negative, as well
+```
 
 ## Uses and pitfalls
 

@@ -22,11 +22,11 @@ Skip bytes whose entry equals R4. With a table that marks spaces and tabs, this 
 
 ## Timing
 
-We haven't timed it. National gives 51 + 36*n* clocks to look at *n* bytes {src}`ISR B-10`, against 51 + 30*n* for {insn}`SKPSi`.
+To look at *n* bytes, it takes 57 + 38*n* clocks, not counting the setting up of registers {evidence}`measured`. National gives 51 + 36*n* {src}`ISR B-10`. {insn}`SKPSi` takes 31 for each byte. `U` makes no difference, and a count of zero takes 13.
 
 ### Cost model
 
-To keep in step with the other string instructions, use 54 + 37*n* clocks as the whole time {evidence}`inferred`.
+Use the measured figures as the whole time.
 
 ## Uses and pitfalls
 

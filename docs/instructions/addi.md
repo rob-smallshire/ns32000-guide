@@ -56,17 +56,19 @@ To add [64-bit integers](../guide/long-integers.md), add the low halves with `AD
 3 mi-addd-o | ADDD 5(R3), R0 | From memory, odd address
 3 mi-addd-to-a | ADDD R1, 4(R3) | To memory, even address
 3 mi-addd-to-o | ADDD R1, 5(R3) | To memory, odd address
+7 simple-addd-mm | ADDD 4(R3), 8(R3) | Memory to memory, both even
 ```
 
 ### Cost model
 
 Use the [shared model](../timing/cost-model.md), with these clocks for the operation {evidence}`modelled`:
 
-| Source | Destination | Clocks |
-|---|---|---|
-| Register or immediate | Register | 0 |
-| Memory | Register | 3 |
-| Register | Memory | 2 |
+```{model-clocks}
+ADDi.register | Register or immediate to register
+ADDi | Memory to register
+ADDi.store | Register to memory
+ADDi.memory | Memory to memory
+```
 
 **Why an immediate double word is slow.** Every two bytes of instruction take one
 {term}`bus cycle`, or four clocks, to fetch. `ADDD H'12345678, R0` is six bytes long, so it can't

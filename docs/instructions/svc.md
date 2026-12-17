@@ -19,10 +19,12 @@ Pandora expects a byte straight after the instruction.
 ## Timing
 
 ```{timings}
-- | SVC | To the first instruction of the handler | 73
+7 traps-svc | SVC | With a short handler, and its return | –
 ```
 
-We have timed only whole system calls. Pandora's simplest takes about 525 clocks, including its own work {evidence}`measured`.
+This is the time from the instruction to the one after it, with a handler of `ADDQD 1, 0(SP)`, which takes 28 clocks, and `RETT 0`. [How long a trap takes](../architecture/traps.md#how-long-a-trap-takes) compares them all. National gives 73 clocks to reach the handler's first instruction, and 65 for {insn}`RETT`.
+
+Pandora's simplest call takes about 525 clocks, including its own work {evidence}`measured`.
 
 ## Uses and pitfalls
 

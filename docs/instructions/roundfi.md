@@ -27,6 +27,8 @@ Convert the double in F2 and F3.
 ```{timings}
 2 roundfd | ROUNDFD F1, R0 | To a register, depending on the number | 70
 3 roundld | ROUNDLD F2, R0 | From double precision | 70
+7 float-roundfd-mr | ROUNDFD 4(R3), R0 | From memory, even address | 73
+7 float-roundfd-rm | ROUNDFD F1, 8(R3) | To memory, even address | 77
 ```
 
 ### Cost model
@@ -35,7 +37,9 @@ Convert the double in F2 and F3.
 |---|---|
 | A positive number whose top bit is worth 2 to the power *k* | 59 + [shift(36 − *k*)](../floating-point/speed.md#shifting) |
 
-{evidence}`modelled` For operands in memory, see [speed](../floating-point/speed.md#operands-in-memory).
+{evidence}`modelled` Rounding 1.5 up to 2 took 6 clocks more than {insn}`TRUNCfi` did with the same number {evidence}`measured`. We haven't tried enough numbers to give a rule.
+
+For operands in memory, see [speed](../floating-point/speed.md#operands-in-memory).
 
 ## What we learnt by measuring
 

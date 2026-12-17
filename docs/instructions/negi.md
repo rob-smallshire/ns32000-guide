@@ -32,18 +32,21 @@ The one value that can't be negated.
 
 ## Timing
 
-We haven't timed `NEGi`. National's figures are:
-
 ```{timings}
-- | NEGD R1, R0 | Registers
-- | NEGD 4(R3), R0 | From memory, even address
-- | NEGD R1, 4(R3) | To memory, even address
+7 simple-negd-rr | NEGD R1, R0 | Registers
+7 simple-negd-mr | NEGD 4(R3), R0 | From memory, even address
+7 simple-negd-rm | NEGD R1, 4(R3) | To memory, even address
 ```
 
 ### Cost model
 
-To match National between registers, allow 6 clocks for the operation in the
-[shared model](../timing/cost-model.md) {evidence}`inferred`.
+Use the [shared model](../timing/cost-model.md), with these clocks for the operation {evidence}`modelled`:
+
+```{model-clocks}
+NEGi.register | Register to register
+NEGi | Memory to register
+NEGi.memory + register_to_memory | Register to memory
+```
 
 ## Uses and pitfalls
 

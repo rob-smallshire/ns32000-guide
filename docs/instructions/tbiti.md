@@ -39,10 +39,10 @@ The low word of R0 is 76, and 76 = 9 × 8 + 4. So this tests bit 4 of the ninth 
 
 Use the [shared model](../timing/cost-model.md), with these clocks for the operation {evidence}`modelled`:
 
-| Base | Clocks |
-|---|---|
-| Register | 4 |
-| Memory | 16, and count one byte read |
+```{model-clocks}
+bit.test | Bit in a register
+bit.memory + bit.memory.test | Bit in memory: count one byte read
+```
 
 ## Uses and pitfalls
 

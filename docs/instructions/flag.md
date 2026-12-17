@@ -26,9 +26,11 @@ Trap if a signed sum overflows, or if an index is out of range:
 ## Timing
 
 ```{timings}
-- | FLAG | F clear | 6
-- | FLAG | F set: to the first instruction of the handler | 77
+7 traps-flag-clear | FLAG | F clear | 6
+7 traps-flag | FLAG | F set: with a short handler, and its return | –
 ```
+
+The second is the time from the instruction to the one after it, with a handler of `ADDQD 1, 0(SP)`, which takes 28 clocks, and `RETT 0`. [How long a trap takes](../architecture/traps.md#how-long-a-trap-takes) compares them all. National gives 77 clocks to reach the handler's first instruction.
 
 ## Uses and pitfalls
 

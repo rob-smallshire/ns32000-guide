@@ -57,11 +57,11 @@ For *n* equal pairs at even addresses, not counting the setting up of registers 
 | `CMPSD` | 57 + 52*n* | 53 + 49*n* |
 | *n* = 0 | 12 to 15 | 53 |
 
-If it stops at a difference, add about 25 to the time for the pairs before it. We haven't timed `U` and `W`.
+`U` and `W` add only a clock or two to the whole. If it stops at a difference, add about 25 to the time for the pairs before it. If both strings are at odd addresses, add 9 for each pair of words or double words.
 
 ### Cost model
 
-Use the measured figures as the whole time. For *n* = 0 use 19 clocks.
+Use the measured figures as the whole time. For *n* = 0 use 15 clocks.
 
 ## Uses and pitfalls
 

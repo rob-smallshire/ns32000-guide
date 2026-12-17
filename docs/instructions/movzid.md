@@ -26,15 +26,21 @@ Fetch a character, clearing the rest of the register.
 ## Timing
 
 ```{timings}
-3 mi-movzbd-a | MOVZBD 4(R3), R0 | Byte from memory
-- | MOVZWD 4(R3), R0 | Word from memory, even address
-- | MOVZBD R1, R0 | Registers
+7 simple-movzbd-rr | MOVZBD R1, R0 | Registers
+7 simple-movzbd-mr | MOVZBD 4(R3), R0 | Byte from memory
+7 simple-movzwd-mr | MOVZWD 4(R3), R0 | Word from memory, even address
+7 simple-movzbd-rm | MOVZBD R1, 4(R3) | To memory, even address
 ```
 
 ### Cost model
 
-Use 4 clocks for the operation in the [shared model](../timing/cost-model.md) {evidence}`modelled`. We measured it only with
-a byte from memory into a register, and assume the same for other operands.
+Use the [shared model](../timing/cost-model.md), with these clocks for the operation {evidence}`modelled`:
+
+```{model-clocks}
+MOVZiD.register | Register to register
+MOVZiD | Memory to register
+MOVZiD.memory + register_to_memory | Register to memory
+```
 
 ## Uses and pitfalls
 

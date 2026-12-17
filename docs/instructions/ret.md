@@ -28,7 +28,7 @@ Return, and discard four double words of arguments. SP rises by 20 altogether.
 
 ### Cost model
 
-Use 15 clocks for the execution, with an even stack, and add the [refill](../timing/cost-model.md#branches) for the instruction that it returns
+Use 18 clocks for the execution, with an even stack, and add the [refill](../timing/cost-model.md#branches) for the instruction that it returns
 to {evidence}`modelled`. The constant doesn't matter.
 
 ## Uses and pitfalls

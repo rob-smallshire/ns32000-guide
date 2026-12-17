@@ -27,16 +27,16 @@ Keep the low word. `MOVZWD R0, R0` does the same in three bytes instead of six.
 ## Timing
 
 ```{timings}
-3 mi-andd-a | ANDD 4(R3), R0 | From memory, even address
+7 simple-andd-rr | ANDD R1, R0 | Registers
+7 simple-andd-mr | ANDD 4(R3), R0 | From memory, even address
+7 simple-andd-rm | ANDD R1, 4(R3) | To memory, even address
 3 mi-andd-o | ANDD 5(R3), R0 | From memory, odd address
-- | ANDD R1, R0 | Registers
-- | ANDD R1, 4(R3) | To memory, even address
+7 simple-andd-mm | ANDD 4(R3), 8(R3) | Memory to memory, both even
 ```
 
 ### Cost model
 
-From memory, it takes exactly as long as `ADDi` {evidence}`measured`, and National gives the two the same figures throughout. So use
-[the cost model for ADDi](addi.md#cost-model).
+It takes exactly as long as {insn}`ADDi` in every form {evidence}`measured`, so use [the cost model for ADDi](addi.md#cost-model).
 
 ## Uses and pitfalls
 

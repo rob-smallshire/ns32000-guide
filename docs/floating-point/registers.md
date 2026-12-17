@@ -18,7 +18,10 @@ There is no instruction to copy bits straight from an F register to an R registe
 
 ### Odd registers and doubles
 
-Don't use an odd register for a double on an NS32081. It doesn't trap, but we couldn't make sense of the result {evidence}`measured`.
+Don't use an odd register for a double on an NS32081. Nothing traps, but on a Rev. D {evidence}`measured`:
+
+- As a source, it reads as **zero**. `MOVL F1, F2` clears F2 and F3.
+- As a destination, **nothing is written**. `MOVL F0, F3` changes no register.
 
 On the NS32381 and later, each register is 64 bits wide, and any of them can hold a double. They are then called L0 to L7. F0 and F1 are the halves of L0, F2 and F3 of L2, and so on,
 so programs for the NS32081 still work. L1, L3, L5 and L7 are new {src}`32381DS pdf 6`. Many

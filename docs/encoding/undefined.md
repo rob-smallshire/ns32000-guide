@@ -15,11 +15,12 @@ Many patterns of bits aren't instructions. The processor takes the trap {trap}`U
 | `FE` | 12 | Without an NS32381 or similar |
 | `16` `36` ... `F6` | 15 | Some, or all if the `C` bit isn't set by {insn}`SETCFG`. See [custom slaves](custom-slaves.md) |
 
-We tried `7E`, `9E`, `5E`, `DE`, `8E`, `06` and `A6` on an NS32016 Rev. K. All trapped {evidence}`measured`.
+We tried `7E`, `9E`, `5E`, `DE`, `8E`, all of format 19, and `16` and `B6` of format 15, on an NS32016 Rev. K. All trapped {evidence}`measured`.
 
 ## Codes within a format
 
-Each of the [formats](formats.md) has values of `op` that aren't in its table. National says that these trap too. We haven't tried them.
+Each of the [formats](formats.md) has values of `op` that aren't in its table. National says that these trap too.
+On an NS32016 Rev. K we tried all of those below, except that in format 14 we tried only 0100, 1001 and 1111. Every one trapped {evidence}`measured`.
 
 | Format | Unused `op` |
 |---|---|
@@ -40,6 +41,8 @@ National calls these undefined, which isn't a promise of a trap {src}`ISR 4-5, 4
 - A string instruction with `U/W` equal to 10
 - {insn}`LPRi`, {insn}`SPRi`, {insn}`LMR` or {insn}`SMR` with a reserved register number
 
+None of them traps on an NS32016 Rev. K, except as its page says. [What the manuals leave open](../emulation/open-behaviour.md#operands-that-dont-make-sense) has what it did.
+
 ## Undefined, but we know what happens
 
 On an NS32016 Rev. K and an NS32081 Rev. D {evidence}`measured`:
@@ -49,9 +52,9 @@ On an NS32016 Rev. K and an NS32081 Rev. D {evidence}`measured`:
 | Branch on condition 1111, "never" | Never branches |
 | `Scondi` with 1110 or 1111 | Stores 1 or 0 |
 | {insn}`MEIi` and {insn}`DEIi` with an odd register | Uses the pair that contains it, with the halves exchanged |
-| {insn}`BICPSRi` and {insn}`BISPSRi` of a double word | No trap, with operand zero |
+| {insn}`BICPSRi` and {insn}`BISPSRi` of a double word | No trap. The low 16 bits work |
 | Branch by more than 2²⁴ | The address wraps round at 24 bits |
-| A double-precision operand in an odd register, on an NS32081 | No trap, and a useless result |
+| A double-precision operand in an odd register, on an NS32081 | No trap. It reads as zero, and nothing is written to it |
 
 A program shouldn't rely on any of these. An emulator might copy them.
 

@@ -1,62 +1,62 @@
 probe	case	body	baseline	rows	measured_min	measured_max	model_min	model_max
-2	nop	NOP	empty	1	2.79	2.79	2.75	2.75
+2	nop	NOP	empty	1	2.79	2.79	2.62	2.62
 2	movd-rr	MOVD R1, R0	empty	1	4.12	4.12	4.00	4.00
 2	addd-rr	ADDD R1, R0	empty	1	4.12	4.12	4.00	4.00
 2	movqd	MOVQD 1, R0	empty	1	4.12	4.12	4.00	4.00
 2	movd-imm	MOVD H'12345678, R0	empty	1	12.49	12.49	12.00	12.00
 2	movd-abs	MOVD buf1, R0	empty	1	16.69	16.69	16.00	16.00
 2	movd-abs-odd	MOVD buf1+1, R0	empty	1	20.93	20.93	20.00	20.00
-2	movd-rel	MOVD 4(R3), R0	empty	1	16.06	16.06	15.50	15.50
-2	movd-rel-odd	MOVD 5(R3), R0	empty	1	19.96	19.96	19.50	19.50
+2	movd-rel	MOVD 4(R3), R0	empty	1	16.06	16.06	15.75	15.75
+2	movd-rel-odd	MOVD 5(R3), R0	empty	1	19.96	19.96	19.75	19.75
 2	base-r2	MOVD R2, R0	empty	1	4.12	4.12	4.00	4.00
-2	muld	MOVD R2, R0; MULD R1, R0	base-r2	98	87.06	87.09	87.50	87.50
-2	mulw	MOVD R2, R0; MULW R1, R0	base-r2	17	55.21	55.25	55.50	55.50
-2	mulb	MOVD R2, R0; MULB R1, R0	base-r2	9	38.90	38.91	39.50	39.50
-2	quod	MOVD R2, R0; QUOD R1, R0	base-r2	65	125.00	127.42	126.50	127.50
-2	quow	MOVD R2, R0; QUOW R1, R0	base-r2	17	92.86	94.89	94.50	94.50
-2	divd	MOVD R2, R0; DIVD R1, R0	base-r2	5	128.36	137.90	128.50	138.50
-2	remd	MOVD R2, R0; REMD R1, R0	base-r2	2	129.96	130.00	129.50	129.50
-2	modd	MOVD R2, R0; MODD R1, R0	base-r2	2	139.90	140.98	139.50	141.50
+2	muld	MOVD R2, R0; MULD R1, R0	base-r2	98	87.06	87.09	87.12	87.12
+2	mulw	MOVD R2, R0; MULW R1, R0	base-r2	17	55.21	55.25	55.12	55.12
+2	mulb	MOVD R2, R0; MULB R1, R0	base-r2	9	38.90	38.91	39.12	39.12
+2	quod	MOVD R2, R0; QUOD R1, R0	base-r2	65	125.00	127.42	126.12	127.12
+2	quow	MOVD R2, R0; QUOW R1, R0	base-r2	17	92.86	94.89	94.12	95.12
+2	divd	MOVD R2, R0; DIVD R1, R0	base-r2	5	128.36	137.90	128.12	138.12
+2	remd	MOVD R2, R0; REMD R1, R0	base-r2	2	129.96	130.00	130.12	130.12
+2	modd	MOVD R2, R0; MODD R1, R0	base-r2	2	139.90	140.98	140.12	141.12
 2	base-r45	MOVD R4, R2; MOVD R5, R3	empty	1	8.31	8.31	8.00	8.00
 2	base-r4	MOVD R4, R2	empty	1	4.12	4.12	4.00	4.00
-2	deid	MOVD R4, R2; MOVD R5, R3; DEID R1, R2	base-r45	64	109.01	110.07	109.75	109.75
-2	meid	MOVD R4, R2; MEID R1, R2	base-r4	33	96.85	96.92	96.50	96.50
-2	ashd	MOVD R2, R0; ASHD R1, R0	base-r2	64	15.12	51.94	15.50	51.50
-2	lshd	MOVD R2, R0; LSHD R1, R0	base-r2	64	15.05	51.94	15.50	51.50
-2	rotd	MOVD R2, R0; ROTD R1, R0	base-r2	64	15.12	51.92	15.50	51.50
-2	ashb	MOVD R2, R0; ASHB R1, R0	base-r2	17	15.11	28.86	15.50	28.50
+2	deid	MOVD R4, R2; MOVD R5, R3; DEID R1, R2	base-r45	64	109.01	110.07	110.12	110.12
+2	meid	MOVD R4, R2; MEID R1, R2	base-r4	33	96.85	96.92	97.12	97.12
+2	ashd	MOVD R2, R0; ASHD R1, R0	base-r2	64	15.12	51.94	15.12	52.12
+2	lshd	MOVD R2, R0; LSHD R1, R0	base-r2	64	15.05	51.94	15.12	52.12
+2	rotd	MOVD R2, R0; ROTD R1, R0	base-r2	64	15.12	51.92	15.12	52.12
+2	ashb	MOVD R2, R0; ASHB R1, R0	base-r2	17	15.11	28.86	15.12	29.12
 2	base-q0	MOVQD 0, R0	empty	1	4.12	4.12	4.00	4.00
-2	ffsd	MOVQD 0, R0; FFSD R1, R0	base-q0	33	30.95	130.85	31.38	131.38
+2	ffsd	MOVQD 0, R0; FFSD R1, R0	base-q0	33	30.95	130.85	31.12	131.12
 2	base-str	MOVD R3, R0; ADDR buf1, R1; ADDR buf2, R2	empty	1	20.87	20.87	20.00	20.00
-2	movsb	MOVD R3, R0; ADDR buf1, R1; ADDR buf2, R2; MOVSB	base-str	17	11.29	376.91	11.00	374.00
-2	movsb-long	MOVD R3, R0; ADDR buf1, R1; ADDR buf2, R2; MOVSB	base-str	5	376.75	5419.49	374.00	5393.00
-2	movsd	MOVD R3, R0; ADDR buf1, R1; ADDR buf2, R2; MOVSD	base-str	19	11.29	1917.21	11.00	1894.00
+2	movsb	MOVD R3, R0; ADDR buf1, R1; ADDR buf2, R2; MOVSB	base-str	17	11.29	376.91	12.25	375.25
+2	movsb-long	MOVD R3, R0; ADDR buf1, R1; ADDR buf2, R2; MOVSB	base-str	5	376.75	5419.49	375.12	5394.12
+2	movsd	MOVD R3, R0; ADDR buf1, R1; ADDR buf2, R2; MOVSD	base-str	19	11.29	1917.21	12.25	1895.25
 2	movmd4	MOVMD buf1, buf2, 1	empty	1	51.86	51.86	49.50	49.50
 2	movmd8	MOVMD buf1, buf2, 2	empty	1	70.03	70.03	67.50	67.50
 2	movmd16	MOVMD buf1, buf2, 4	empty	1	107.52	107.52	103.50	103.50
-2	base-f	MOVF F2, F0	empty	1	26.11	26.11	26.25	26.25
+2	base-f	MOVF F2, F0	empty	1	26.11	26.11	26.12	26.12
 2	addf	MOVF F2, F0; ADDF F1, F0	base-f	57	31.04	74.91	31.00	75.00
 2	subf	MOVF F2, F0; SUBF F1, F0	base-f	32	31.04	74.91	31.00	75.00
 2	mulf	MOVF F2, F0; MULF F1, F0	base-f	49	49.12	53.05	49.00	53.00
-2	divf	MOVF F2, F0; DIVF F1, F0	base-f	49	32.18	86.97	32.00	81.00
-2	cmpf	CMPF F1, F2	empty-f	4	32.49	43.10	33.25	43.25
-2	movf	MOVF F1, F0	empty-f	2	26.11	26.11	26.25	26.25
-2	negf	NEGF F1, F0	empty-f	1	28.29	28.29	28.25	28.25
-2	absf	ABSF F1, F0	empty-f	1	28.29	28.29	28.25	28.25
-2	movfl	MOVFL F1, F2	empty-f	1	29.98	29.98	30.25	30.25
-2	movdf	MOVDF R1, F0	empty-f	33	47.00	79.10	49.25	79.25
-2	truncfd	TRUNCFD F1, R0	empty-f	31	59.99	69.13	60.25	69.25
-2	roundfd	ROUNDFD F1, R0	empty-f	31	60.02	69.11	60.25	69.25
-2	floorfd	FLOORFD F1, R0	empty-f	2	66.01	84.08	66.25	84.25
-2	base-l	MOVL F2, F0	empty	1	26.11	26.11	26.25	26.25
+2	divf	MOVF F2, F0; DIVF F1, F0	base-f	49	32.18	86.97	32.00	87.00
+2	cmpf	CMPF F1, F2	empty-f	4	32.49	43.10	33.12	43.12
+2	movf	MOVF F1, F0	empty-f	2	26.11	26.11	26.12	26.12
+2	negf	NEGF F1, F0	empty-f	1	28.29	28.29	28.12	28.12
+2	absf	ABSF F1, F0	empty-f	1	28.29	28.29	28.12	28.12
+2	movfl	MOVFL F1, F2	empty-f	1	29.98	29.98	30.12	30.12
+2	movdf	MOVDF R1, F0	empty-f	33	47.00	79.10	49.12	79.12
+2	truncfd	TRUNCFD F1, R0	empty-f	31	59.99	69.13	60.12	69.12
+2	roundfd	ROUNDFD F1, R0	empty-f	31	60.02	69.11	60.12	69.12
+2	floorfd	FLOORFD F1, R0	empty-f	2	66.01	84.08	66.12	84.12
+2	base-l	MOVL F2, F0	empty	1	26.11	26.11	26.12	26.12
 2	addl	MOVL F2, F0; ADDL F4, F0	base-l	15	31.00	67.05	31.00	67.00
 2	mull	MOVL F2, F0; MULL F4, F0	base-l	11	67.03	67.07	67.00	67.00
-2	divl	MOVL F2, F0; DIVL F4, F0	base-l	11	110.17	115.91	114.00	116.00
-3	loss-muld	MULD R1, R0	empty	1	86.19	86.19	89.25	89.25
-3	loss-mulf	MULF F1, F0	empty-f	1	53.15	53.15	53.25	53.25
+2	divl	MOVL F2, F0; DIVL F4, F0	base-l	11	110.17	115.91	108.00	116.00
+3	loss-muld	MULD R1, R0	empty	1	86.19	86.19	86.25	86.25
+3	loss-mulf	MULF F1, F0	empty-f	1	53.15	53.15	53.12	53.12
 3	loss-fetch	MOVD R1, R2; MOVD R1, R2; MOVD R1, R2; MOVD R1, R2; MOVD R1, R2; MOVD R1, R2; MOVD R1, R2; MOVD R1, R2; MOVD R1, R2; MOVD R1, R2; MOVD R1, R2; MOVD R1, R2; MOVD R1, R2; MOVD R1, R2; MOVD R1, R2; MOVD R1, R2; MOVD R1, R2; MOVD R1, R2; MOVD R1, R2; MOVD R1, R2; MOVD R1, R2; MOVD R1, R2	empty	1	91.90	91.90	88.00	88.00
-3	loss-copy	MOVD 0(R3), 4(R3); MOVD 0(R3), 4(R3); MOVD 0(R3), 4(R3); MOVD 0(R3), 4(R3)	empty	1	107.19	107.19	104.75	104.75
-3	loss-mix	MULD R1, R0; MOVD R1, R2; MOVD R1, R2; MOVD R1, R2; MOVD R1, R2; MOVD R1, R2; MOVD R1, R2; MOVD R1, R2; MOVD R1, R2; MOVD R1, R2; MOVD R1, R2; MOVD R1, R2	empty	1	129.90	129.90	125.00	125.00
+3	loss-copy	MOVD 0(R3), 4(R3); MOVD 0(R3), 4(R3); MOVD 0(R3), 4(R3); MOVD 0(R3), 4(R3)	empty	1	107.19	107.19	100.75	100.75
+3	loss-mix	MULD R1, R0; MOVD R1, R2; MOVD R1, R2; MOVD R1, R2; MOVD R1, R2; MOVD R1, R2; MOVD R1, R2; MOVD R1, R2; MOVD R1, R2; MOVD R1, R2; MOVD R1, R2; MOVD R1, R2	empty	1	129.90	129.90	131.12	131.12
 3	nop-u1	NOP	empty-u1	1	3.38	3.38	4.00	4.00
 3	movd-u1	MOVD R1, R0	empty-u1	1	3.38	3.38	4.00	4.00
 3	addb-u1	ADDB 5, R0	empty-u1	1	8.11	8.11	8.00	8.00
@@ -64,75 +64,75 @@ probe	case	body	baseline	rows	measured_min	measured_max	model_min	model_max
 3	addd-u1	ADDD H'12345678, R0	empty-u1	1	12.48	12.48	12.00	12.00
 3	nop-u2	NOP	empty-u2	1	2.39	2.39	2.00	2.00
 3	movd-u2	MOVD R1, R0	empty-u2	1	4.06	4.06	4.00	4.00
-3	addb-u2	ADDB 5, R0	empty-u2	1	7.11	7.11	7.50	7.50
+3	addb-u2	ADDB 5, R0	empty-u2	1	7.11	7.11	7.00	7.00
 3	addw-u2	ADDW H'1234, R0	empty-u2	1	7.61	7.61	8.00	8.00
 3	addd-u2	ADDD H'12345678, R0	empty-u2	1	12.45	12.45	12.00	12.00
-3	nop-u4	NOP	empty-u4	1	2.54	2.54	2.50	2.50
+3	nop-u4	NOP	empty-u4	1	2.54	2.54	2.25	2.25
 3	movd-u4	MOVD R1, R0	empty-u4	1	3.80	3.80	4.00	4.00
-3	addb-u4	ADDB 5, R0	empty-u4	1	7.60	7.60	7.75	7.75
+3	addb-u4	ADDB 5, R0	empty-u4	1	7.60	7.60	7.50	7.50
 3	addw-u4	ADDW H'1234, R0	empty-u4	1	8.24	8.24	8.00	8.00
 3	addd-u4	ADDD H'12345678, R0	empty-u4	1	12.68	12.68	12.00	12.00
-3	nop-u8	NOP	empty-u8	1	2.79	2.79	2.75	2.75
+3	nop-u8	NOP	empty-u8	1	2.79	2.79	2.62	2.62
 3	movd-u8	MOVD R1, R0	empty-u8	1	4.12	4.12	4.00	4.00
-3	addb-u8	ADDB 5, R0	empty-u8	1	7.80	7.80	7.88	7.88
+3	addb-u8	ADDB 5, R0	empty-u8	1	7.80	7.80	7.75	7.75
 3	addw-u8	ADDW H'1234, R0	empty-u8	1	8.31	8.31	8.00	8.00
 3	addd-u8	ADDD H'12345678, R0	empty-u8	1	12.49	12.49	12.00	12.00
-3	nop-u16	NOP	empty-u16	1	3.05	3.05	2.88	2.88
+3	nop-u16	NOP	empty-u16	1	3.05	3.05	2.81	2.81
 3	movd-u16	MOVD R1, R0	empty-u16	1	4.16	4.16	4.00	4.00
-3	addb-u16	ADDB 5, R0	empty-u16	1	7.89	7.89	7.94	7.94
+3	addb-u16	ADDB 5, R0	empty-u16	1	7.89	7.89	7.88	7.88
 3	addw-u16	ADDW H'1234, R0	empty-u16	1	8.35	8.35	8.00	8.00
 3	addd-u16	ADDD H'12345678, R0	empty-u16	1	12.49	12.49	12.00	12.00
-3	nop-a0	NOP	empty-a0	1	2.79	2.79	2.75	2.75
+3	nop-a0	NOP	empty-a0	1	2.79	2.79	2.62	2.62
 3	movd-a0	MOVD R1, R0	empty-a0	1	4.12	4.12	4.00	4.00
-3	addb-a0	ADDB 5, R0	empty-a0	1	7.80	7.80	7.88	7.88
+3	addb-a0	ADDB 5, R0	empty-a0	1	7.80	7.80	7.75	7.75
 3	addw-a0	ADDW H'1234, R0	empty-a0	1	8.31	8.31	8.00	8.00
 3	addd-a0	ADDD H'12345678, R0	empty-a0	1	12.49	12.49	12.00	12.00
-3	nop-a1	NOP	empty-a1	1	2.79	2.79	2.38	2.38
+3	nop-a1	NOP	empty-a1	1	2.79	2.79	2.25	2.25
 3	movd-a1	MOVD R1, R0	empty-a1	1	4.25	4.25	4.00	4.00
-3	addb-a1	ADDB 5, R0	empty-a1	1	8.12	8.12	7.75	7.75
+3	addb-a1	ADDB 5, R0	empty-a1	1	8.12	8.12	7.62	7.62
 3	addw-a1	ADDW H'1234, R0	empty-a1	1	8.45	8.45	8.00	8.00
 3	addd-a1	ADDD H'12345678, R0	empty-a1	1	12.58	12.58	12.00	12.00
-3	nop-a2	NOP	empty-a2	1	2.79	2.79	2.75	2.75
+3	nop-a2	NOP	empty-a2	1	2.79	2.79	2.62	2.62
 3	movd-a2	MOVD R1, R0	empty-a2	1	4.12	4.12	4.00	4.00
-3	addb-a2	ADDB 5, R0	empty-a2	1	7.80	7.80	7.88	7.88
+3	addb-a2	ADDB 5, R0	empty-a2	1	7.80	7.80	7.75	7.75
 3	addw-a2	ADDW H'1234, R0	empty-a2	1	8.31	8.31	8.00	8.00
 3	addd-a2	ADDD H'12345678, R0	empty-a2	1	12.49	12.49	12.00	12.00
-3	nop-a3	NOP	empty-a3	1	2.88	2.88	2.38	2.38
+3	nop-a3	NOP	empty-a3	1	2.88	2.88	2.25	2.25
 3	movd-a3	MOVD R1, R0	empty-a3	1	4.25	4.25	4.00	4.00
-3	addb-a3	ADDB 5, R0	empty-a3	1	8.12	8.12	7.75	7.75
+3	addb-a3	ADDB 5, R0	empty-a3	1	8.12	8.12	7.62	7.62
 3	addw-a3	ADDW H'1234, R0	empty-a3	1	8.45	8.45	8.00	8.00
 3	addd-a3	ADDD H'12345678, R0	empty-a3	1	12.58	12.58	12.00	12.00
-3	q-muld-0	MULD R1, R0	empty	1	86.24	86.24	89.25	89.25
-3	q-muld-1	MULD R1, R0; MOVD R2, R4	empty	1	91.17	91.17	91.25	91.25
+3	q-muld-0	MULD R1, R0	empty	1	86.24	86.24	86.25	86.25
+3	q-muld-1	MULD R1, R0; MOVD R2, R4	empty	1	91.17	91.17	91.12	91.12
 3	q-movd-1	MOVD R2, R4	empty	1	4.12	4.12	4.00	4.00
-3	q-muld-2	MULD R1, R0; MOVD R2, R4; MOVD R2, R4	empty	1	93.98	93.98	93.25	93.25
+3	q-muld-2	MULD R1, R0; MOVD R2, R4; MOVD R2, R4	empty	1	93.98	93.98	95.12	95.12
 3	q-movd-2	MOVD R2, R4; MOVD R2, R4	empty	1	8.32	8.32	8.00	8.00
-3	q-muld-3	MULD R1, R0; MOVD R2, R4; MOVD R2, R4; MOVD R2, R4	empty	1	97.39	97.39	95.25	95.25
+3	q-muld-3	MULD R1, R0; MOVD R2, R4; MOVD R2, R4; MOVD R2, R4	empty	1	97.39	97.39	99.12	99.12
 3	q-movd-3	MOVD R2, R4; MOVD R2, R4; MOVD R2, R4	empty	1	12.49	12.49	12.00	12.00
-3	q-muld-4	MULD R1, R0; MOVD R2, R4; MOVD R2, R4; MOVD R2, R4; MOVD R2, R4	empty	1	99.99	99.99	97.50	97.50
+3	q-muld-4	MULD R1, R0; MOVD R2, R4; MOVD R2, R4; MOVD R2, R4; MOVD R2, R4	empty	1	99.99	99.99	103.12	103.12
 3	q-movd-4	MOVD R2, R4; MOVD R2, R4; MOVD R2, R4; MOVD R2, R4	empty	1	16.70	16.70	16.00	16.00
-3	q-muld-5	MULD R1, R0; MOVD R2, R4; MOVD R2, R4; MOVD R2, R4; MOVD R2, R4; MOVD R2, R4	empty	1	104.51	104.51	101.00	101.00
+3	q-muld-5	MULD R1, R0; MOVD R2, R4; MOVD R2, R4; MOVD R2, R4; MOVD R2, R4; MOVD R2, R4	empty	1	104.51	104.51	107.12	107.12
 3	q-movd-5	MOVD R2, R4; MOVD R2, R4; MOVD R2, R4; MOVD R2, R4; MOVD R2, R4	empty	1	20.87	20.87	20.00	20.00
-3	q-muld-6	MULD R1, R0; MOVD R2, R4; MOVD R2, R4; MOVD R2, R4; MOVD R2, R4; MOVD R2, R4; MOVD R2, R4	empty	1	107.69	107.69	105.00	105.00
+3	q-muld-6	MULD R1, R0; MOVD R2, R4; MOVD R2, R4; MOVD R2, R4; MOVD R2, R4; MOVD R2, R4; MOVD R2, R4	empty	1	107.69	107.69	111.12	111.12
 3	q-movd-6	MOVD R2, R4; MOVD R2, R4; MOVD R2, R4; MOVD R2, R4; MOVD R2, R4; MOVD R2, R4	empty	1	24.99	24.99	24.00	24.00
-3	q-muld-7	MULD R1, R0; MOVD R2, R4; MOVD R2, R4; MOVD R2, R4; MOVD R2, R4; MOVD R2, R4; MOVD R2, R4; MOVD R2, R4	empty	1	112.13	112.13	109.00	109.00
+3	q-muld-7	MULD R1, R0; MOVD R2, R4; MOVD R2, R4; MOVD R2, R4; MOVD R2, R4; MOVD R2, R4; MOVD R2, R4; MOVD R2, R4	empty	1	112.13	112.13	115.12	115.12
 3	q-movd-7	MOVD R2, R4; MOVD R2, R4; MOVD R2, R4; MOVD R2, R4; MOVD R2, R4; MOVD R2, R4; MOVD R2, R4	empty	1	29.17	29.17	28.00	28.00
-3	q-muld-8	MULD R1, R0; MOVD R2, R4; MOVD R2, R4; MOVD R2, R4; MOVD R2, R4; MOVD R2, R4; MOVD R2, R4; MOVD R2, R4; MOVD R2, R4	empty	1	116.43	116.43	113.00	113.00
+3	q-muld-8	MULD R1, R0; MOVD R2, R4; MOVD R2, R4; MOVD R2, R4; MOVD R2, R4; MOVD R2, R4; MOVD R2, R4; MOVD R2, R4; MOVD R2, R4	empty	1	116.43	116.43	119.12	119.12
 3	q-movd-8	MOVD R2, R4; MOVD R2, R4; MOVD R2, R4; MOVD R2, R4; MOVD R2, R4; MOVD R2, R4; MOVD R2, R4; MOVD R2, R4	empty	1	32.97	32.97	32.00	32.00
-3	q-muld6-0	MULD R1, R0	empty	1	86.24	86.24	89.25	89.25
-3	q-muld6-1	MULD R1, R0; ADDD H'12345678, R4	empty	1	98.14	98.14	96.25	96.25
+3	q-muld6-0	MULD R1, R0	empty	1	86.24	86.24	86.25	86.25
+3	q-muld6-1	MULD R1, R0; ADDD H'12345678, R4	empty	1	98.14	98.14	96.12	96.12
 3	q-addd6-1	ADDD H'12345678, R4	empty	1	12.49	12.49	12.00	12.00
-3	q-muld6-2	MULD R1, R0; ADDD H'12345678, R4; ADDD H'12345678, R4	empty	1	109.01	109.01	105.00	105.00
+3	q-muld6-2	MULD R1, R0; ADDD H'12345678, R4; ADDD H'12345678, R4	empty	1	109.01	109.01	105.25	105.25
 3	q-addd6-2	ADDD H'12345678, R4; ADDD H'12345678, R4	empty	1	24.98	24.98	24.00	24.00
-3	q-muld6-3	MULD R1, R0; ADDD H'12345678, R4; ADDD H'12345678, R4; ADDD H'12345678, R4	empty	1	121.55	121.55	117.00	117.00
+3	q-muld6-3	MULD R1, R0; ADDD H'12345678, R4; ADDD H'12345678, R4; ADDD H'12345678, R4	empty	1	121.55	121.55	116.00	116.00
 3	q-addd6-3	ADDD H'12345678, R4; ADDD H'12345678, R4; ADDD H'12345678, R4	empty	1	37.41	37.41	36.00	36.00
-3	q-muld6-4	MULD R1, R0; ADDD H'12345678, R4; ADDD H'12345678, R4; ADDD H'12345678, R4; ADDD H'12345678, R4	empty	1	134.17	134.17	129.00	129.00
+3	q-muld6-4	MULD R1, R0; ADDD H'12345678, R4; ADDD H'12345678, R4; ADDD H'12345678, R4; ADDD H'12345678, R4	empty	1	134.17	134.17	128.00	128.00
 3	q-addd6-4	ADDD H'12345678, R4; ADDD H'12345678, R4; ADDD H'12345678, R4; ADDD H'12345678, R4	empty	1	50.13	50.13	48.00	48.00
 3	br	BR *+2	empty	1	16.70	16.70	16.00	16.00
 3	br-w	BR (*+3):W	empty	1	16.70	16.70	16.00	16.00
 3	br-d	BR (*+5):D	empty	1	20.86	20.86	20.00	20.00
 3	beq-t	BEQ *+2	empty	1	16.70	16.70	16.00	16.00
-3	bne-n	BNE *+2	empty	1	6.74	6.74	6.75	6.75
+3	bne-n	BNE *+2	empty	1	6.74	6.74	6.62	6.62
 3	bsr	BSR t_ret	empty	1	51.82	51.82	48.00	48.00
 3	jsr-abs	JSR @t_ret	empty	1	51.82	51.82	52.00	52.00
 3	jsr-rel	JSR 0(R3)	empty	1	56.62	56.62	54.00	54.00
@@ -142,302 +142,302 @@ probe	case	body	baseline	rows	measured_min	measured_max	model_min	model_max
 3	base-acb	MOVQD 0, R1	empty	1	4.12	4.12	4.00	4.00
 3	acb-t	MOVQD 0, R1; ACBD 1, R1, *+3	base-acb	1	22.20	22.20	22.00	22.00
 3	base-acbn	MOVQD -1, R1	empty	1	4.12	4.12	4.00	4.00
-3	acb-n	MOVQD -1, R1; ACBD 1, R1, *+3	base-acbn	1	10.72	10.72	10.88	10.88
-3	enter-0	ENTER [], 0; EXIT []	empty	1	48.22	48.22	47.25	47.25
-3	enter-1	ENTER [R0], 0; EXIT [R0]	empty	1	87.57	87.57	83.25	83.25
-3	enter-2	ENTER [R0, R1], 0; EXIT [R0, R1]	empty	1	110.73	110.73	107.25	107.25
-3	enter-4	ENTER [R0, R1, R2, R3], 0; EXIT [R0, R1, R2, R3]	empty	1	157.83	157.83	155.25	155.25
-3	enter-7	ENTER [R0, R1, R2, R3, R4, R5, R6], 0; EXIT [R0, R1, R2, R3, R4, R5, R6]	empty	1	231.00	231.00	227.25	227.25
-3	enter-local	ENTER [], 16; EXIT []	empty	1	48.23	48.23	47.25	47.25
-3	save-0	SAVE []; RESTORE []	empty	1	23.72	23.72	23.75	23.75
-3	save-1	SAVE [R0]; RESTORE [R0]	empty	1	63.53	63.53	61.75	61.75
-3	save-2	SAVE [R0, R1]; RESTORE [R0, R1]	empty	1	86.11	86.11	85.75	85.75
-3	save-4	SAVE [R0, R1, R2, R3]; RESTORE [R0, R1, R2, R3]	empty	1	136.36	136.36	133.75	133.75
-3	save-7	SAVE [R0, R1, R2, R3, R4, R5, R6]; RESTORE [R0, R1, R2, R3, R4, R5, R6]	empty	1	206.63	206.63	205.75	205.75
-3	base-f	MOVF F2, F0	empty	5	26.11	26.12	26.25	26.25
+3	acb-n	MOVQD -1, R1; ACBD 1, R1, *+3	base-acbn	1	10.72	10.72	10.62	10.62
+3	enter-0	ENTER [], 0; EXIT []	empty	1	48.22	48.22	48.12	48.12
+3	enter-1	ENTER [R0], 0; EXIT [R0]	empty	1	87.57	87.57	86.12	86.12
+3	enter-2	ENTER [R0, R1], 0; EXIT [R0, R1]	empty	1	110.73	110.73	109.12	109.12
+3	enter-4	ENTER [R0, R1, R2, R3], 0; EXIT [R0, R1, R2, R3]	empty	1	157.83	157.83	155.12	155.12
+3	enter-7	ENTER [R0, R1, R2, R3, R4, R5, R6], 0; EXIT [R0, R1, R2, R3, R4, R5, R6]	empty	1	231.00	231.00	224.12	224.12
+3	enter-local	ENTER [], 16; EXIT []	empty	1	48.23	48.23	48.12	48.12
+3	save-0	SAVE []; RESTORE []	empty	1	23.72	23.72	23.62	23.62
+3	save-1	SAVE [R0]; RESTORE [R0]	empty	1	63.53	63.53	60.62	60.62
+3	save-2	SAVE [R0, R1]; RESTORE [R0, R1]	empty	1	86.11	86.11	83.62	83.62
+3	save-4	SAVE [R0, R1, R2, R3]; RESTORE [R0, R1, R2, R3]	empty	1	136.36	136.36	129.62	129.62
+3	save-7	SAVE [R0, R1, R2, R3, R4, R5, R6]; RESTORE [R0, R1, R2, R3, R4, R5, R6]	empty	1	206.63	206.63	198.62	198.62
+3	base-f	MOVF F2, F0	empty	5	26.11	26.12	26.12	26.12
 3	addf	MOVF F2, F0; ADDF F1, F0	base-f	138	53.99	74.90	54.00	75.00
-3	base-l	MOVL F2, F0	empty	3	26.10	26.10	26.25	26.25
+3	base-l	MOVL F2, F0	empty	3	26.10	26.10	26.12	26.12
 3	addl	MOVL F2, F0; ADDL F4, F0	base-l	27	54.03	74.28	54.00	74.00
-3	divf	MOVF F2, F0; DIVF F1, F0	base-f	94	78.89	86.96	79.00	81.00
-3	divl	MOVL F2, F0; DIVL F4, F0	base-l	31	108.16	115.99	114.00	116.00
+3	divf	MOVF F2, F0; DIVF F1, F0	base-f	94	78.89	86.96	79.00	87.00
+3	divl	MOVL F2, F0; DIVL F4, F0	base-l	31	108.16	115.99	108.00	116.00
 3	base-r2	MOVD R2, R0	empty	2	4.12	4.12	4.00	4.00
-3	quob	MOVD R2, R0; QUOB R1, R0	base-r2	8	74.95	78.92	75.50	79.50
-3	quow	MOVD R2, R0; QUOW R1, R0	base-r2	8	91.25	94.90	91.50	95.50
-3	quod	MOVD R2, R0; QUOD R1, R0	base-r2	8	123.10	127.46	123.50	127.50
-3	remb	MOVD R2, R0; REMB R1, R0	base-r2	8	79.86	81.99	79.50	81.50
-3	remw	MOVD R2, R0; REMW R1, R0	base-r2	8	95.92	97.93	95.50	97.50
-3	remd	MOVD R2, R0; REMD R1, R0	base-r2	8	127.89	130.01	127.50	129.50
-3	divb	MOVD R2, R0; DIVB R1, R0	base-r2	8	79.86	90.00	80.50	90.50
-3	divw	MOVD R2, R0; DIVW R1, R0	base-r2	8	95.92	105.88	96.50	106.50
-3	divd	MOVD R2, R0; DIVD R1, R0	base-r2	8	127.89	137.98	128.50	138.50
-3	modb	MOVD R2, R0; MODB R1, R0	base-r2	8	75.89	92.89	76.50	93.50
-3	modw	MOVD R2, R0; MODW R1, R0	base-r2	8	91.88	109.26	92.50	109.50
-3	modd	MOVD R2, R0; MODD R1, R0	base-r2	8	124.00	140.99	124.50	141.50
+3	quob	MOVD R2, R0; QUOB R1, R0	base-r2	8	74.95	78.92	75.12	79.12
+3	quow	MOVD R2, R0; QUOW R1, R0	base-r2	8	91.25	94.90	91.12	95.12
+3	quod	MOVD R2, R0; QUOD R1, R0	base-r2	8	123.10	127.46	123.12	127.12
+3	remb	MOVD R2, R0; REMB R1, R0	base-r2	8	79.86	81.99	80.12	82.12
+3	remw	MOVD R2, R0; REMW R1, R0	base-r2	8	95.92	97.93	96.12	98.12
+3	remd	MOVD R2, R0; REMD R1, R0	base-r2	8	127.89	130.01	128.12	130.12
+3	divb	MOVD R2, R0; DIVB R1, R0	base-r2	8	79.86	90.00	80.12	90.12
+3	divw	MOVD R2, R0; DIVW R1, R0	base-r2	8	95.92	105.88	96.12	106.12
+3	divd	MOVD R2, R0; DIVD R1, R0	base-r2	8	127.89	137.98	128.12	138.12
+3	modb	MOVD R2, R0; MODB R1, R0	base-r2	8	75.89	92.89	76.12	93.12
+3	modw	MOVD R2, R0; MODW R1, R0	base-r2	8	91.88	109.26	92.12	109.12
+3	modd	MOVD R2, R0; MODD R1, R0	base-r2	8	124.00	140.99	124.12	141.12
 3	base-r45	MOVD R4, R2; MOVD R5, R3	empty	1	8.31	8.31	8.00	8.00
-3	deib	MOVD R4, R2; MOVD R5, R3; DEIB R1, R2	base-r45	1	61.83	61.83	61.75	61.75
-3	meib	MOVD R4, R2; MEIB R1, R2	base-r4	1	48.96	48.96	48.50	48.50
-3	deiw	MOVD R4, R2; MOVD R5, R3; DEIW R1, R2	base-r45	1	77.89	77.89	77.75	77.75
-3	meiw	MOVD R4, R2; MEIW R1, R2	base-r4	1	64.89	64.89	64.50	64.50
+3	deib	MOVD R4, R2; MOVD R5, R3; DEIB R1, R2	base-r45	1	61.83	61.83	62.12	62.12
+3	meib	MOVD R4, R2; MEIB R1, R2	base-r4	1	48.96	48.96	49.12	49.12
+3	deiw	MOVD R4, R2; MOVD R5, R3; DEIW R1, R2	base-r45	1	77.89	77.89	78.12	78.12
+3	meiw	MOVD R4, R2; MEIW R1, R2	base-r4	1	64.89	64.89	65.12	65.12
 3	base-r4	MOVD R4, R2	empty	1	4.12	4.12	4.00	4.00
 3	m-reg	MOVD R1, R0	empty	1	4.13	4.13	4.00	4.00
-3	m-immb	MOVB 5, R0	empty	1	6.92	6.92	6.88	6.88
+3	m-immb	MOVB 5, R0	empty	1	6.92	6.92	6.75	6.75
 3	m-immw	MOVW H'1234, R0	empty	1	8.32	8.32	8.00	8.00
 3	m-immd	MOVD H'12345678, R0	empty	1	12.49	12.49	12.00	12.00
 3	m-abs0	MOVD @buf1+0, R0	empty	1	16.71	16.71	16.00	16.00
 3	m-abs1	MOVD @buf1+1, R0	empty	1	20.93	20.93	20.00	20.00
 3	m-abs2	MOVD @buf1+2, R0	empty	1	16.71	16.71	16.00	16.00
 3	m-abs3	MOVD @buf1+3, R0	empty	1	20.93	20.93	20.00	20.00
-3	m-pc0	MOVD buf1+0, R0	empty	1	20.87	20.87	20.25	20.25
-3	m-pc1	MOVD buf1+1, R0	empty	1	24.98	24.98	24.25	24.25
-3	m-pc2	MOVD buf1+2, R0	empty	1	20.88	20.88	20.25	20.25
-3	m-pc3	MOVD buf1+3, R0	empty	1	24.98	24.98	24.25	24.25
-3	m-rel0	MOVD 0(R3), R0	empty	1	16.06	16.06	15.50	15.50
-3	m-rel1	MOVD 1(R3), R0	empty	1	19.95	19.95	19.50	19.50
-3	m-rel2	MOVD 2(R3), R0	empty	1	16.06	16.06	15.50	15.50
-3	m-rel3	MOVD 3(R3), R0	empty	1	19.96	19.96	19.50	19.50
+3	m-pc0	MOVD buf1+0, R0	empty	1	20.87	20.87	20.00	20.00
+3	m-pc1	MOVD buf1+1, R0	empty	1	24.98	24.98	24.00	24.00
+3	m-pc2	MOVD buf1+2, R0	empty	1	20.88	20.88	20.00	20.00
+3	m-pc3	MOVD buf1+3, R0	empty	1	24.98	24.98	24.00	24.00
+3	m-rel0	MOVD 0(R3), R0	empty	1	16.06	16.06	15.75	15.75
+3	m-rel1	MOVD 1(R3), R0	empty	1	19.95	19.95	19.75	19.75
+3	m-rel2	MOVD 2(R3), R0	empty	1	16.06	16.06	15.75	15.75
+3	m-rel3	MOVD 3(R3), R0	empty	1	19.96	19.96	19.75	19.75
 3	m-rel-w	MOVD 0:W(R3), R0	empty	1	16.70	16.70	16.00	16.00
-3	m-rel-d	MOVD 0:D(R3), R0	empty	1	20.88	20.88	20.25	20.25
-3	m-relb0	MOVB 0(R3), R0	empty	1	11.89	11.89	11.50	11.50
-3	m-relb1	MOVB 1(R3), R0	empty	1	11.89	11.89	11.50	11.50
-3	m-relw0	MOVW 0(R3), R0	empty	1	11.90	11.90	11.50	11.50
-3	m-relw1	MOVW 1(R3), R0	empty	1	16.06	16.06	15.50	15.50
-3	m-sb0	MOVD 0(SB), R0	empty	1	16.07	16.07	15.50	15.50
-3	m-sb1	MOVD 1(SB), R0	empty	1	19.96	19.96	19.50	19.50
-3	m-fp0	MOVD 0(FP), R0	empty	1	16.06	16.06	15.50	15.50
-3	m-fp1	MOVD 1(FP), R0	empty	1	19.95	19.95	19.50	19.50
-3	m-sp0	MOVD 0(SP), R0	empty	1	16.06	16.06	15.50	15.50
-3	m-sp1	MOVD 1(SP), R0	empty	1	19.95	19.95	19.50	19.50
-3	m-mfp0	MOVD 0(0(FP)), R0	empty	1	28.93	28.93	28.00	28.00
-3	m-mfp1	MOVD 1(0(FP)), R0	empty	1	32.85	32.85	32.00	32.00
-3	m-msb0	MOVD 0(0(SB)), R0	empty	1	28.93	28.93	28.00	28.00
-3	m-msp0	MOVD 0(0(SP)), R0	empty	1	28.93	28.93	28.00	28.00
-3	m-ext0	MOVD EXT(0)+0, R0	empty	1	40.85	40.85	38.25	38.25
-3	m-ext1	MOVD EXT(1)+0, R0	empty	1	44.09	44.09	42.25	42.25
-3	m-tos	MOVD R1, TOS; MOVD TOS, R0	empty	1	32.98	32.98	32.25	32.25
+3	m-rel-d	MOVD 0:D(R3), R0	empty	1	20.88	20.88	20.00	20.00
+3	m-relb0	MOVB 0(R3), R0	empty	1	11.89	11.89	11.75	11.75
+3	m-relb1	MOVB 1(R3), R0	empty	1	11.89	11.89	11.75	11.75
+3	m-relw0	MOVW 0(R3), R0	empty	1	11.90	11.90	11.75	11.75
+3	m-relw1	MOVW 1(R3), R0	empty	1	16.06	16.06	15.75	15.75
+3	m-sb0	MOVD 0(SB), R0	empty	1	16.07	16.07	15.75	15.75
+3	m-sb1	MOVD 1(SB), R0	empty	1	19.96	19.96	19.75	19.75
+3	m-fp0	MOVD 0(FP), R0	empty	1	16.06	16.06	15.75	15.75
+3	m-fp1	MOVD 1(FP), R0	empty	1	19.95	19.95	19.75	19.75
+3	m-sp0	MOVD 0(SP), R0	empty	1	16.06	16.06	15.75	15.75
+3	m-sp1	MOVD 1(SP), R0	empty	1	19.95	19.95	19.75	19.75
+3	m-mfp0	MOVD 0(0(FP)), R0	empty	1	28.93	28.93	27.00	27.00
+3	m-mfp1	MOVD 1(0(FP)), R0	empty	1	32.85	32.85	31.00	31.00
+3	m-msb0	MOVD 0(0(SB)), R0	empty	1	28.93	28.93	27.00	27.00
+3	m-msp0	MOVD 0(0(SP)), R0	empty	1	28.93	28.93	27.00	27.00
+3	m-ext0	MOVD EXT(0)+0, R0	empty	1	40.85	40.85	38.00	38.00
+3	m-ext1	MOVD EXT(1)+0, R0	empty	1	44.09	44.09	42.00	42.00
+3	m-tos	MOVD R1, TOS; MOVD TOS, R0	empty	1	32.98	32.98	37.00	37.00
 3	m-pair	MOVD R1, R2; MOVD R2, R0	empty	1	8.32	8.32	8.00	8.00
-3	m-pcx	MOVD buf1[R4:B], R0	empty	1	27.66	27.66	26.88	26.88
+3	m-pcx	MOVD buf1[R4:B], R0	empty	1	27.66	27.66	25.75	25.75
 3	m-xb0	MOVD 0(R3)[R4:B], R0	empty	1	23.36	23.36	23.38	23.38
 3	m-xb1	MOVD 0(R3)[R4:B], R0	empty	1	27.72	27.72	27.38	27.38
-3	m-xw	MOVD 0(R3)[R4:W], R0	empty	1	25.33	25.33	25.25	25.25
-3	m-xd	MOVD 0(R3)[R4:D], R0	empty	1	26.17	26.17	26.25	26.25
-3	m-xq	MOVD 0(R3)[R4:Q], R0	empty	1	28.35	28.35	28.25	28.25
-3	m-to-rel0	MOVD R1, 0(R3)	empty	1	18.60	18.60	18.12	18.12
-3	m-to-rel1	MOVD R1, 1(R3)	empty	1	23.61	23.61	22.12	22.12
-3	m-to-abs	MOVD R1, @buf2	empty	1	19.23	19.23	18.38	18.38
-3	m-to-relb	MOVB R1, 1(R3)	empty	1	14.73	14.73	14.12	14.12
-3	m-to-relw	MOVW R1, 1(R3)	empty	1	18.59	18.59	18.12	18.12
-3	m-rmw0	ADDD R1, 0(R3)	empty	1	23.73	23.73	23.50	23.50
-3	m-rmw1	ADDD R1, 1(R3)	empty	1	32.47	32.47	31.50	31.50
-3	m-mm0	MOVD 0(R3), 8(R3)	empty	1	26.93	26.93	26.75	26.75
-3	m-mm1	MOVD 1(R3), 9(R3)	empty	1	35.43	35.43	34.75	34.75
-3	mi-addd-a	ADDD 4(R3), R0	empty	1	17.01	17.01	16.50	16.50
-3	mi-cmpd-a	CMPD 4(R3), R0	empty	1	16.06	16.06	15.50	15.50
-3	mi-andd-a	ANDD 4(R3), R0	empty	1	17.01	17.01	16.50	16.50
-3	mi-movzbd-a	MOVZBD 4(R3), R0	empty	1	14.97	14.97	15.50	15.50
-3	mi-movxbd-a	MOVXBD 4(R3), R0	empty	1	19.22	19.22	19.38	19.38
-3	mi-muld-a	MOVD R2, R0; MULD 4(R3), R0	base-r2	1	100.03	100.03	98.75	98.75
-3	mi-quod-a	MOVD R2, R0; QUOD 4(R3), R0	base-r2	1	138.46	138.46	137.75	137.75
-3	mi-ashd-a	MOVD R2, R0; ASHD 4(R3), R0	base-r2	1	33.29	33.29	32.75	32.75
-3	mi-addd-to-a	ADDD R1, 4(R3)	empty	1	23.72	23.72	23.50	23.50
-3	base-ma	MOVD R2, 4(R3)	empty	1	18.60	18.60	18.12	18.12
-3	mi-muld-to-a	MOVD R2, 4(R3); MULD R1, 4(R3)	base-ma	1	91.83	91.83	90.75	90.75
-3	mi-addd-o	ADDD 5(R3), R0	empty	1	21.56	21.56	20.50	20.50
-3	mi-cmpd-o	CMPD 5(R3), R0	empty	1	19.95	19.95	19.50	19.50
-3	mi-andd-o	ANDD 5(R3), R0	empty	1	21.56	21.56	20.50	20.50
-3	mi-movzbd-o	MOVZBD 5(R3), R0	empty	1	14.97	14.97	15.50	15.50
-3	mi-movxbd-o	MOVXBD 5(R3), R0	empty	1	19.22	19.22	19.38	19.38
-3	mi-muld-o	MOVD R2, R0; MULD 5(R3), R0	base-r2	1	104.39	104.39	102.75	102.75
-3	mi-quod-o	MOVD R2, R0; QUOD 5(R3), R0	base-r2	1	143.49	143.49	141.75	141.75
-3	mi-ashd-o	MOVD R2, R0; ASHD 5(R3), R0	base-r2	1	33.31	33.31	32.75	32.75
-3	mi-addd-to-o	ADDD R1, 5(R3)	empty	1	32.34	32.34	31.50	31.50
-3	base-mo	MOVD R2, 5(R3)	empty	1	23.60	23.60	22.12	22.12
-3	mi-muld-to-o	MOVD R2, 5(R3); MULD R1, 5(R3)	base-mo	1	98.20	98.20	98.75	98.75
+3	m-xw	MOVD 0(R3)[R4:W], R0	empty	1	25.33	25.33	25.12	25.12
+3	m-xd	MOVD 0(R3)[R4:D], R0	empty	1	26.17	26.17	26.12	26.12
+3	m-xq	MOVD 0(R3)[R4:Q], R0	empty	1	28.35	28.35	28.12	28.12
+3	m-to-rel0	MOVD R1, 0(R3)	empty	1	18.60	18.60	18.00	18.00
+3	m-to-rel1	MOVD R1, 1(R3)	empty	1	23.61	23.61	22.00	22.00
+3	m-to-abs	MOVD R1, @buf2	empty	1	19.23	19.23	18.25	18.25
+3	m-to-relb	MOVB R1, 1(R3)	empty	1	14.73	14.73	14.00	14.00
+3	m-to-relw	MOVW R1, 1(R3)	empty	1	18.59	18.59	18.00	18.00
+3	m-rmw0	ADDD R1, 0(R3)	empty	1	23.73	23.73	23.25	23.25
+3	m-rmw1	ADDD R1, 1(R3)	empty	1	32.47	32.47	31.25	31.25
+3	m-mm0	MOVD 0(R3), 8(R3)	empty	1	26.93	26.93	25.75	25.75
+3	m-mm1	MOVD 1(R3), 9(R3)	empty	1	35.43	35.43	33.75	33.75
+3	mi-addd-a	ADDD 4(R3), R0	empty	1	17.01	17.01	16.75	16.75
+3	mi-cmpd-a	CMPD 4(R3), R0	empty	1	16.06	16.06	15.25	15.25
+3	mi-andd-a	ANDD 4(R3), R0	empty	1	17.01	17.01	16.75	16.75
+3	mi-movzbd-a	MOVZBD 4(R3), R0	empty	1	14.97	14.97	16.12	16.12
+3	mi-movxbd-a	MOVXBD 4(R3), R0	empty	1	19.22	19.22	18.75	18.75
+3	mi-muld-a	MOVD R2, R0; MULD 4(R3), R0	base-r2	1	100.03	100.03	99.12	99.12
+3	mi-quod-a	MOVD R2, R0; QUOD 4(R3), R0	base-r2	1	138.46	138.46	139.12	139.12
+3	mi-ashd-a	MOVD R2, R0; ASHD 4(R3), R0	base-r2	1	33.29	33.29	33.12	33.12
+3	mi-addd-to-a	ADDD R1, 4(R3)	empty	1	23.72	23.72	23.25	23.25
+3	base-ma	MOVD R2, 4(R3)	empty	1	18.60	18.60	18.00	18.00
+3	mi-muld-to-a	MOVD R2, 4(R3); MULD R1, 4(R3)	base-ma	1	91.83	91.83	91.25	91.25
+3	mi-addd-o	ADDD 5(R3), R0	empty	1	21.56	21.56	20.75	20.75
+3	mi-cmpd-o	CMPD 5(R3), R0	empty	1	19.95	19.95	19.25	19.25
+3	mi-andd-o	ANDD 5(R3), R0	empty	1	21.56	21.56	20.75	20.75
+3	mi-movzbd-o	MOVZBD 5(R3), R0	empty	1	14.97	14.97	16.12	16.12
+3	mi-movxbd-o	MOVXBD 5(R3), R0	empty	1	19.22	19.22	18.75	18.75
+3	mi-muld-o	MOVD R2, R0; MULD 5(R3), R0	base-r2	1	104.39	104.39	103.12	103.12
+3	mi-quod-o	MOVD R2, R0; QUOD 5(R3), R0	base-r2	1	143.49	143.49	143.12	143.12
+3	mi-ashd-o	MOVD R2, R0; ASHD 5(R3), R0	base-r2	1	33.31	33.31	33.12	33.12
+3	mi-addd-to-o	ADDD R1, 5(R3)	empty	1	32.34	32.34	31.25	31.25
+3	base-mo	MOVD R2, 5(R3)	empty	1	23.60	23.60	22.00	22.00
+3	mi-muld-to-o	MOVD R2, 5(R3); MULD R1, 5(R3)	base-mo	1	98.20	98.20	99.25	99.25
 3	mi-addd-r	ADDD R1, R0	empty	1	4.12	4.12	4.00	4.00
-3	mi-muld-r	MOVD R2, R0; MULD R1, R0	base-r2	1	87.08	87.08	87.50	87.50
-3	mi-quod-r	MOVD R2, R0; QUOD R1, R0	base-r2	1	127.40	127.40	126.50	126.50
-3	mi-ashd-r	MOVD R2, R0; ASHD R1, R0	base-r2	1	24.91	24.91	25.50	25.50
-3	mf-movf-ld-a	MOVF 4(R3), F0	empty-f	1	43.66	43.66	43.25	43.25
-3	mf-movf-st-a	MOVF F1, 4(R3)	empty-f	1	49.05	49.05	49.25	49.25
+3	mi-muld-r	MOVD R2, R0; MULD R1, R0	base-r2	1	87.08	87.08	87.12	87.12
+3	mi-quod-r	MOVD R2, R0; QUOD R1, R0	base-r2	1	127.40	127.40	127.12	127.12
+3	mi-ashd-r	MOVD R2, R0; ASHD R1, R0	base-r2	1	24.91	24.91	25.12	25.12
+3	mf-movf-ld-a	MOVF 4(R3), F0	empty-f	1	43.66	43.66	43.12	43.12
+3	mf-movf-st-a	MOVF F1, 4(R3)	empty-f	1	49.05	49.05	49.12	49.12
 3	mf-addf-a	MOVF F2, F0; ADDF 4(R3), F0	base-f	1	68.13	68.13	67.00	67.00
 3	mf-subf-a	MOVF F2, F0; SUBF 4(R3), F0	base-f	1	73.80	73.80	73.00	73.00
 3	mf-mulf-a	MOVF F2, F0; MULF 4(R3), F0	base-f	1	69.89	69.89	70.00	70.00
-3	mf-divf-a	MOVF F2, F0; DIVF 4(R3), F0	base-f	1	105.05	105.05	98.00	98.00
-3	mf-cmpf-a	CMPF 4(R3), F2	empty-f	1	63.94	63.94	63.25	63.25
-3	mf-movdf-a	MOVDF 4(R3), F0	empty-f	1	76.45	76.45	76.25	76.25
-3	mf-truncfd-a	TRUNCFD 4(R3), R0	empty-f	1	84.54	84.54	84.25	84.25
-3	base-mfa	MOVF F2, 4(R3)	empty	1	49.05	49.05	49.25	49.25
-3	mf-addf-to-a	MOVF F2, 4(R3); ADDF F1, 4(R3)	base-mfa	1	93.22	93.22	88.00	88.00
-3	mf-movf-ld-o	MOVF 5(R3), F0	empty-f	1	47.64	47.64	47.25	47.25
-3	mf-movf-st-o	MOVF F1, 5(R3)	empty-f	1	53.56	53.56	53.25	53.25
+3	mf-divf-a	MOVF F2, F0; DIVF 4(R3), F0	base-f	1	105.05	105.05	104.00	104.00
+3	mf-cmpf-a	CMPF 4(R3), F2	empty-f	1	63.94	63.94	63.12	63.12
+3	mf-movdf-a	MOVDF 4(R3), F0	empty-f	1	76.45	76.45	76.12	76.12
+3	mf-truncfd-a	TRUNCFD 4(R3), R0	empty-f	1	84.54	84.54	84.12	84.12
+3	base-mfa	MOVF F2, 4(R3)	empty	1	49.05	49.05	49.12	49.12
+3	mf-addf-to-a	MOVF F2, 4(R3); ADDF F1, 4(R3)	base-mfa	1	93.22	93.22	89.00	89.00
+3	mf-movf-ld-o	MOVF 5(R3), F0	empty-f	1	47.64	47.64	47.12	47.12
+3	mf-movf-st-o	MOVF F1, 5(R3)	empty-f	1	53.56	53.56	53.12	53.12
 3	mf-addf-o	MOVF F2, F0; ADDF 5(R3), F0	base-f	1	72.23	72.23	71.00	71.00
 3	mf-subf-o	MOVF F2, F0; SUBF 5(R3), F0	base-f	1	77.93	77.93	77.00	77.00
 3	mf-mulf-o	MOVF F2, F0; MULF 5(R3), F0	base-f	1	74.81	74.81	74.00	74.00
-3	mf-divf-o	MOVF F2, F0; DIVF 5(R3), F0	base-f	1	109.31	109.31	102.00	102.00
-3	mf-cmpf-o	CMPF 5(R3), F2	empty-f	1	68.00	68.00	67.25	67.25
-3	mf-movdf-o	MOVDF 5(R3), F0	empty-f	1	80.66	80.66	80.25	80.25
-3	mf-truncfd-o	TRUNCFD 5(R3), R0	empty-f	1	88.72	88.72	88.25	88.25
-3	base-mfo	MOVF F2, 5(R3)	empty	1	53.56	53.56	53.25	53.25
-3	mf-addf-to-o	MOVF F2, 5(R3); ADDF F1, 5(R3)	base-mfo	1	102.96	102.96	96.00	96.00
+3	mf-divf-o	MOVF F2, F0; DIVF 5(R3), F0	base-f	1	109.31	109.31	108.00	108.00
+3	mf-cmpf-o	CMPF 5(R3), F2	empty-f	1	68.00	68.00	67.12	67.12
+3	mf-movdf-o	MOVDF 5(R3), F0	empty-f	1	80.66	80.66	80.12	80.12
+3	mf-truncfd-o	TRUNCFD 5(R3), R0	empty-f	1	88.72	88.72	88.12	88.12
+3	base-mfo	MOVF F2, 5(R3)	empty	1	53.56	53.56	53.12	53.12
+3	mf-addf-to-o	MOVF F2, 5(R3); ADDF F1, 5(R3)	base-mfo	1	102.96	102.96	97.00	97.00
 3	mf-addf-sb	MOVF F2, F0; ADDF 4(SB), F0	base-f	1	68.16	68.16	67.00	67.00
 3	mf-mulf-sb	MOVF F2, F0; MULF 4(SB), F0	base-f	1	69.89	69.89	70.00	70.00
 3	mf-addf-abs	MOVF F2, F0; ADDF @buf1+4, F0	base-f	1	68.13	68.13	67.00	67.00
 3	mf-mulf-abs	MOVF F2, F0; MULF @buf1+4, F0	base-f	1	71.61	71.61	70.00	70.00
-3	mf-movf-r	MOVF F1, F0	empty-f	1	26.11	26.11	26.25	26.25
+3	mf-movf-r	MOVF F1, F0	empty-f	1	26.11	26.11	26.12	26.12
 3	mf-addf-r	MOVF F2, F0; ADDF F1, F0	base-f	1	50.20	50.20	50.00	50.00
 3	mf-subf-r	MOVF F2, F0; SUBF F1, F0	base-f	1	56.18	56.18	56.00	56.00
 3	mf-mulf-r	MOVF F2, F0; MULF F1, F0	base-f	1	53.05	53.05	53.00	53.00
-3	mf-divf-r	MOVF F2, F0; DIVF F1, F0	base-f	1	86.93	86.93	81.00	81.00
-3	mf-cmpf-r	CMPF F1, F2	empty-f	1	46.03	46.03	46.25	46.25
-3	mf-movdf-r	MOVDF R1, F0	empty-f	1	66.95	66.95	67.25	67.25
-3	mf-truncfd-r	TRUNCFD F1, R0	empty-f	1	67.17	67.17	67.25	67.25
-3	ml-movl-ld-a	MOVL 8(R3), F0	empty-l	1	58.87	58.87	58.25	58.25
-3	ml-movl-st-a	MOVL F4, 8(R3)	empty-l	1	63.74	63.74	63.25	63.25
-3	ml-addl-a	MOVL F2, F0; ADDL 8(R3), F0	base-l	1	81.34	81.34	82.00	82.00
-3	ml-mull-a	MOVL F2, F0; MULL 8(R3), F0	base-l	1	99.03	99.03	99.00	99.00
-3	ml-divl-a	MOVL F2, F0; DIVL 8(R3), F0	base-l	1	141.21	141.21	148.00	148.00
-3	ml-cmpl-a	CMPL 8(R3), F2	empty-l	1	77.88	77.88	78.25	78.25
-3	ml-movl-ld-o	MOVL 9(R3), F0	empty-l	1	67.37	67.37	62.25	62.25
-3	ml-movl-st-o	MOVL F4, 9(R3)	empty-l	1	71.24	71.24	67.25	67.25
-3	ml-addl-o	MOVL F2, F0; ADDL 9(R3), F0	base-l	1	90.65	90.65	86.00	86.00
-3	ml-mull-o	MOVL F2, F0; MULL 9(R3), F0	base-l	1	107.71	107.71	103.00	103.00
-3	ml-divl-o	MOVL F2, F0; DIVL 9(R3), F0	base-l	1	150.10	150.10	152.00	152.00
-3	ml-cmpl-o	CMPL 9(R3), F2	empty-l	1	86.25	86.25	82.25	82.25
-3	ml-movl-r	MOVL F4, F0	empty-l	1	26.10	26.10	26.25	26.25
+3	mf-divf-r	MOVF F2, F0; DIVF F1, F0	base-f	1	86.93	86.93	87.00	87.00
+3	mf-cmpf-r	CMPF F1, F2	empty-f	1	46.03	46.03	46.12	46.12
+3	mf-movdf-r	MOVDF R1, F0	empty-f	1	66.95	66.95	67.12	67.12
+3	mf-truncfd-r	TRUNCFD F1, R0	empty-f	1	67.17	67.17	67.12	67.12
+3	ml-movl-ld-a	MOVL 8(R3), F0	empty-l	1	58.87	58.87	57.12	57.12
+3	ml-movl-st-a	MOVL F4, 8(R3)	empty-l	1	63.74	63.74	64.12	64.12
+3	ml-addl-a	MOVL F2, F0; ADDL 8(R3), F0	base-l	1	81.34	81.34	81.00	81.00
+3	ml-mull-a	MOVL F2, F0; MULL 8(R3), F0	base-l	1	99.03	99.03	98.00	98.00
+3	ml-divl-a	MOVL F2, F0; DIVL 8(R3), F0	base-l	1	141.21	141.21	141.00	141.00
+3	ml-cmpl-a	CMPL 8(R3), F2	empty-l	1	77.88	77.88	77.12	77.12
+3	ml-movl-ld-o	MOVL 9(R3), F0	empty-l	1	67.37	67.37	61.12	61.12
+3	ml-movl-st-o	MOVL F4, 9(R3)	empty-l	1	71.24	71.24	68.12	68.12
+3	ml-addl-o	MOVL F2, F0; ADDL 9(R3), F0	base-l	1	90.65	90.65	85.00	85.00
+3	ml-mull-o	MOVL F2, F0; MULL 9(R3), F0	base-l	1	107.71	107.71	102.00	102.00
+3	ml-divl-o	MOVL F2, F0; DIVL 9(R3), F0	base-l	1	150.10	150.10	145.00	145.00
+3	ml-cmpl-o	CMPL 9(R3), F2	empty-l	1	86.25	86.25	81.12	81.12
+3	ml-movl-r	MOVL F4, F0	empty-l	1	26.10	26.10	26.12	26.12
 3	ml-addl-r	MOVL F2, F0; ADDL F4, F0	base-l	1	50.17	50.17	50.00	50.00
 3	ml-mull-r	MOVL F2, F0; MULL F4, F0	base-l	1	67.04	67.04	67.00	67.00
-3	ml-divl-r	MOVL F2, F0; DIVL F4, F0	base-l	1	110.31	110.31	116.00	116.00
-3	ml-cmpl-r	CMPL F4, F2	empty-l	1	46.03	46.03	46.25	46.25
+3	ml-divl-r	MOVL F2, F0; DIVL F4, F0	base-l	1	110.31	110.31	110.00	110.00
+3	ml-cmpl-r	CMPL F4, F2	empty-l	1	46.03	46.03	46.12	46.12
 3	ov-mulf-0	MOVF F2, F0; MULF F1, F0	base-f	1	53.03	53.03	53.00	53.00
-3	ov-mulf-1	MOVF F2, F0; MULF F1, F0; ADDD R1, R4	base-f	1	57.40	57.40	56.00	56.00
+3	ov-mulf-1	MOVF F2, F0; MULF F1, F0; ADDD R1, R4	base-f	1	57.40	57.40	57.00	57.00
 3	ov-addd-1	ADDD R1, R4	empty-f	1	4.12	4.12	4.00	4.00
-3	ov-mulf-2	MOVF F2, F0; MULF F1, F0; ADDD R1, R4; ADDD R1, R4	base-f	1	61.61	61.61	59.00	59.00
+3	ov-mulf-2	MOVF F2, F0; MULF F1, F0; ADDD R1, R4; ADDD R1, R4	base-f	1	61.61	61.61	61.00	61.00
 3	ov-addd-2	ADDD R1, R4; ADDD R1, R4	empty-f	1	8.32	8.32	8.00	8.00
-3	ov-mulf-3	MOVF F2, F0; MULF F1, F0; ADDD R1, R4; ADDD R1, R4; ADDD R1, R4	base-f	1	65.60	65.60	62.00	62.00
+3	ov-mulf-3	MOVF F2, F0; MULF F1, F0; ADDD R1, R4; ADDD R1, R4; ADDD R1, R4	base-f	1	65.60	65.60	65.00	65.00
 3	ov-addd-3	ADDD R1, R4; ADDD R1, R4; ADDD R1, R4	empty-f	1	12.49	12.49	12.00	12.00
-3	ov-mulf-4	MOVF F2, F0; MULF F1, F0; ADDD R1, R4; ADDD R1, R4; ADDD R1, R4; ADDD R1, R4	base-f	1	69.02	69.02	65.00	65.00
+3	ov-mulf-4	MOVF F2, F0; MULF F1, F0; ADDD R1, R4; ADDD R1, R4; ADDD R1, R4; ADDD R1, R4	base-f	1	69.02	69.02	69.00	69.00
 3	ov-addd-4	ADDD R1, R4; ADDD R1, R4; ADDD R1, R4; ADDD R1, R4	empty-f	1	16.71	16.71	16.00	16.00
 3	ov-mulf-mulf	MOVF F2, F0; MULF F1, F0; MULF F4, F3	base-f	1	106.16	106.16	106.00	106.00
-3	ov-mulf-mem	MOVF F2, F0; MULF F1, F0; MOVD 0(R3), R4	base-f	1	68.76	68.76	68.00	68.00
-3	ov-mem	MOVD 0(R3), R4	empty-f	1	16.06	16.06	15.50	15.50
+3	ov-mulf-mem	MOVF F2, F0; MULF F1, F0; MOVD 0(R3), R4	base-f	1	68.76	68.76	68.50	68.50
+3	ov-mem	MOVD 0(R3), R4	empty-f	1	16.06	16.06	15.75	15.75
 3	base-q0	MOVQD 0, R0	empty	1	4.12	4.12	4.00	4.00
-3	tbitd	TBITD R1, R0	empty	3	6.75	6.75	6.75	6.75
-3	sbitd	SBITD R1, R0	empty	3	10.13	10.14	10.25	10.25
-3	cbitd	CBITD R1, R0	empty	3	10.14	10.14	10.25	10.25
-3	ibitd	IBITD R1, R0	empty	3	12.10	12.10	12.25	12.25
-3	tbitb-m	TBITB R1, 0(R3)	empty	6	26.07	26.09	25.88	25.88
-3	sbitb-m	SBITB R1, 0(R3)	empty	6	32.48	32.86	32.25	32.25
-3	sbitib-m	SBITIB R1, 0(R3)	empty	1	32.85	32.85	32.25	32.25
-3	extd-1	EXTD R1, R2, R0, 1	empty	2	24.11	33.11	24.25	33.25
-3	extd-m-1	EXTD R1, 0(R3), R0, 1	empty	3	35.56	44.57	35.25	44.25
-3	insd-1	INSD R1, R2, R0, 1	empty	2	35.10	55.29	35.25	55.25
-3	extsd-0-1	EXTSD R2, R0, 0, 1	empty	1	35.14	35.14	35.25	35.25
-3	inssd-0-1	INSSD R2, R0, 0, 1	empty	1	49.15	49.15	49.25	49.25
-3	extsd-7-1	EXTSD R2, R0, 7, 1	empty	1	44.11	44.11	44.25	44.25
-3	inssd-7-1	INSSD R2, R0, 7, 1	empty	1	69.11	69.11	69.25	69.25
-3	extd-8	EXTD R1, R2, R0, 8	empty	2	24.10	33.11	24.25	33.25
-3	extd-m-8	EXTD R1, 0(R3), R0, 8	empty	3	35.56	44.57	35.25	44.25
-3	insd-8	INSD R1, R2, R0, 8	empty	2	35.10	55.09	35.25	55.25
-3	extsd-0-8	EXTSD R2, R0, 0, 8	empty	1	35.14	35.14	35.25	35.25
-3	inssd-0-8	INSSD R2, R0, 0, 8	empty	1	49.15	49.15	49.25	49.25
-3	extsd-7-8	EXTSD R2, R0, 7, 8	empty	1	44.11	44.11	44.25	44.25
-3	inssd-7-8	INSSD R2, R0, 7, 8	empty	1	69.11	69.11	69.25	69.25
-3	extd-16	EXTD R1, R2, R0, 16	empty	2	24.11	33.11	24.25	33.25
-3	extd-m-16	EXTD R1, 0(R3), R0, 16	empty	3	35.58	44.56	35.25	44.25
-3	insd-16	INSD R1, R2, R0, 16	empty	2	35.10	55.29	35.25	55.25
-3	extsd-0-16	EXTSD R2, R0, 0, 16	empty	1	35.14	35.14	35.25	35.25
-3	inssd-0-16	INSSD R2, R0, 0, 16	empty	1	49.15	49.15	49.25	49.25
-3	extsd-7-16	EXTSD R2, R0, 7, 16	empty	1	44.10	44.10	44.25	44.25
-3	inssd-7-16	INSSD R2, R0, 7, 16	empty	1	69.11	69.11	69.25	69.25
-3	extd-32	EXTD R1, R2, R0, 32	empty	1	24.11	24.11	24.25	24.25
-3	extd-m-32	EXTD R1, 0(R3), R0, 32	empty	3	35.56	44.56	35.25	44.25
-3	insd-32	INSD R1, R2, R0, 32	empty	1	35.10	35.10	35.25	35.25
-3	extsd-0-32	EXTSD R2, R0, 0, 32	empty	1	35.14	35.14	35.25	35.25
-3	inssd-0-32	INSSD R2, R0, 0, 32	empty	1	49.16	49.16	49.25	49.25
-3	checkd	CHECKD R0, 0(R3), R1	empty	3	32.99	36.48	32.25	35.25
-3	indexd	MOVQD 0, R0; INDEXD R0, R1, R2	base-q0	1	92.89	92.89	93.38	93.38
-3	ffsb	MOVQD 0, R0; FFSB R1, R0	base-q0	9	30.95	58.87	31.38	59.38
-3	ffsw	MOVQD 0, R0; FFSW R1, R0	base-q0	6	30.97	82.86	31.38	83.38
+3	tbitd	TBITD R1, R0	empty	3	6.75	6.75	6.62	6.62
+3	sbitd	SBITD R1, R0	empty	3	10.13	10.14	10.12	10.12
+3	cbitd	CBITD R1, R0	empty	3	10.14	10.14	10.12	10.12
+3	ibitd	IBITD R1, R0	empty	3	12.10	12.10	12.12	12.12
+3	tbitb-m	TBITB R1, 0(R3)	empty	6	26.07	26.09	25.75	25.75
+3	sbitb-m	SBITB R1, 0(R3)	empty	6	32.48	32.86	32.12	32.12
+3	sbitib-m	SBITIB R1, 0(R3)	empty	1	32.85	32.85	32.12	32.12
+3	extd-1	EXTD R1, R2, R0, 1	empty	2	24.11	33.11	24.12	33.12
+3	extd-m-1	EXTD R1, 0(R3), R0, 1	empty	3	35.56	44.57	35.12	44.12
+3	insd-1	INSD R1, R2, R0, 1	empty	2	35.10	55.29	35.12	55.12
+3	extsd-0-1	EXTSD R2, R0, 0, 1	empty	1	35.14	35.14	35.12	35.12
+3	inssd-0-1	INSSD R2, R0, 0, 1	empty	1	49.15	49.15	49.12	49.12
+3	extsd-7-1	EXTSD R2, R0, 7, 1	empty	1	44.11	44.11	44.12	44.12
+3	inssd-7-1	INSSD R2, R0, 7, 1	empty	1	69.11	69.11	69.12	69.12
+3	extd-8	EXTD R1, R2, R0, 8	empty	2	24.10	33.11	24.12	33.12
+3	extd-m-8	EXTD R1, 0(R3), R0, 8	empty	3	35.56	44.57	35.12	44.12
+3	insd-8	INSD R1, R2, R0, 8	empty	2	35.10	55.09	35.12	55.12
+3	extsd-0-8	EXTSD R2, R0, 0, 8	empty	1	35.14	35.14	35.12	35.12
+3	inssd-0-8	INSSD R2, R0, 0, 8	empty	1	49.15	49.15	49.12	49.12
+3	extsd-7-8	EXTSD R2, R0, 7, 8	empty	1	44.11	44.11	44.12	44.12
+3	inssd-7-8	INSSD R2, R0, 7, 8	empty	1	69.11	69.11	69.12	69.12
+3	extd-16	EXTD R1, R2, R0, 16	empty	2	24.11	33.11	24.12	33.12
+3	extd-m-16	EXTD R1, 0(R3), R0, 16	empty	3	35.58	44.56	35.12	44.12
+3	insd-16	INSD R1, R2, R0, 16	empty	2	35.10	55.29	35.12	55.12
+3	extsd-0-16	EXTSD R2, R0, 0, 16	empty	1	35.14	35.14	35.12	35.12
+3	inssd-0-16	INSSD R2, R0, 0, 16	empty	1	49.15	49.15	49.12	49.12
+3	extsd-7-16	EXTSD R2, R0, 7, 16	empty	1	44.10	44.10	44.12	44.12
+3	inssd-7-16	INSSD R2, R0, 7, 16	empty	1	69.11	69.11	69.12	69.12
+3	extd-32	EXTD R1, R2, R0, 32	empty	1	24.11	24.11	24.12	24.12
+3	extd-m-32	EXTD R1, 0(R3), R0, 32	empty	3	35.56	44.56	35.12	44.12
+3	insd-32	INSD R1, R2, R0, 32	empty	1	35.10	35.10	35.12	35.12
+3	extsd-0-32	EXTSD R2, R0, 0, 32	empty	1	35.14	35.14	35.12	35.12
+3	inssd-0-32	INSSD R2, R0, 0, 32	empty	1	49.16	49.16	49.12	49.12
+3	checkd	CHECKD R0, 0(R3), R1	empty	3	32.99	36.48	33.12	35.12
+3	indexd	MOVQD 0, R0; INDEXD R0, R1, R2	base-q0	1	92.89	92.89	92.12	92.12
+3	ffsb	MOVQD 0, R0; FFSB R1, R0	base-q0	9	30.95	58.87	31.12	59.12
+3	ffsw	MOVQD 0, R0; FFSW R1, R0	base-q0	6	30.97	82.86	31.12	83.12
 3	base-bcd	BICPSRB 1; MOVD R2, R0	empty	1	41.21	41.21	40.50	40.50
-3	addpd	BICPSRB 1; MOVD R2, R0; ADDPD R1, R0	base-bcd	4	30.53	32.08	30.38	32.38
-3	addpb	BICPSRB 1; MOVD R2, R0; ADDPB R1, R0	base-bcd	2	30.53	32.08	30.38	32.38
-3	subpd	BICPSRB 1; MOVD R2, R0; SUBPD R1, R0	base-bcd	3	30.53	32.08	30.38	32.38
+3	addpd	BICPSRB 1; MOVD R2, R0; ADDPD R1, R0	base-bcd	4	30.53	32.08	30.25	32.25
+3	addpb	BICPSRB 1; MOVD R2, R0; ADDPB R1, R0	base-bcd	2	30.53	32.08	30.25	32.25
+3	subpd	BICPSRB 1; MOVD R2, R0; SUBPD R1, R0	base-bcd	3	30.53	32.08	30.25	32.25
 3	movmb-1	MOVMB buf1, buf2, 1	empty	1	44.50	44.50	44.12	44.12
 3	movmb-2	MOVMB buf1, buf2, 2	empty	1	54.69	54.69	54.12	54.12
 3	movmb-3	MOVMB buf1, buf2, 3	empty	1	64.91	64.91	64.12	64.12
 3	movmb-4	MOVMB buf1, buf2, 4	empty	1	75.86	75.86	74.12	74.12
 3	movmb-8	MOVMB buf1, buf2, 8	empty	1	116.92	116.92	114.12	114.12
 3	movmb-16	MOVMB buf1, buf2, 16	empty	1	200.27	200.27	194.12	194.12
-3	movmw-1	MOVMW buf1, buf2, 1	empty	1	47.25	47.25	48.12	48.12
-3	movmw-2	MOVMW buf1, buf2, 2	empty	1	57.62	57.62	58.12	58.12
-3	movmw-4	MOVMW buf1, buf2, 4	empty	1	78.39	78.39	78.12	78.12
-3	movmw-8	MOVMW buf1, buf2, 8	empty	1	120.10	120.10	118.12	118.12
-3	movmd-1	MOVMD buf1, buf2, 1	empty	1	56.95	56.95	56.12	56.12
-3	movmd-2	MOVMD buf1, buf2, 2	empty	1	76.13	76.13	74.12	74.12
-3	movmd-3	MOVMD buf1, buf2, 3	empty	1	93.73	93.73	92.12	92.12
-3	movmd-4	MOVMD buf1, buf2, 4	empty	1	113.16	113.16	110.12	110.12
-3	movmd-6	MOVMD buf1, buf2, 6	empty	1	76.14	76.14	74.12	74.12
-3	movmd-8	MOVMD buf1, buf2, 8	empty	1	113.18	113.18	110.12	110.12
-3	movmd-12	MOVMD buf1, buf2, 12	empty	1	113.18	113.18	110.12	110.12
-3	movmd-16	MOVMD buf1, buf2, 16	empty	1	113.21	113.21	110.12	110.12
+3	movmw-1	MOVMW buf1, buf2, 1	empty	1	47.25	47.25	47.12	47.12
+3	movmw-2	MOVMW buf1, buf2, 2	empty	1	57.62	57.62	57.12	57.12
+3	movmw-4	MOVMW buf1, buf2, 4	empty	1	78.39	78.39	77.12	77.12
+3	movmw-8	MOVMW buf1, buf2, 8	empty	1	120.10	120.10	117.12	117.12
+3	movmd-1	MOVMD buf1, buf2, 1	empty	1	56.95	56.95	55.12	55.12
+3	movmd-2	MOVMD buf1, buf2, 2	empty	1	76.13	76.13	73.12	73.12
+3	movmd-3	MOVMD buf1, buf2, 3	empty	1	93.73	93.73	91.12	91.12
+3	movmd-4	MOVMD buf1, buf2, 4	empty	1	113.16	113.16	109.12	109.12
+3	movmd-6	MOVMD buf1, buf2, 6	empty	1	76.14	76.14	73.12	73.12
+3	movmd-8	MOVMD buf1, buf2, 8	empty	1	113.18	113.18	109.12	109.12
+3	movmd-12	MOVMD buf1, buf2, 12	empty	1	113.18	113.18	109.12	109.12
+3	movmd-16	MOVMD buf1, buf2, 16	empty	1	113.21	113.21	109.12	109.12
 3	cmpmb-4	CMPMB buf1, buf2, 4	empty	1	100.85	100.85	100.12	100.12
 3	cmpmb-16	CMPMB buf1, buf2, 16	empty	1	298.85	298.85	292.12	292.12
-3	cmpmd-1	CMPMD buf1, buf2, 1	empty	1	64.36	64.36	64.12	64.12
-3	cmpmd-4	CMPMD buf1, buf2, 4	empty	1	137.87	137.87	136.12	136.12
-3	cmpmd-16	CMPMD buf1, buf2, 16	empty	1	138.00	138.00	136.12	136.12
+3	cmpmd-1	CMPMD buf1, buf2, 1	empty	1	64.36	64.36	63.12	63.12
+3	cmpmd-4	CMPMD buf1, buf2, 4	empty	1	137.87	137.87	135.12	135.12
+3	cmpmd-16	CMPMD buf1, buf2, 16	empty	1	138.00	138.00	135.12	135.12
 3	base-s2	MOVD R5, R0; ADDR buf1, R1; ADDR buf2, R2	empty	1	29.16	29.16	28.00	28.00
 3	base-s1	MOVD R5, R0; ADDR buf1, R1	empty	1	16.69	16.69	16.00	16.00
 3	base-sb	MOVD R5, R0; ADDR buf1+192, R1; ADDR buf2+192, R2	empty	1	29.16	29.16	28.00	28.00
 3	base-st	MOVD R5, R0; ADDR buf1, R1; ADDR buf2, R2; ADDR buf1, R3	empty	1	41.85	41.85	40.00	40.00
-3	cmpsb	MOVD R5, R0; ADDR buf1, R1; ADDR buf2, R2; CMPSB	base-s2	9	12.08	769.99	13.25	770.25
-3	cmpsd	MOVD R5, R0; ADDR buf1, R1; ADDR buf2, R2; CMPSD	base-s2	5	12.21	297.02	13.25	294.25
-3	skpsb	MOVD R5, R0; ADDR buf1, R1; SKPSB	base-s1	9	11.26	4022.08	11.88	4021.88
-3	skpsb-u-miss	MOVD R5, R0; ADDR buf1, R1; SKPSB U	base-s1	4	86.43	2039.29	84.88	2037.88
-3	movst	MOVD R5, R0; ADDR buf1, R1; ADDR buf2, R2; ADDR buf1, R3; MOVST	base-st	5	8.70	2425.55	10.25	2367.25
-3	movsb-back	MOVD R5, R0; ADDR buf1+192, R1; ADDR buf2+192, R2; MOVSB B	base-sb	4	92.20	2007.53	92.25	1982.25
-3	movsw	MOVD R5, R0; ADDR buf1, R1; ADDR buf2, R2; MOVSW	base-s2	5	8.72	1386.95	10.25	1381.25
-3	skpsb-u-hit	MOVD R5, R0; ADDR buf1, R1; SKPSB U	base-s1	1	101.61	101.61	101.88	101.88
-3	movbf	MOVBF R1, F0	empty-f	4	48.12	76.98	47.25	77.25
-3	movwf	MOVWF R1, F0	empty-f	4	47.02	77.00	47.25	77.25
-3	movlf	MOVLF F2, F0	empty-l	1	33.11	33.11	33.25	33.25
-3	truncld	TRUNCLD F2, R0	empty-l	5	64.34	67.17	64.25	67.25
-3	roundld	ROUNDLD F2, R0	empty-l	5	64.13	67.17	64.25	67.25
-3	floorld	FLOORLD F2, R0	empty-l	2	66.00	84.08	66.25	84.25
-3	floorfd	FLOORFD F1, R0	empty-f	4	66.00	84.11	66.25	84.25
-3	cmpl	CMPL F2, F4	empty-l	4	32.99	43.12	33.25	43.25
-3	negl	NEGL F2, F0	empty-l	1	28.29	28.29	28.25	28.25
-3	absl	ABSL F2, F0	empty-l	1	28.30	28.30	28.25	28.25
-3	movl	MOVL F2, F0	empty-l	1	26.10	26.10	26.25	26.25
-3	lfsr	LFSR R1	empty-f	1	34.13	34.13	34.25	34.25
-3	sfsr	SFSR R0	empty-f	1	33.47	33.47	33.25	33.25
+3	cmpsb	MOVD R5, R0; ADDR buf1, R1; ADDR buf2, R2; CMPSB	base-s2	9	12.08	769.99	11.62	767.62
+3	cmpsd	MOVD R5, R0; ADDR buf1, R1; ADDR buf2, R2; CMPSD	base-s2	5	12.21	297.02	11.62	291.62
+3	skpsb	MOVD R5, R0; ADDR buf1, R1; SKPSB	base-s1	9	11.26	4022.08	12.38	4023.38
+3	skpsb-u-miss	MOVD R5, R0; ADDR buf1, R1; SKPSB U	base-s1	4	86.43	2039.29	86.38	2039.38
+3	movst	MOVD R5, R0; ADDR buf1, R1; ADDR buf2, R2; ADDR buf1, R3; MOVST	base-st	5	8.70	2425.55	7.38	2426.38
+3	movsb-back	MOVD R5, R0; ADDR buf1+192, R1; ADDR buf2+192, R2; MOVSB B	base-sb	4	92.20	2007.53	87.62	1977.62
+3	movsw	MOVD R5, R0; ADDR buf1, R1; ADDR buf2, R2; MOVSW	base-s2	5	8.72	1386.95	8.62	1379.62
+3	skpsb-u-hit	MOVD R5, R0; ADDR buf1, R1; SKPSB U	base-s1	1	101.61	101.61	102.38	102.38
+3	movbf	MOVBF R1, F0	empty-f	4	48.12	76.98	47.12	77.12
+3	movwf	MOVWF R1, F0	empty-f	4	47.02	77.00	47.12	77.12
+3	movlf	MOVLF F2, F0	empty-l	1	33.11	33.11	33.12	33.12
+3	truncld	TRUNCLD F2, R0	empty-l	5	64.34	67.17	64.12	67.12
+3	roundld	ROUNDLD F2, R0	empty-l	5	64.13	67.17	64.12	67.12
+3	floorld	FLOORLD F2, R0	empty-l	2	66.00	84.08	66.12	84.12
+3	floorfd	FLOORFD F1, R0	empty-f	4	66.00	84.11	66.12	84.12
+3	cmpl	CMPL F2, F4	empty-l	4	32.99	43.12	33.12	43.12
+3	negl	NEGL F2, F0	empty-l	1	28.29	28.29	28.12	28.12
+3	absl	ABSL F2, F0	empty-l	1	28.30	28.30	28.12	28.12
+3	movl	MOVL F2, F0	empty-l	1	26.10	26.10	26.12	26.12
+3	lfsr	LFSR R1	empty-f	1	34.13	34.13	34.12	34.12
+3	sfsr	SFSR R0	empty-f	1	33.47	33.47	33.12	33.12
 3	mulf	MOVF F2, F0; MULF F1, F0	base-f	2	53.03	53.03	53.00	53.00
-3	base-f-rm	MOVF F2, F0	empty	1	26.11	26.11	26.25	26.25
+3	base-f-rm	MOVF F2, F0	empty	1	26.11	26.11	26.12	26.12
 3	addf-rm	MOVF F2, F0; ADDF F1, F0	base-f-rm	4	65.09	65.12	65.00	65.00
 3	divf-rm	MOVF F2, F0; DIVF F1, F0	base-f-rm	4	80.92	80.95	81.00	81.00
-4	m-pc1-0	MOVD ({k}d):B, R0	empty	1	16.06	16.06	15.50	15.50
-4	m-rel1-0	MOVD 0:B(R3), R0	empty	1	16.06	16.06	15.50	15.50
-4	m-pc1-1	MOVD ({k}d+1):B, R0	empty	1	19.96	19.96	19.50	19.50
-4	m-rel1-1	MOVD 1:B(R3), R0	empty	1	19.96	19.96	19.50	19.50
-4	m-pc2-0	MOVD ({k}d):W, R0	empty	1	16.70	16.70	16.00	16.00
+4	m-pc1-0	MOVD (d):B, R0	empty	1	16.06	16.06	15.75	15.75
+4	m-rel1-0	MOVD 0:B(R3), R0	empty	1	16.06	16.06	15.75	15.75
+4	m-pc1-1	MOVD (d+1):B, R0	empty	1	19.96	19.96	19.75	19.75
+4	m-rel1-1	MOVD 1:B(R3), R0	empty	1	19.96	19.96	19.75	19.75
+4	m-pc2-0	MOVD (d):W, R0	empty	1	16.70	16.70	16.00	16.00
 4	m-rel2-0	MOVD 0:W(R3), R0	empty	1	16.70	16.70	16.00	16.00
 4	m-abs2-0	MOVD @(buf1):W, R0	empty	1	16.70	16.70	16.00	16.00
-4	m-pc2-1	MOVD ({k}d+1):W, R0	empty	1	20.93	20.93	20.00	20.00
+4	m-pc2-1	MOVD (d+1):W, R0	empty	1	20.93	20.93	20.00	20.00
 4	m-rel2-1	MOVD 1:W(R3), R0	empty	1	20.94	20.94	20.00	20.00
 4	m-abs2-1	MOVD @(buf1+1):W, R0	empty	1	20.93	20.93	20.00	20.00
-4	m-pc4-0	MOVD ({k}d):D, R0	empty	1	20.87	20.87	20.25	20.25
-4	m-rel4-0	MOVD 0:D(R3), R0	empty	1	20.87	20.87	20.25	20.25
-4	m-abs4-0	MOVD @(buf1):D, R0	empty	1	20.87	20.87	20.25	20.25
-4	m-pc4-1	MOVD ({k}d+1):D, R0	empty	1	24.98	24.98	24.25	24.25
-4	m-rel4-1	MOVD 1:D(R3), R0	empty	1	24.98	24.98	24.25	24.25
-4	m-abs4-1	MOVD @(buf1+1):D, R0	empty	1	24.98	24.98	24.25	24.25
-4	movmb-1	MOVMB buf1, buf2, 1	empty	1	39.45	39.45	37.50	37.50
-4	movmb-2	MOVMB buf1, buf2, 2	empty	1	49.88	49.88	47.50	47.50
-4	movmb-3	MOVMB buf1, buf2, 3	empty	1	60.03	60.03	57.50	57.50
-4	movmb-4	MOVMB buf1, buf2, 4	empty	1	69.81	69.81	67.50	67.50
-4	movmb-5	MOVMB buf1, buf2, 5	empty	1	80.53	80.53	77.50	77.50
-4	movmb-8	MOVMB buf1, buf2, 8	empty	1	111.43	111.43	107.50	107.50
-4	movmb-12	MOVMB buf1, buf2, 12	empty	1	151.35	151.35	147.50	147.50
-4	movmb-15	MOVMB buf1, buf2, 15	empty	1	182.28	182.28	177.50	177.50
-4	movmb-16	MOVMB buf1, buf2, 16	empty	1	191.73	191.73	187.50	187.50
+4	m-pc4-0	MOVD (d):D, R0	empty	1	20.87	20.87	20.00	20.00
+4	m-rel4-0	MOVD 0:D(R3), R0	empty	1	20.87	20.87	20.00	20.00
+4	m-abs4-0	MOVD @(buf1):D, R0	empty	1	20.87	20.87	20.00	20.00
+4	m-pc4-1	MOVD (d+1):D, R0	empty	1	24.98	24.98	24.00	24.00
+4	m-rel4-1	MOVD 1:D(R3), R0	empty	1	24.98	24.98	24.00	24.00
+4	m-abs4-1	MOVD @(buf1+1):D, R0	empty	1	24.98	24.98	24.00	24.00
+4	movmb-1	MOVMB buf1, buf2, 1	empty	1	39.45	39.45	38.50	38.50
+4	movmb-2	MOVMB buf1, buf2, 2	empty	1	49.88	49.88	48.50	48.50
+4	movmb-3	MOVMB buf1, buf2, 3	empty	1	60.03	60.03	58.50	58.50
+4	movmb-4	MOVMB buf1, buf2, 4	empty	1	69.81	69.81	68.50	68.50
+4	movmb-5	MOVMB buf1, buf2, 5	empty	1	80.53	80.53	78.50	78.50
+4	movmb-8	MOVMB buf1, buf2, 8	empty	1	111.43	111.43	108.50	108.50
+4	movmb-12	MOVMB buf1, buf2, 12	empty	1	151.35	151.35	148.50	148.50
+4	movmb-15	MOVMB buf1, buf2, 15	empty	1	182.28	182.28	178.50	178.50
+4	movmb-16	MOVMB buf1, buf2, 16	empty	1	191.73	191.73	188.50	188.50
 4	movmw-1	MOVMW buf1, buf2, 1	empty	1	42.42	42.42	41.50	41.50
 4	movmw-2	MOVMW buf1, buf2, 2	empty	1	52.54	52.54	51.50	51.50
 4	movmw-3	MOVMW buf1, buf2, 3	empty	1	63.29	63.29	61.50	61.50
@@ -451,11 +451,11 @@ probe	case	body	baseline	rows	measured_min	measured_max	model_min	model_max
 4	movmw-4-odd	MOVMW buf1+1, buf2+1, 4	empty	1	107.14	107.14	103.50	103.50
 4	movmd-1-odd	MOVMD buf1+1, buf2+1, 1	empty	1	60.15	60.15	57.50	57.50
 4	movmd-4-odd	MOVMD buf1+1, buf2+1, 4	empty	1	140.66	140.66	135.50	135.50
-4	cmpmb-1	CMPMB buf1, buf2, 1	empty	1	46.57	46.57	45.50	45.50
-4	cmpmb-2	CMPMB buf1, buf2, 2	empty	1	62.95	62.95	61.50	61.50
-4	cmpmb-4	CMPMB buf1, buf2, 4	empty	1	95.64	95.64	93.50	93.50
-4	cmpmb-8	CMPMB buf1, buf2, 8	empty	1	161.33	161.33	157.50	157.50
-4	cmpmb-16	CMPMB buf1, buf2, 16	empty	1	292.88	292.88	285.50	285.50
+4	cmpmb-1	CMPMB buf1, buf2, 1	empty	1	46.57	46.57	46.50	46.50
+4	cmpmb-2	CMPMB buf1, buf2, 2	empty	1	62.95	62.95	62.50	62.50
+4	cmpmb-4	CMPMB buf1, buf2, 4	empty	1	95.64	95.64	94.50	94.50
+4	cmpmb-8	CMPMB buf1, buf2, 8	empty	1	161.33	161.33	158.50	158.50
+4	cmpmb-16	CMPMB buf1, buf2, 16	empty	1	292.88	292.88	286.50	286.50
 4	cmpmw-1	CMPMW buf1, buf2, 1	empty	1	49.87	49.87	49.50	49.50
 4	cmpmw-4	CMPMW buf1, buf2, 4	empty	1	99.43	99.43	97.50	97.50
 4	cmpmw-8	CMPMW buf1, buf2, 8	empty	1	165.34	165.34	161.50	161.50
@@ -463,15 +463,539 @@ probe	case	body	baseline	rows	measured_min	measured_max	model_min	model_max
 4	cmpmd-2	CMPMD buf1, buf2, 2	empty	1	83.29	83.29	81.50	81.50
 4	cmpmd-3	CMPMD buf1, buf2, 3	empty	1	108.07	108.07	105.50	105.50
 4	cmpmd-4	CMPMD buf1, buf2, 4	empty	1	133.21	133.21	129.50	129.50
-4	cmpmb-16-diff0	CMPMB buf1, buf2, 16	empty	1	44.89	44.89	45.50	45.50
-4	cmpmb-16-diff8	CMPMB buf1, buf2, 16	empty	1	175.53	175.53	173.50	173.50
-4	cmpmb-16-diff15	CMPMB buf1, buf2, 16	empty	1	291.54	291.54	285.50	285.50
+4	cmpmb-16-diff0	CMPMB buf1, buf2, 16	empty	1	44.89	44.89	46.50	46.50
+4	cmpmb-16-diff8	CMPMB buf1, buf2, 16	empty	1	175.53	175.53	174.50	174.50
+4	cmpmb-16-diff15	CMPMB buf1, buf2, 16	empty	1	291.54	291.54	286.50	286.50
 4	cmpmd-4-diff0	CMPMD buf1, buf2, 4	empty	1	57.25	57.25	57.50	57.50
 4	base-s2	MOVD R5, R0; ADDR buf1, R1; ADDR buf2, R2	empty	1	20.87	20.87	20.00	20.00
-4	cmpsb	MOVD R5, R0; ADDR buf1, R1; ADDR buf2, R2; CMPSB	base-s2	9	14.29	5563.88	14.00	5561.00
-4	cmpsw	MOVD R5, R0; ADDR buf1, R1; ADDR buf2, R2; CMPSW	base-s2	8	14.59	2810.13	14.00	2809.00
-4	cmpsd	MOVD R5, R0; ADDR buf1, R1; ADDR buf2, R2; CMPSD	base-s2	7	14.29	1713.61	14.00	1689.00
-4	cmpsb-diff0	MOVD R5, R0; ADDR buf1, R1; ADDR buf2, R2; CMPSB	base-s2	1	82.88	82.88	83.00	83.00
-4	cmpsb-diff1	MOVD R5, R0; ADDR buf1, R1; ADDR buf2, R2; CMPSB	base-s2	1	125.86	125.86	126.00	126.00
-4	cmpsb-diff8	MOVD R5, R0; ADDR buf1, R1; ADDR buf2, R2; CMPSB	base-s2	1	427.65	427.65	427.00	427.00
-4	cmpsb-diff32	MOVD R5, R0; ADDR buf1, R1; ADDR buf2, R2; CMPSB	base-s2	1	1460.43	1460.43	1459.00	1459.00
+4	cmpsb	MOVD R5, R0; ADDR buf1, R1; ADDR buf2, R2; CMPSB	base-s2	9	14.29	5563.88	15.12	5562.12
+4	cmpsw	MOVD R5, R0; ADDR buf1, R1; ADDR buf2, R2; CMPSW	base-s2	8	14.59	2810.13	15.12	2810.12
+4	cmpsd	MOVD R5, R0; ADDR buf1, R1; ADDR buf2, R2; CMPSD	base-s2	7	14.29	1713.61	15.12	1690.12
+4	cmpsb-diff0	MOVD R5, R0; ADDR buf1, R1; ADDR buf2, R2; CMPSB	base-s2	1	82.88	82.88	83.12	83.12
+4	cmpsb-diff1	MOVD R5, R0; ADDR buf1, R1; ADDR buf2, R2; CMPSB	base-s2	1	125.86	125.86	126.12	126.12
+4	cmpsb-diff8	MOVD R5, R0; ADDR buf1, R1; ADDR buf2, R2; CMPSB	base-s2	1	427.65	427.65	427.12	427.12
+4	cmpsb-diff32	MOVD R5, R0; ADDR buf1, R1; ADDR buf2, R2; CMPSB	base-s2	1	1460.43	1460.43	1459.12	1459.12
+7	traps-svc	SVC	traps-empty	1	175.08	175.08	171.00	171.00
+7	traps-bpt	BPT	traps-empty	1	175.14	175.14	171.00	171.00
+7	traps-flag	FLAG	traps-empty	1	179.24	179.24	175.00	175.00
+7	traps-dvz	QUOD R1, R0	traps-empty	1	196.25	196.25	192.00	192.00
+7	traps-dvz-deid	DEID R1, R0	traps-empty	1	188.97	188.97	184.00	184.00
+7	traps-und	.byte H'9E, 0, 0	traps-empty	1	174.16	174.16	170.00	170.00
+7	traps-step	ADDQD 1, 0(R3)	traps-empty	1	27.67	27.67	26.25	26.25
+7	traps-flag-clear	FLAG	traps-empty	1	6.09	6.09	5.62	5.62
+7	calls-cxpd	CXPD link	calls-empty	1	90.69	90.69	88.00	88.00
+7	calls-cxp	CXP EXT(0)	calls-empty	1	98.25	98.25	96.00	96.00
+7	calls-jsr-memory	JSR 0(0(SB))	calls-empty	1	68.69	68.69	64.00	64.00
+7	calls-jsr-absolute	JSR @t_ret	calls-empty	1	51.82	51.82	52.00	52.00
+7	calls-jsr-register	JSR R6	calls-empty	1	50.67	50.67	48.00	48.00
+7	calls-jsr-index	JSR 0(R6)[R5:B]	calls-empty	1	62.55	62.55	61.00	61.00
+7	calls-jump-relative	JUMP 0(R6)	calls-one	1	24.90	24.90	24.00	24.00
+7	calls-jump-register	JUMP R6	calls-one	1	15.22	15.22	16.00	16.00
+7	calls-jump-memory	JUMP 0(0(SB))	calls-one	1	32.96	32.96	32.00	32.00
+7	calls-jump-absolute	JUMP @n	calls-one	1	20.29	20.29	24.00	24.00
+7	calls-caseb-register	CASEB R2	calls-empty	1	20.30	20.30	20.00	20.00
+7	calls-casew-register	CASEW R2	calls-empty	1	20.29	20.29	20.00	20.00
+7	calls-cased-register	CASED R2	calls-empty	1	20.29	20.29	20.00	20.00
+7	calls-casew-table	CASEW t[R5:W]	calls-one	1	40.73	40.73	40.00	40.00
+7	calls-cased-table	CASED t[R5:D]	calls-one	1	48.72	48.72	45.00	45.00
+7	simple-addd-rr	ADDD R1, R0	simple-empty	1	4.13	4.13	4.00	4.00
+7	simple-addd-mr	ADDD 4(R3), R0	simple-empty	1	17.01	17.01	16.75	16.75
+7	simple-addd-rm	ADDD R1, 4(R3)	simple-empty	1	23.73	23.73	23.25	23.25
+7	simple-addd-mm	ADDD 4(R3), 8(R3)	simple-empty	1	32.97	32.97	32.00	32.00
+7	simple-subd-rr	SUBD R1, R0	simple-empty	1	4.14	4.14	4.00	4.00
+7	simple-subd-mr	SUBD 4(R3), R0	simple-empty	1	17.01	17.01	16.75	16.75
+7	simple-subd-rm	SUBD R1, 4(R3)	simple-empty	1	23.73	23.73	23.25	23.25
+7	simple-subd-mm	SUBD 4(R3), 8(R3)	simple-empty	1	32.97	32.97	32.00	32.00
+7	simple-addcd-rr	ADDCD R1, R0	simple-empty	1	4.13	4.13	4.00	4.00
+7	simple-addcd-mr	ADDCD 4(R3), R0	simple-empty	1	17.01	17.01	16.75	16.75
+7	simple-addcd-rm	ADDCD R1, 4(R3)	simple-empty	1	23.73	23.73	23.25	23.25
+7	simple-addcd-mm	ADDCD 4(R3), 8(R3)	simple-empty	1	32.97	32.97	32.00	32.00
+7	simple-subcd-rr	SUBCD R1, R0	simple-empty	1	4.13	4.13	4.00	4.00
+7	simple-subcd-mr	SUBCD 4(R3), R0	simple-empty	1	17.00	17.00	16.75	16.75
+7	simple-subcd-rm	SUBCD R1, 4(R3)	simple-empty	1	23.72	23.72	23.25	23.25
+7	simple-subcd-mm	SUBCD 4(R3), 8(R3)	simple-empty	1	32.97	32.97	32.00	32.00
+7	simple-andd-rr	ANDD R1, R0	simple-empty	1	4.13	4.13	4.00	4.00
+7	simple-andd-mr	ANDD 4(R3), R0	simple-empty	1	17.01	17.01	16.75	16.75
+7	simple-andd-rm	ANDD R1, 4(R3)	simple-empty	1	23.73	23.73	23.25	23.25
+7	simple-andd-mm	ANDD 4(R3), 8(R3)	simple-empty	1	32.98	32.98	32.00	32.00
+7	simple-ord-rr	ORD R1, R0	simple-empty	1	4.13	4.13	4.00	4.00
+7	simple-ord-mr	ORD 4(R3), R0	simple-empty	1	17.01	17.01	16.75	16.75
+7	simple-ord-rm	ORD R1, 4(R3)	simple-empty	1	23.73	23.73	23.25	23.25
+7	simple-ord-mm	ORD 4(R3), 8(R3)	simple-empty	1	32.98	32.98	32.00	32.00
+7	simple-xord-rr	XORD R1, R0	simple-empty	1	4.14	4.14	4.00	4.00
+7	simple-xord-mr	XORD 4(R3), R0	simple-empty	1	17.00	17.00	16.75	16.75
+7	simple-xord-rm	XORD R1, 4(R3)	simple-empty	1	23.72	23.72	23.25	23.25
+7	simple-xord-mm	XORD 4(R3), 8(R3)	simple-empty	1	32.98	32.98	32.00	32.00
+7	simple-bicd-rr	BICD R1, R0	simple-empty	1	4.13	4.13	4.00	4.00
+7	simple-bicd-mr	BICD 4(R3), R0	simple-empty	1	17.01	17.01	16.75	16.75
+7	simple-bicd-rm	BICD R1, 4(R3)	simple-empty	1	23.72	23.72	23.25	23.25
+7	simple-bicd-mm	BICD 4(R3), 8(R3)	simple-empty	1	32.97	32.97	32.00	32.00
+7	simple-cmpd-rr	CMPD R1, R0	simple-empty	1	4.14	4.14	4.00	4.00
+7	simple-cmpd-mr	CMPD 4(R3), R0	simple-empty	1	16.06	16.06	15.25	15.25
+7	simple-cmpd-rm	CMPD R1, 4(R3)	simple-empty	1	19.90	19.90	19.38	19.38
+7	simple-cmpd-mm	CMPD 4(R3), 8(R3)	simple-empty	1	25.08	25.08	24.00	24.00
+7	simple-subb-rr	SUBB R1, R0	simple-empty	1	4.12	4.12	4.00	4.00
+7	simple-subb-rm	SUBB R1, 4(R3)	simple-empty	1	16.06	16.06	15.25	15.25
+7	simple-cmpb-rr	CMPB R1, R0	simple-empty	1	4.12	4.12	4.00	4.00
+7	simple-cmpb-rm	CMPB R1, 4(R3)	simple-empty	1	15.09	15.09	15.38	15.38
+7	simple-subw-rr	SUBW R1, R0	simple-empty	1	4.12	4.12	4.00	4.00
+7	simple-subw-rm	SUBW R1, 4(R3)	simple-empty	1	16.06	16.06	15.25	15.25
+7	simple-cmpw-rr	CMPW R1, R0	simple-empty	1	4.12	4.12	4.00	4.00
+7	simple-cmpw-rm	CMPW R1, 4(R3)	simple-empty	1	15.10	15.10	15.38	15.38
+7	simple-addqb-r	ADDQB 1, R0	simple-empty	1	4.12	4.12	4.00	4.00
+7	simple-addqb-m	ADDQB 1, 4(R3)	simple-empty	1	19.09	19.09	18.25	18.25
+7	simple-addqw-r	ADDQW 1, R0	simple-empty	1	4.12	4.12	4.00	4.00
+7	simple-addqw-m	ADDQW 1, 4(R3)	simple-empty	1	19.10	19.10	18.25	18.25
+7	simple-addqd-r	ADDQD 1, R0	simple-empty	1	4.12	4.12	4.00	4.00
+7	simple-addqd-m	ADDQD 1, 4(R3)	simple-empty	1	27.67	27.67	26.25	26.25
+7	simple-cmpqb-r	CMPQB 1, R0	simple-empty	1	4.12	4.12	4.00	4.00
+7	simple-cmpqb-m	CMPQB 1, 4(R3)	simple-empty	1	11.27	11.27	11.25	11.25
+7	simple-cmpqw-r	CMPQW 1, R0	simple-empty	1	4.12	4.12	4.00	4.00
+7	simple-cmpqw-m	CMPQW 1, 4(R3)	simple-empty	1	11.27	11.27	11.25	11.25
+7	simple-cmpqd-r	CMPQD 1, R0	simple-empty	1	4.12	4.12	4.00	4.00
+7	simple-cmpqd-m	CMPQD 1, 4(R3)	simple-empty	1	15.23	15.23	15.25	15.25
+7	simple-movqb-r	MOVQB 1, R0	simple-empty	1	4.12	4.12	4.00	4.00
+7	simple-movqb-m	MOVQB 1, 4(R3)	simple-empty	1	11.61	11.61	11.75	11.75
+7	simple-movqw-r	MOVQW 1, R0	simple-empty	1	4.12	4.12	4.00	4.00
+7	simple-movqw-m	MOVQW 1, 4(R3)	simple-empty	1	11.61	11.61	11.75	11.75
+7	simple-movqd-r	MOVQD 1, R0	simple-empty	1	4.12	4.12	4.00	4.00
+7	simple-movqd-m	MOVQD 1, 4(R3)	simple-empty	1	15.35	15.35	15.75	15.75
+7	simple-negd-rr	NEGD R1, R0	simple-empty	2	11.17	11.17	11.12	11.12
+7	simple-negd-mr	NEGD 4(R3), R0	simple-empty	2	19.16	19.16	20.12	20.12
+7	simple-negd-rm	NEGD R1, 4(R3)	simple-empty	2	21.44	21.44	21.38	21.38
+7	simple-absd-rr	ABSD R1, R0	simple-empty	2	14.18	15.09	14.12	15.12
+7	simple-absd-mr	ABSD 4(R3), R0	simple-empty	2	23.47	25.42	24.12	25.12
+7	simple-absd-rm	ABSD R1, 4(R3)	simple-empty	2	25.28	25.62	25.12	26.12
+7	simple-comd-rr	COMD R1, R0	simple-empty	1	13.10	13.10	13.12	13.12
+7	simple-comd-mr	COMD 4(R3), R0	simple-empty	1	21.57	21.57	21.00	21.00
+7	simple-comd-rm	COMD R1, 4(R3)	simple-empty	1	24.76	24.76	25.12	25.12
+7	simple-notd-rr	NOTD R1, R0	simple-empty	1	11.17	11.17	11.12	11.12
+7	simple-notd-mr	NOTD 4(R3), R0	simple-empty	1	19.16	19.16	20.12	20.12
+7	simple-notd-rm	NOTD R1, 4(R3)	simple-empty	1	21.44	21.44	21.38	21.38
+7	simple-seqb-r	SEQB R0	simple-empty	1	12.78	12.78	12.62	12.62
+7	simple-sneb-r	SNEB R0	simple-empty	1	11.72	11.72	11.62	11.62
+7	simple-seqb-m	SEQB 4(R3)	simple-empty	1	18.75	18.75	18.75	18.75
+7	simple-sneb-m	SNEB 4(R3)	simple-empty	1	18.75	18.75	18.75	18.75
+7	simple-seqd-r	SEQD R0	simple-empty	1	12.79	12.79	12.62	12.62
+7	simple-sned-r	SNED R0	simple-empty	1	11.72	11.72	11.62	11.62
+7	simple-seqd-m	SEQD 4(R3)	simple-empty	1	23.34	23.34	22.75	22.75
+7	simple-sned-m	SNED 4(R3)	simple-empty	1	23.34	23.34	22.75	22.75
+7	simple-movxbw-rr	MOVXBW R1, R0	simple-empty	1	12.97	12.97	13.12	13.12
+7	simple-movxbw-mr	MOVXBW 4(R3), R0	simple-empty	1	19.22	19.22	18.75	18.75
+7	simple-movxbw-rm	MOVXBW R1, 4(R3)	simple-empty	1	17.46	17.46	17.38	17.38
+7	simple-movzbw-rr	MOVZBW R1, R0	simple-empty	1	11.17	11.17	11.12	11.12
+7	simple-movzbw-mr	MOVZBW 4(R3), R0	simple-empty	1	14.97	14.97	16.12	16.12
+7	simple-movzbw-rm	MOVZBW R1, 4(R3)	simple-empty	1	17.01	17.01	17.38	17.38
+7	simple-movxbd-rr	MOVXBD R1, R0	simple-empty	1	12.97	12.97	13.12	13.12
+7	simple-movxbd-mr	MOVXBD 4(R3), R0	simple-empty	1	19.22	19.22	18.75	18.75
+7	simple-movxbd-rm	MOVXBD R1, 4(R3)	simple-empty	1	21.57	21.57	21.38	21.38
+7	simple-movzbd-rr	MOVZBD R1, R0	simple-empty	1	11.17	11.17	11.12	11.12
+7	simple-movzbd-mr	MOVZBD 4(R3), R0	simple-empty	1	14.97	14.97	16.12	16.12
+7	simple-movzbd-rm	MOVZBD R1, 4(R3)	simple-empty	1	21.44	21.44	21.38	21.38
+7	simple-movxwd-rr	MOVXWD R1, R0	simple-empty	1	12.97	12.97	13.12	13.12
+7	simple-movxwd-mr	MOVXWD 4(R3), R0	simple-empty	1	19.22	19.22	18.75	18.75
+7	simple-movxwd-rm	MOVXWD R1, 4(R3)	simple-empty	1	21.56	21.56	21.38	21.38
+7	simple-movzwd-rr	MOVZWD R1, R0	simple-empty	1	11.18	11.18	11.12	11.12
+7	simple-movzwd-mr	MOVZWD 4(R3), R0	simple-empty	1	14.97	14.97	16.12	16.12
+7	simple-movzwd-rm	MOVZWD R1, 4(R3)	simple-empty	1	21.44	21.44	21.38	21.38
+7	system-spr-fp	SPRD FP, R0	system-empty	1	25.81	25.81	25.62	25.62
+7	system-spr-fp-m	SPRD FP, 4(R3)	system-empty	1	36.67	36.67	35.75	35.75
+7	system-lpr-fp	LPRD FP, R6	system-empty	1	41.98	41.98	41.62	41.62
+7	system-lpr-fp-m	LPRD FP, 4(R3)	system-empty	1	46.23	46.23	47.50	47.50
+7	system-spr-sp	SPRD SP, R0	system-empty	1	25.80	25.80	25.62	25.62
+7	system-spr-sp-m	SPRD SP, 4(R3)	system-empty	1	36.67	36.67	35.75	35.75
+7	system-lpr-sp	LPRD SP, R6	system-empty	1	41.97	41.97	41.62	41.62
+7	system-lpr-sp-m	LPRD SP, 4(R3)	system-empty	1	46.23	46.23	47.50	47.50
+7	system-spr-sb	SPRD SB, R0	system-empty	1	25.81	25.81	25.62	25.62
+7	system-spr-sb-m	SPRD SB, 4(R3)	system-empty	1	36.67	36.67	35.75	35.75
+7	system-lpr-sb	LPRD SB, R6	system-empty	1	41.98	41.98	41.62	41.62
+7	system-lpr-sb-m	LPRD SB, 4(R3)	system-empty	1	46.22	46.22	47.50	47.50
+7	system-spr-intbase	SPRD INTBASE, R0	system-empty	1	28.72	28.72	28.62	28.62
+7	system-spr-intbase-m	SPRD INTBASE, 4(R3)	system-empty	1	39.51	39.51	38.75	38.75
+7	system-lpr-intbase	LPRD INTBASE, R6	system-empty	1	45.60	45.60	44.62	44.62
+7	system-lpr-intbase-m	LPRD INTBASE, 4(R3)	system-empty	1	48.73	48.73	50.50	50.50
+7	system-spr-mod	SPRW MOD, R0	system-empty	1	25.80	25.80	25.62	25.62
+7	system-spr-mod-m	SPRW MOD, 4(R3)	system-empty	1	32.72	32.72	31.75	31.75
+7	system-lpr-mod	LPRW MOD, R6	system-empty	1	41.97	41.97	41.62	41.62
+7	system-lpr-mod-m	LPRW MOD, 4(R3)	system-empty	1	46.29	46.29	43.50	43.50
+7	system-spr-psr	SPRW PSR, R0	system-empty	1	28.73	28.73	28.62	28.62
+7	system-spr-psr-m	SPRW PSR, 4(R3)	system-empty	1	35.22	35.22	34.75	34.75
+7	system-lpr-psr	LPRW PSR, R6	system-empty	1	45.60	45.60	46.62	46.62
+7	system-lpr-psr-m	LPRW PSR, 4(R3)	system-empty	1	48.83	48.83	48.50	48.50
+7	system-spr-upsr	SPRB UPSR, R0	system-empty	1	26.72	26.72	26.62	26.62
+7	system-spr-upsr-m	SPRB UPSR, 4(R3)	system-empty	1	32.73	32.73	32.75	32.75
+7	system-lpr-upsr	LPRB UPSR, R6	system-empty	1	24.73	24.73	24.62	24.62
+7	system-lpr-upsr-m	LPRB UPSR, 4(R3)	system-empty	1	26.73	26.73	26.50	26.50
+7	system-adjspb-i	ADJSPB 0	system-empty	1	9.73	9.73	9.75	9.75
+7	system-adjspd-r	ADJSPD R5	system-empty	1	8.77	8.77	8.62	8.62
+7	system-adjspd-m	ADJSPD 4(R3)	system-empty	1	19.87	19.87	19.38	19.38
+7	system-bispsrb-i	BISPSRB 1	system-empty	1	37.23	37.23	36.50	36.50
+7	system-bicpsrb-i	BICPSRB 1	system-empty	1	37.22	37.22	36.50	36.50
+7	system-bispsrw-i	BISPSRW 1	system-empty	1	46.39	46.39	46.00	46.00
+7	system-bicpsrw-i	BICPSRW 1	system-empty	1	46.39	46.39	46.00	46.00
+7	system-bispsrb-r	BISPSRB R5	system-empty	1	34.32	34.32	34.00	34.00
+7	system-bicpsrb-r	BICPSRB R5	system-empty	1	34.32	34.32	34.00	34.00
+7	system-bispsrw-r	BISPSRW R5	system-empty	1	45.60	45.60	45.00	45.00
+7	system-bicpsrw-r	BICPSRW R5	system-empty	1	45.60	45.60	45.00	45.00
+7	system-cvtp-r	CVTP R1, 0(R3), R0	system-empty	1	19.29	19.29	18.12	18.12
+7	system-cvtp-absolute	CVTP R1, @buf1, R0	system-empty	1	18.27	18.27	18.25	18.25
+7	system-cvtp-index	CVTP R1, 0(R3)[R5:B], R0	system-empty	1	24.23	24.23	25.25	25.25
+7	system-cvtp-m	CVTP R1, 0(R3), 4(R3)	system-empty	1	29.85	29.85	29.12	29.12
+7	system-movsub	MOVSUB 0(R3), 4(R3)	system-empty	1	67.75	67.75	67.00	67.00
+7	system-movusb	MOVUSB 0(R3), 4(R3)	system-empty	1	67.75	67.75	67.00	67.00
+7	system-movb-mm	MOVB 0(R3), 4(R3)	system-empty	1	18.74	18.74	17.75	17.75
+7	system-movsuw	MOVSUW 0(R3), 4(R3)	system-empty	1	67.73	67.73	67.00	67.00
+7	system-movusw	MOVUSW 0(R3), 4(R3)	system-empty	1	67.73	67.73	67.00	67.00
+7	system-movw-mm	MOVW 0(R3), 4(R3)	system-empty	1	18.74	18.74	17.75	17.75
+7	system-movsud	MOVSUD 0(R3), 4(R3)	system-empty	1	75.98	75.98	75.00	75.00
+7	system-movusd	MOVUSD 0(R3), 4(R3)	system-empty	1	76.00	76.00	75.00	75.00
+7	system-movd-mm	MOVD 0(R3), 4(R3)	system-empty	1	26.93	26.93	25.75	25.75
+7	modes-sp	LPRD SP, R6	modes-empty	1	41.98	41.98	41.62	41.62
+7	modes-pushb	MOVB R1, TOS; LPRD SP, R6	modes-sp	1	16.25	16.25	16.38	16.38
+7	modes-popb	MOVB TOS, R0; LPRD SP, R6	modes-sp	1	13.53	13.53	13.00	13.00
+7	modes-pushb-odd	MOVB R1, TOS; LPRD SP, R6	modes-sp	1	16.25	16.25	16.38	16.38
+7	modes-popb-odd	MOVB TOS, R0; LPRD SP, R6	modes-sp	1	13.51	13.51	13.00	13.00
+7	modes-pushw	MOVW R1, TOS; LPRD SP, R6	modes-sp	1	16.25	16.25	16.38	16.38
+7	modes-popw	MOVW TOS, R0; LPRD SP, R6	modes-sp	1	13.53	13.53	13.00	13.00
+7	modes-pushw-odd	MOVW R1, TOS; LPRD SP, R6	modes-sp	1	19.95	19.95	20.38	20.38
+7	modes-popw-odd	MOVW TOS, R0; LPRD SP, R6	modes-sp	1	17.37	17.37	17.00	17.00
+7	modes-pushd	MOVD R1, TOS; LPRD SP, R6	modes-sp	1	19.95	19.95	20.38	20.38
+7	modes-popd	MOVD TOS, R0; LPRD SP, R6	modes-sp	1	17.37	17.37	17.00	17.00
+7	modes-pushd-odd	MOVD R1, TOS; LPRD SP, R6	modes-sp	1	25.49	25.49	24.38	24.38
+7	modes-popd-odd	MOVD TOS, R0; LPRD SP, R6	modes-sp	1	22.33	22.33	21.00	21.00
+7	modes-tos-rmw	ADDD R1, TOS; LPRD SP, R6	modes-sp	1	25.50	25.50	24.38	24.38
+7	modes-tos-cmp	CMPD R1, TOS; LPRD SP, R6	modes-sp	1	18.37	18.37	21.00	21.00
+7	modes-tos-add	ADDD TOS, R0; LPRD SP, R6	modes-sp	1	18.25	18.25	19.00	19.00
+7	modes-index-register-b	MOVD R3[R4:B], R0	modes-empty	1	21.54	21.54	21.12	21.12
+7	modes-index-register-w	MOVD R3[R4:W], R0	modes-empty	1	23.36	23.36	23.12	23.12
+7	modes-index-register-d	MOVD R3[R4:D], R0	modes-empty	1	24.10	24.10	24.12	24.12
+7	modes-index-register-q	MOVD R3[R4:Q], R0	modes-empty	1	26.10	26.10	26.12	26.12
+7	modes-addr-register	ADDR R3, R0	modes-empty	1	6.10	6.10	5.62	5.62
+7	modes-index-relative-b	MOVD 0(R3)[R4:B], R0	modes-empty	1	23.36	23.36	23.38	23.38
+7	modes-addr-relative	ADDR 0(R3), R0	modes-empty	1	7.81	7.81	7.75	7.75
+7	modes-index-absolute-b	MOVD @buf1[R4:B], R0	modes-empty	1	23.62	23.62	23.38	23.38
+7	modes-addr-absolute	ADDR @buf1, R0	modes-empty	1	8.31	8.31	8.00	8.00
+7	modes-index-program-b	MOVD buf1[R4:B], R0	modes-empty	1	27.66	27.66	25.75	25.75
+7	modes-addr-program	ADDR buf1, R0	modes-empty	1	12.49	12.49	12.00	12.00
+7	modes-index-sb-b	MOVD 0(SB)[R4:B], R0	modes-empty	1	23.36	23.36	23.38	23.38
+7	modes-addr-sb	ADDR 0(SB), R0	modes-empty	1	7.81	7.81	7.75	7.75
+7	modes-index-fp-b	MOVD 0(FP)[R4:B], R0	modes-empty	1	23.36	23.36	23.38	23.38
+7	modes-addr-fp	ADDR 0(FP), R0	modes-empty	1	7.81	7.81	7.75	7.75
+7	modes-index-sp-b	MOVD 0(SP)[R4:B], R0	modes-empty	1	23.36	23.36	23.38	23.38
+7	modes-addr-sp	ADDR 0(SP), R0	modes-empty	1	7.82	7.82	7.75	7.75
+7	modes-index-memory-b	MOVD 0(0(SB))[R4:B], R0	modes-empty	1	36.61	36.61	37.12	37.12
+7	modes-addr-memory	ADDR 0(0(SB)), R0	modes-empty	1	19.72	19.72	19.25	19.25
+7	modes-index-external-b	MOVD EXT(0)[R4:B], R0	modes-empty	1	47.45	47.45	48.25	48.25
+7	modes-addr-external	ADDR EXT(0), R0	modes-empty	1	30.82	30.82	30.25	30.25
+7	modes-index-tos-b	MOVD TOS[R4:B], R0; LPRD SP, R6	modes-sp	1	25.63	25.63	26.50	26.50
+7	modes-addr-tos	ADDR TOS, R0; LPRD SP, R6	modes-sp	1	7.30	7.30	11.00	11.00
+7	modes-addr-index-b	ADDR 0(R3)[R4:B], R0	modes-empty	1	14.86	14.86	15.12	15.12
+7	modes-addr-index-w	ADDR 0(R3)[R4:W], R0	modes-empty	1	16.88	16.88	17.12	17.12
+7	modes-addr-index-d	ADDR 0(R3)[R4:D], R0	modes-empty	1	18.02	18.02	18.12	18.12
+7	modes-addr-index-q	ADDR 0(R3)[R4:Q], R0	modes-empty	1	19.86	19.86	20.12	20.12
+7	modes-addr-index-register	ADDR R3[R4:B], R0	modes-empty	1	12.88	12.88	13.12	13.12
+7	modes-addr-to-memory	ADDR 0(R3), 4(R3)	modes-empty	1	21.31	21.31	20.88	20.88
+7	modes-memory	MOVD 0(0(SB)), R0	modes-empty	1	28.93	28.93	27.00	27.00
+7	modes-memory-odd	MOVD 0(1(SB)), R0	modes-empty	1	32.86	32.86	31.00	31.00
+7	modes-memory-odd-data	MOVD 1(0(SB)), R0	modes-empty	1	32.86	32.86	31.00	31.00
+7	modes-memory-w1	MOVD 0(0:W(SB)), R0	modes-empty	1	28.24	28.24	27.75	27.75
+7	modes-memory-w2	MOVD 0:W(0(SB)), R0	modes-empty	1	28.24	28.24	27.50	27.50
+7	modes-memory-ww	MOVD 0:W(0:W(SB)), R0	modes-empty	1	29.18	29.18	28.00	28.00
+7	modes-memory-dd	MOVD 0:D(0:D(SB)), R0	modes-empty	1	37.13	37.13	36.00	36.00
+7	modes-memory-dest	MOVD R1, 4(0(SB))	modes-empty	1	28.81	28.81	29.12	29.12
+7	modes-external	MOVD EXT(0)+0, R0	modes-empty	1	40.74	40.74	38.00	38.00
+7	modes-external-dest	MOVD R1, EXT(0)+4	modes-empty	1	40.98	40.98	40.00	40.00
+7	modes-external-far	MOVD EXT(0)+100, R0	modes-empty	1	41.23	41.23	38.50	38.50
+7	modes-external-odd-link	MOVD EXT(0)+0, R0	modes-empty	1	44.11	44.11	42.00	42.00
+7	modes-store-sb	MOVD R1, 4(SB)	modes-empty	1	18.62	18.62	18.00	18.00
+7	modes-add-sb	ADDD R1, 4(SB)	modes-empty	1	23.73	23.73	23.25	23.25
+7	modes-store-fp	MOVD R1, 4(FP)	modes-empty	1	18.62	18.62	18.00	18.00
+7	modes-add-fp	ADDD R1, 4(FP)	modes-empty	1	23.73	23.73	23.25	23.25
+7	modes-store-sp	MOVD R1, 4(SP)	modes-empty	1	18.62	18.62	18.00	18.00
+7	modes-add-sp	ADDD R1, 4(SP)	modes-empty	1	23.60	23.60	23.25	23.25
+7	modes-store-absolute	MOVD R1, @buf1+4	modes-empty	1	19.23	19.23	18.25	18.25
+7	modes-add-absolute	ADDD R1, @buf1+4	modes-empty	1	24.11	24.11	24.00	24.00
+7	modes-store-relative	MOVD R1, 4(R3)	modes-empty	1	18.62	18.62	18.00	18.00
+7	modes-add-relative	ADDD R1, 4(R3)	modes-empty	1	23.73	23.73	23.25	23.25
+7	loops-set-r-b	MOVQB 1, R0	loops-empty	1	4.12	4.12	4.00	4.00
+7	loops-set-m-b	MOVQB 1, 4(R3)	loops-empty	1	11.61	11.61	11.75	11.75
+7	loops-acbb-r-taken	MOVQB 1, R0; ACBB 1, R0, *+3	loops-set-r-b	1	22.20	22.20	22.00	22.00
+7	loops-acbb-m-taken	MOVQB 1, 4(R3); ACBB 1, 4(R3), *+4	loops-set-m-b	1	36.29	36.29	32.25	32.25
+7	loops-acbb-r-not-taken	MOVQB -1, R0; ACBB 1, R0, *+3	loops-set-r-b	1	10.73	10.73	10.62	10.62
+7	loops-acbb-m-not-taken	MOVQB -1, 4(R3); ACBB 1, 4(R3), *+4	loops-set-m-b	1	22.87	22.87	21.00	21.00
+7	loops-set-r-w	MOVQW 1, R0	loops-empty	1	4.12	4.12	4.00	4.00
+7	loops-set-m-w	MOVQW 1, 4(R3)	loops-empty	1	11.61	11.61	11.75	11.75
+7	loops-acbw-r-taken	MOVQW 1, R0; ACBW 1, R0, *+3	loops-set-r-w	1	22.20	22.20	22.00	22.00
+7	loops-acbw-m-taken	MOVQW 1, 4(R3); ACBW 1, 4(R3), *+4	loops-set-m-w	1	36.29	36.29	32.25	32.25
+7	loops-acbw-r-not-taken	MOVQW -1, R0; ACBW 1, R0, *+3	loops-set-r-w	1	10.73	10.73	10.62	10.62
+7	loops-acbw-m-not-taken	MOVQW -1, 4(R3); ACBW 1, 4(R3), *+4	loops-set-m-w	1	22.87	22.87	21.00	21.00
+7	loops-set-r-d	MOVQD 1, R0	loops-empty	1	4.12	4.12	4.00	4.00
+7	loops-set-m-d	MOVQD 1, 4(R3)	loops-empty	1	15.34	15.34	15.75	15.75
+7	loops-acbd-r-taken	MOVQD 1, R0; ACBD 1, R0, *+3	loops-set-r-d	1	22.21	22.21	22.00	22.00
+7	loops-acbd-m-taken	MOVQD 1, 4(R3); ACBD 1, 4(R3), *+4	loops-set-m-d	1	44.90	44.90	40.25	40.25
+7	loops-acbd-r-not-taken	MOVQD -1, R0; ACBD 1, R0, *+3	loops-set-r-d	1	10.73	10.73	10.62	10.62
+7	loops-acbd-m-not-taken	MOVQD -1, 4(R3); ACBD 1, 4(R3), *+4	loops-set-m-d	1	28.66	28.66	29.00	29.00
+7	frames-sp	LPRD SP, R6	frames-empty	1	41.98	41.98	41.62	41.62
+7	frames-sp-fp	LPRD SP, R6; LPRD FP, R5	frames-empty	1	84.87	84.87	83.62	83.62
+7	frames-save-0	SAVE []; LPRD SP, R6	frames-sp	1	9.41	9.41	13.00	13.00
+7	frames-restore-0	RESTORE []; LPRD SP, R6	frames-sp	1	9.41	9.41	11.00	11.00
+7	frames-enter-0	ENTER [], 8; LPRD SP, R6	frames-sp	1	21.37	21.37	22.50	22.50
+7	frames-exit-0	LPRD SP, R6; LPRD FP, R5; EXIT []	frames-sp-fp	1	23.65	23.65	26.00	26.00
+7	frames-save-1	SAVE [R0]; LPRD SP, R6	frames-sp	1	26.76	26.76	30.00	30.00
+7	frames-restore-1	RESTORE [R0]; LPRD SP, R6	frames-sp	1	31.81	31.81	31.00	31.00
+7	frames-enter-1	ENTER [R0], 8; LPRD SP, R6	frames-sp	1	37.80	37.80	39.50	39.50
+7	frames-exit-1	LPRD SP, R6; LPRD FP, R5; EXIT [R0]	frames-sp-fp	1	45.03	45.03	47.00	47.00
+7	frames-save-2	SAVE [R0, R1]; LPRD SP, R6	frames-sp	1	37.93	37.93	40.00	40.00
+7	frames-restore-2	RESTORE [R0, R1]; LPRD SP, R6	frames-sp	1	43.89	43.89	44.00	44.00
+7	frames-enter-2	ENTER [R0, R1], 8; LPRD SP, R6	frames-sp	1	48.64	48.64	49.50	49.50
+7	frames-exit-2	LPRD SP, R6; LPRD FP, R5; EXIT [R0, R1]	frames-sp-fp	1	56.33	56.33	60.00	60.00
+7	frames-save-3	SAVE [R0, R1, R2, R3]; LPRD SP, R6	frames-sp	1	60.38	60.38	60.00	60.00
+7	frames-restore-3	RESTORE [R0, R1, R2, R3]; LPRD SP, R6	frames-sp	1	70.27	70.27	70.00	70.00
+7	frames-enter-3	ENTER [R0, R1, R2, R3], 8; LPRD SP, R6	frames-sp	1	71.27	71.27	69.50	69.50
+7	frames-exit-3	LPRD SP, R6; LPRD FP, R5; EXIT [R0, R1, R2, R3]	frames-sp-fp	1	82.49	82.49	86.00	86.00
+7	multiply-set-r	MOVD R2, R0	multiply-empty	1	4.12	4.12	4.00	4.00
+7	multiply-set-m	MOVD R2, 4(R3)	multiply-empty	1	18.59	18.59	18.00	18.00
+7	multiply-mulb-mm	MULB 4(R3), 8(R3)	multiply-empty	1	43.43	43.43	40.50	40.50
+7	multiply-mulb-ir	MULB 1, R0	multiply-empty	1	39.12	39.12	39.25	39.25
+7	multiply-meib-rr	MEIB R1, R4	multiply-empty	1	48.16	48.16	48.25	48.25
+7	multiply-meib-mr	MEIB 0(R3), R4	multiply-empty	1	56.42	56.42	56.12	56.12
+7	multiply-meib-rm	MEIB R1, 8(R3)	multiply-empty	1	54.12	54.12	53.50	53.50
+7	multiply-meib-mm	MEIB 0(R3), 8(R3)	multiply-empty	1	55.73	55.73	54.50	54.50
+7	multiply-deib-rr	DEIB R1, R4	multiply-empty	1	62.24	62.24	61.25	61.25
+7	multiply-deib-mr	DEIB 0(R3), R4	multiply-empty	1	70.21	70.21	70.12	70.12
+7	multiply-deib-rm	DEIB R1, 8(R3)	multiply-empty	1	73.09	73.09	72.50	72.50
+7	multiply-deib-mm	DEIB 0(R3), 8(R3)	multiply-empty	1	74.61	74.61	73.50	73.50
+7	multiply-mulw-mm	MULW 4(R3), 8(R3)	multiply-empty	1	59.00	59.00	56.50	56.50
+7	multiply-mulw-ir	MULW 1, R0	multiply-empty	1	55.35	55.35	55.25	55.25
+7	multiply-meiw-rr	MEIW R1, R4	multiply-empty	1	64.16	64.16	64.25	64.25
+7	multiply-meiw-mr	MEIW 0(R3), R4	multiply-empty	1	72.33	72.33	72.12	72.12
+7	multiply-meiw-rm	MEIW R1, 8(R3)	multiply-empty	1	70.07	70.07	69.50	69.50
+7	multiply-meiw-mm	MEIW 0(R3), 8(R3)	multiply-empty	1	71.42	71.42	70.50	70.50
+7	multiply-deiw-rr	DEIW R1, R4	multiply-empty	1	78.11	78.11	77.25	77.25
+7	multiply-deiw-mr	DEIW 0(R3), R4	multiply-empty	1	86.65	86.65	86.12	86.12
+7	multiply-deiw-rm	DEIW R1, 8(R3)	multiply-empty	1	89.09	89.09	88.50	88.50
+7	multiply-deiw-mm	DEIW 0(R3), 8(R3)	multiply-empty	1	90.75	90.75	89.50	89.50
+7	multiply-muld-mm	MULD 4(R3), 8(R3)	multiply-empty	1	96.90	96.90	100.50	100.50
+7	multiply-muld-ir	MULD 1, R0	multiply-empty	1	89.48	89.48	88.75	88.75
+7	multiply-meid-rr	MEID R1, R4	multiply-empty	1	96.20	96.20	96.25	96.25
+7	multiply-meid-mr	MEID 0(R3), R4	multiply-empty	1	109.21	109.21	108.12	108.12
+7	multiply-meid-rm	MEID R1, 8(R3)	multiply-empty	1	110.15	110.15	113.50	113.50
+7	multiply-meid-mm	MEID 0(R3), 8(R3)	multiply-empty	1	115.14	115.14	118.50	118.50
+7	multiply-deid-rr	DEID R1, R4	multiply-empty	1	110.15	110.15	109.25	109.25
+7	multiply-deid-mr	DEID 0(R3), R4	multiply-empty	1	122.54	122.54	122.12	122.12
+7	multiply-deid-rm	DEID R1, 8(R3)	multiply-empty	1	128.91	128.91	136.50	136.50
+7	multiply-deid-mm	DEID 0(R3), 8(R3)	multiply-empty	1	135.09	135.09	141.50	141.50
+7	multiply-quod-rr	MOVD R2, R0; QUOD R1, R0	multiply-set-r	1	127.40	127.40	127.12	127.12
+7	multiply-quod-mr	MOVD R2, R0; QUOD 0(R3), R0	multiply-set-r	1	138.44	138.44	139.12	139.12
+7	multiply-quod-rm	MOVD R2, 4(R3); QUOD R1, 4(R3)	multiply-set-m	1	135.92	135.92	137.25	137.25
+7	multiply-quob-rm	MOVD R2, 4(R3); QUOB R1, 4(R3)	multiply-set-m	1	81.11	81.11	81.25	81.25
+7	multiply-remd-rr	MOVD R2, R0; REMD R1, R0	multiply-set-r	1	131.01	131.01	130.12	130.12
+7	multiply-remd-mr	MOVD R2, R0; REMD 0(R3), R0	multiply-set-r	1	143.34	143.34	142.12	142.12
+7	multiply-remd-rm	MOVD R2, 4(R3); REMD R1, 4(R3)	multiply-set-m	1	139.77	139.77	140.25	140.25
+7	multiply-remb-rm	MOVD R2, 4(R3); REMB R1, 4(R3)	multiply-set-m	1	85.19	85.19	84.25	84.25
+7	multiply-divd-rr	MOVD R2, R0; DIVD R1, R0	multiply-set-r	1	131.91	131.91	131.12	131.12
+7	multiply-divd-mr	MOVD R2, R0; DIVD 0(R3), R0	multiply-set-r	1	144.34	144.34	143.12	143.12
+7	multiply-divd-rm	MOVD R2, 4(R3); DIVD R1, 4(R3)	multiply-set-m	1	141.55	141.55	141.25	141.25
+7	multiply-divb-rm	MOVD R2, 4(R3); DIVB R1, 4(R3)	multiply-set-m	1	85.63	85.63	85.25	85.25
+7	multiply-modd-rr	MOVD R2, R0; MODD R1, R0	multiply-set-r	1	141.00	141.00	140.12	140.12
+7	multiply-modd-mr	MOVD R2, R0; MODD 0(R3), R0	multiply-set-r	1	153.61	153.61	152.12	152.12
+7	multiply-modd-rm	MOVD R2, 4(R3); MODD R1, 4(R3)	multiply-set-m	1	149.15	149.15	150.25	150.25
+7	multiply-modb-rm	MOVD R2, 4(R3); MODB R1, 4(R3)	multiply-set-m	1	94.68	94.68	94.25	94.25
+7	shifts-ashb-r	ASHB R1, R0	shifts-empty	12	14.20	50.16	14.25	50.25
+7	shifts-ashw-r	ASHW R1, R0	shifts-empty	12	14.22	50.15	14.25	50.25
+7	shifts-ashd-r	ASHD R1, R0	shifts-empty	11	14.22	51.11	14.25	51.25
+7	shifts-lshd-r	LSHD R1, R0	shifts-empty	8	14.22	50.15	14.25	50.25
+7	shifts-rotd-r	ROTD R1, R0	shifts-empty	8	14.22	50.15	14.25	50.25
+7	shifts-ashb-m	ASHB R1, 4(R3)	shifts-empty	4	16.91	27.58	16.00	27.00
+7	shifts-ashw-m	ASHW R1, 4(R3)	shifts-empty	4	16.91	27.56	16.00	27.00
+7	shifts-ashd-m	ASHD R1, 4(R3)	shifts-empty	4	24.65	34.86	24.00	35.00
+7	shifts-lshd-m	LSHD R1, 4(R3)	shifts-empty	4	24.63	34.86	24.00	35.00
+7	shifts-rotd-m	ROTD R1, 4(R3)	shifts-empty	4	24.63	34.86	24.00	35.00
+7	bits-set	MOVD R2, R0	bits-empty	1	4.12	4.12	4.00	4.00
+7	bits-ffsd	MOVD R2, R0; FFSD R1, R0	bits-set	27	30.99	130.89	31.12	131.12
+7	bits-ffsb	MOVD R2, R0; FFSB R1, R0	bits-set	12	30.99	58.89	31.12	59.12
+7	bits-ffsd-m	MOVD R2, R0; FFSD 4(R3), R0	bits-set	1	53.85	53.85	52.12	52.12
+7	bits-tbitb-m	TBITB R1, 0(R3)	bits-empty	1	26.06	26.06	25.75	25.75
+7	bits-tbitd-r	TBITD R1, R0	bits-empty	1	6.75	6.75	6.62	6.62
+7	bits-sbitb-m	SBITB R1, 0(R3)	bits-empty	1	32.86	32.86	32.12	32.12
+7	bits-sbitd-r	SBITD R1, R0	bits-empty	1	10.15	10.15	10.12	10.12
+7	bits-cbitb-m	CBITB R1, 0(R3)	bits-empty	1	32.49	32.49	32.12	32.12
+7	bits-cbitd-r	CBITD R1, R0	bits-empty	1	10.15	10.15	10.12	10.12
+7	bits-ibitb-m	IBITB R1, 0(R3)	bits-empty	1	34.39	34.39	32.12	32.12
+7	bits-ibitd-r	IBITD R1, R0	bits-empty	1	12.10	12.10	12.12	12.12
+7	bits-sbitib-m	SBITIB R1, 0(R3)	bits-empty	1	32.86	32.86	32.12	32.12
+7	bits-sbitid-r	SBITID R1, R0	bits-empty	1	10.14	10.14	10.12	10.12
+7	bits-cbitib-m	CBITIB R1, 0(R3)	bits-empty	1	32.86	32.86	32.12	32.12
+7	bits-cbitid-r	CBITID R1, R0	bits-empty	1	10.15	10.15	10.12	10.12
+7	bits-sbitd-m	SBITD R1, 0(R3)	bits-empty	1	32.47	32.47	32.12	32.12
+7	bits-ibitd-m	IBITD R1, 0(R3)	bits-empty	1	34.39	34.39	32.12	32.12
+7	bits-cbitid-m	CBITID R1, 0(R3)	bits-empty	1	32.47	32.47	32.12	32.12
+7	bits-extd-r	EXTD R1, R2, R0, 8	bits-empty	8	24.12	50.12	24.12	50.12
+7	bits-extd-m	EXTD R1, 0(R3), R0, 8	bits-empty	8	35.60	48.40	35.12	48.12
+7	bits-insd-r	INSD R1, R2, R0, 8	bits-empty	8	35.11	89.17	35.12	89.12
+7	bits-insd-m	INSD R1, R2, 0(R3), 8	bits-empty	8	55.52	79.52	53.12	81.12
+7	bits-extsd-m-0-1	EXTSD 0(R3), R0, 0, 1	bits-empty	1	44.05	44.05	44.12	44.12
+7	bits-inssd-m-0-1	INSSD R2, 0(R3), 0, 1	bits-empty	1	59.54	59.54	64.12	64.12
+7	bits-extsd-m-0-8	EXTSD 0(R3), R0, 0, 8	bits-empty	1	44.08	44.08	44.12	44.12
+7	bits-inssd-m-0-8	INSSD R2, 0(R3), 0, 8	bits-empty	1	59.12	59.12	64.12	64.12
+7	bits-extsd-m-7-8	EXTSD 0(R3), R0, 7, 8	bits-empty	1	53.38	53.38	53.12	53.12
+7	bits-inssd-m-7-8	INSSD R2, 0(R3), 7, 8	bits-empty	1	79.00	79.00	78.12	78.12
+7	bits-extsd-m-0-16	EXTSD 0(R3), R0, 0, 16	bits-empty	1	44.05	44.05	44.12	44.12
+7	bits-inssd-m-0-16	INSSD R2, 0(R3), 0, 16	bits-empty	1	59.12	59.12	64.12	64.12
+7	bits-extsd-m-7-16	EXTSD 0(R3), R0, 7, 16	bits-empty	1	53.38	53.38	53.12	53.12
+7	bits-inssd-m-7-16	INSSD R2, 0(R3), 7, 16	bits-empty	1	79.00	79.00	78.12	78.12
+7	bits-extsd-m-0-32	EXTSD 0(R3), R0, 0, 32	bits-empty	1	44.10	44.10	44.12	44.12
+7	bits-inssd-m-0-32	INSSD R2, 0(R3), 0, 32	bits-empty	1	59.50	59.50	64.12	64.12
+7	bits-checkd-rm	CHECKD R0, 4(R3), R1	bits-empty	1	36.48	36.48	35.12	35.12
+7	bits-checkd-mm	CHECKD R0, 4(R3), 16(R3)	bits-empty	1	45.49	45.49	43.12	43.12
+7	bits-checkb-rm	CHECKB R0, 0(R3), R1	bits-empty	1	27.48	27.48	27.12	27.12
+7	bits-checkw-rm	CHECKW R0, 0(R3), R1	bits-empty	1	27.48	27.48	27.12	27.12
+7	bits-indexb-rr	INDEXB R0, R1, R2	bits-empty	1	92.22	92.22	92.12	92.12
+7	bits-indexb-mm	INDEXB R0, 4(R3), 8(R3)	bits-empty	1	100.09	100.09	99.00	99.00
+7	bits-indexw-rr	INDEXW R0, R1, R2	bits-empty	1	92.18	92.18	92.12	92.12
+7	bits-indexw-mm	INDEXW R0, 4(R3), 8(R3)	bits-empty	1	100.09	100.09	99.00	99.00
+7	bits-indexd-rr	INDEXD R0, R1, R2	bits-empty	1	92.22	92.22	92.12	92.12
+7	bits-indexd-mm	INDEXD R0, 4(R3), 8(R3)	bits-empty	1	106.51	106.51	107.00	107.00
+7	bits-bicpsr	BICPSRB 1	bits-empty	1	37.23	37.23	36.50	36.50
+7	bits-addpb-mr	BICPSRB 1; ADDPB 4(R3), R0	bits-bicpsr	1	37.64	37.64	38.25	38.25
+7	bits-addpb-rm	BICPSRB 1; ADDPB R5, 4(R3)	bits-bicpsr	1	32.12	32.12	28.25	28.25
+7	bits-addpd-mr	BICPSRB 1; ADDPD 4(R3), R0	bits-bicpsr	1	41.88	41.88	42.25	42.25
+7	bits-addpd-rm	BICPSRB 1; ADDPD R5, 4(R3)	bits-bicpsr	1	34.84	34.84	36.25	36.25
+7	bits-subpb-mr	BICPSRB 1; SUBPB 4(R3), R0	bits-bicpsr	1	37.64	37.64	38.25	38.25
+7	bits-subpb-rm	BICPSRB 1; SUBPB R5, 4(R3)	bits-bicpsr	1	32.12	32.12	28.25	28.25
+7	bits-subpd-mr	BICPSRB 1; SUBPD 4(R3), R0	bits-bicpsr	1	41.85	41.85	42.25	42.25
+7	bits-subpd-rm	BICPSRB 1; SUBPD R5, 4(R3)	bits-bicpsr	1	34.87	34.87	36.25	36.25
+7	strings-base	MOVD R5, R0; ADDR a, R1; ADDR b, R2	strings-empty	1	20.89	20.89	20.00	20.00
+7	strings-movsb	MOVD R5, R0; ADDR a, R1; ADDR b, R2; MOVSB	strings-base	6	11.12	1389.70	12.12	1383.12
+7	strings-movsb-u	MOVD R5, R0; ADDR a, R1; ADDR b, R2; MOVSB U	strings-base	6	11.69	2006.29	12.12	1981.12
+7	strings-movsb-w	MOVD R5, R0; ADDR a, R1; ADDR b, R2; MOVSB W	strings-base	6	11.69	2006.29	12.12	1981.12
+7	strings-cmpsb	MOVD R5, R0; ADDR a, R1; ADDR b, R2; CMPSB	strings-base	6	14.49	2810.43	15.12	2810.12
+7	strings-cmpsb-u	MOVD R5, R0; ADDR a, R1; ADDR b, R2; CMPSB U	strings-base	6	14.49	2810.99	15.12	2810.12
+7	strings-cmpsb-w	MOVD R5, R0; ADDR a, R1; ADDR b, R2; CMPSB W	strings-base	6	14.49	2810.99	15.12	2810.12
+7	strings-skpsb	MOVD R5, R0; ADDR a, R1; ADDR b, R2; SKPSB	strings-base	6	13.93	2042.22	14.12	2041.12
+7	strings-skpsb-u	MOVD R5, R0; ADDR a, R1; ADDR b, R2; SKPSB U	strings-base	6	13.37	2042.78	14.12	2041.12
+7	strings-skpsb-w	MOVD R5, R0; ADDR a, R1; ADDR b, R2; SKPSB W	strings-base	6	13.37	2042.78	14.12	2041.12
+7	strings-movsw	MOVD R5, R0; ADDR a, R1; ADDR b, R2; MOVSW	strings-base	4	60.15	714.26	60.12	711.12
+7	strings-movsw-u	MOVD R5, R0; ADDR a, R1; ADDR b, R2; MOVSW U	strings-base	4	91.43	1033.62	91.12	1021.12
+7	strings-movsw-w	MOVD R5, R0; ADDR a, R1; ADDR b, R2; MOVSW W	strings-base	4	91.43	1033.33	91.12	1021.12
+7	strings-cmpsw	MOVD R5, R0; ADDR a, R1; ADDR b, R2; CMPSW	strings-base	4	100.71	1433.96	101.12	1434.12
+7	strings-cmpsw-u	MOVD R5, R0; ADDR a, R1; ADDR b, R2; CMPSW U	strings-base	4	101.29	1434.83	101.12	1434.12
+7	strings-cmpsw-w	MOVD R5, R0; ADDR a, R1; ADDR b, R2; CMPSW W	strings-base	4	101.29	1434.83	101.12	1434.12
+7	strings-skpsw	MOVD R5, R0; ADDR a, R1; ADDR b, R2; SKPSW	strings-base	4	87.09	1049.26	88.12	1049.12
+7	strings-skpsw-u	MOVD R5, R0; ADDR a, R1; ADDR b, R2; SKPSW U	strings-base	4	88.25	1049.55	88.12	1049.12
+7	strings-skpsw-w	MOVD R5, R0; ADDR a, R1; ADDR b, R2; SKPSW W	strings-base	4	87.96	1049.84	88.12	1049.12
+7	strings-movsd	MOVD R5, R0; ADDR a, R1; ADDR b, R2; MOVSD	strings-base	3	67.92	509.04	68.12	503.12
+7	strings-movsd-u	MOVD R5, R0; ADDR a, R1; ADDR b, R2; MOVSD U	strings-base	3	97.34	640.18	99.12	669.12
+7	strings-movsd-w	MOVD R5, R0; ADDR a, R1; ADDR b, R2; MOVSD W	strings-base	3	97.49	640.10	99.12	669.12
+7	strings-cmpsd	MOVD R5, R0; ADDR a, R1; ADDR b, R2; CMPSD	strings-base	3	108.02	885.10	109.12	874.12
+7	strings-cmpsd-u	MOVD R5, R0; ADDR a, R1; ADDR b, R2; CMPSD U	strings-base	3	109.86	885.56	109.12	874.12
+7	strings-cmpsd-w	MOVD R5, R0; ADDR a, R1; ADDR b, R2; CMPSD W	strings-base	3	109.71	885.56	109.12	874.12
+7	strings-skpsd	MOVD R5, R0; ADDR a, R1; ADDR b, R2; SKPSD	strings-base	3	90.81	616.21	92.12	617.12
+7	strings-skpsd-u	MOVD R5, R0; ADDR a, R1; ADDR b, R2; SKPSD U	strings-base	3	92.50	617.29	92.12	617.12
+7	strings-skpsd-w	MOVD R5, R0; ADDR a, R1; ADDR b, R2; SKPSD W	strings-base	3	92.35	617.13	92.12	617.12
+7	strings-movsw-odd	MOVD R5, R0; ADDR a+1, R1; ADDR b+1, R2; MOVSW	strings-base	3	68.56	978.15	68.12	967.12
+7	strings-cmpsw-odd	MOVD R5, R0; ADDR a+1, R1; ADDR b+1, R2; CMPSW	strings-base	3	108.10	1713.37	109.12	1690.12
+7	strings-movsd-odd	MOVD R5, R0; ADDR a+1, R1; ADDR b+1, R2; MOVSD	strings-base	3	76.52	633.27	76.12	631.12
+7	strings-cmpsd-odd	MOVD R5, R0; ADDR a+1, R1; ADDR b+1, R2; CMPSD	strings-base	3	118.00	1019.15	117.12	1002.12
+7	strings-base-table	MOVD R5, R0; ADDR a, R1; ADDR b, R2; ADDR t, R3	strings-empty	1	29.17	29.17	28.00	28.00
+7	strings-movst	MOVD R5, R0; ADDR a, R1; ADDR b, R2; ADDR t, R3; MOVST	strings-base-table	6	11.81	2431.24	12.12	2431.12
+7	strings-movst-u	MOVD R5, R0; ADDR a, R1; ADDR b, R2; ADDR t, R3; MOVST U	strings-base-table	4	99.97	2432.36	100.12	2431.12
+7	strings-cmpst	MOVD R5, R0; ADDR a, R1; ADDR b, R2; ADDR t, R3; CMPST	strings-base-table	6	13.80	3295.46	15.12	3260.12
+7	strings-cmpst-u	MOVD R5, R0; ADDR a, R1; ADDR b, R2; ADDR t, R3; CMPST U	strings-base-table	4	111.49	3296.58	110.12	3260.12
+7	strings-skpst	MOVD R5, R0; ADDR a, R1; ADDR b, R2; ADDR t, R3; SKPST	strings-base-table	6	13.24	2507.33	14.12	2490.12
+7	strings-skpst-u	MOVD R5, R0; ADDR a, R1; ADDR b, R2; ADDR t, R3; SKPST U	strings-base-table	4	96.61	2510.13	96.12	2490.12
+7	float-set-m	MOVF F2, 4(R3)	float-femptys	1	49.07	49.07	49.12	49.12
+7	float-set-r	MOVF F2, F0	float-femptys	1	26.12	26.12	26.12	26.12
+7	float-addf-rr	MOVF F2, F0; ADDF F1, F0	float-set-r	1	57.21	57.21	57.00	57.00
+7	float-addf-rm	MOVF F2, 4(R3); ADDF F1, 4(R3)	float-set-m	1	101.38	101.38	96.00	96.00
+7	float-addf-mr	MOVF F2, F0; ADDF 4(R3), F0	float-set-r	1	74.75	74.75	74.00	74.00
+7	float-addf-mm	MOVF F2, 8(R3); ADDF 4(R3), 8(R3)	float-set-m	1	111.69	111.69	112.00	112.00
+7	float-subf-rr	MOVF F2, F0; SUBF F1, F0	float-set-r	1	69.15	69.15	68.00	68.00
+7	float-subf-rm	MOVF F2, 4(R3); SUBF F1, 4(R3)	float-set-m	1	112.38	112.38	107.00	107.00
+7	float-subf-mr	MOVF F2, F0; SUBF 4(R3), F0	float-set-r	1	85.53	85.53	85.00	85.00
+7	float-subf-mm	MOVF F2, 8(R3); SUBF 4(R3), 8(R3)	float-set-m	1	121.22	121.22	123.00	123.00
+7	float-mulf-rr	MOVF F2, F0; MULF F1, F0	float-set-r	1	53.05	53.05	53.00	53.00
+7	float-mulf-rm	MOVF F2, 4(R3); MULF F1, 4(R3)	float-set-m	1	96.32	96.32	92.00	92.00
+7	float-mulf-mr	MOVF F2, F0; MULF 4(R3), F0	float-set-r	1	69.91	69.91	70.00	70.00
+7	float-mulf-mm	MOVF F2, 8(R3); MULF 4(R3), 8(R3)	float-set-m	1	107.44	107.44	108.00	108.00
+7	float-divf-rr	MOVF F2, F0; DIVF F1, F0	float-set-r	1	80.97	80.97	81.00	81.00
+7	float-divf-rm	MOVF F2, 4(R3); DIVF F1, 4(R3)	float-set-m	1	125.61	125.61	120.00	120.00
+7	float-divf-mr	MOVF F2, F0; DIVF 4(R3), F0	float-set-r	1	98.76	98.76	98.00	98.00
+7	float-divf-mm	MOVF F2, 8(R3); DIVF 4(R3), 8(R3)	float-set-m	1	135.24	135.24	136.00	136.00
+7	float-addf-again	ADDF F1, 4(R3)	float-femptys	1	73.96	73.96	70.00	70.00
+7	float-mulf-again	MULF F1, 4(R3)	float-femptys	1	96.17	96.17	92.00	92.00
+7	float-negf-rr	NEGF F1, F0	float-femptys	1	28.32	28.32	28.12	28.12
+7	float-negf-mr	NEGF 4(R3), F0	float-femptys	1	46.04	46.04	45.12	45.12
+7	float-negf-rm	NEGF F1, 8(R3)	float-femptys	1	49.07	49.07	51.12	51.12
+7	float-negf-mm	NEGF 4(R3), 8(R3)	float-femptys	1	67.25	67.25	69.00	69.00
+7	float-absf-rr	ABSF F1, F0	float-femptys	1	28.31	28.31	28.12	28.12
+7	float-absf-mr	ABSF 4(R3), F0	float-femptys	1	46.11	46.11	45.12	45.12
+7	float-absf-rm	ABSF F1, 8(R3)	float-femptys	1	49.06	49.06	51.12	51.12
+7	float-absf-mm	ABSF 4(R3), 8(R3)	float-femptys	1	67.23	67.23	69.00	69.00
+7	float-movf-rr	MOVF F1, F0	float-femptys	1	26.12	26.12	26.12	26.12
+7	float-movf-mr	MOVF 4(R3), F0	float-femptys	1	43.66	43.66	43.12	43.12
+7	float-movf-rm	MOVF F1, 8(R3)	float-femptys	1	49.07	49.07	49.12	49.12
+7	float-movf-mm	MOVF 4(R3), 8(R3)	float-femptys	1	65.23	65.23	67.00	67.00
+7	float-movfl-rr	MOVFL F1, F0	float-femptys	1	29.99	29.99	30.12	30.12
+7	float-movfl-mr	MOVFL 4(R3), F0	float-femptys	1	47.43	47.43	47.12	47.12
+7	float-movfl-rm	MOVFL F1, 8(R3)	float-femptys	1	68.98	68.98	68.12	68.12
+7	float-movfl-mm	MOVFL 4(R3), 8(R3)	float-femptys	1	88.09	88.09	86.00	86.00
+7	float-roundfd-rr	ROUNDFD F1, R0	float-femptys	1	73.09	73.09	71.12	71.12
+7	float-roundfd-mr	ROUNDFD 4(R3), R0	float-femptys	1	90.68	90.68	88.12	88.12
+7	float-roundfd-rm	ROUNDFD F1, 8(R3)	float-femptys	1	79.71	79.71	77.12	77.12
+7	float-truncfd-rr	TRUNCFD F1, R0	float-femptys	1	67.16	67.16	67.12	67.12
+7	float-truncfd-mr	TRUNCFD 4(R3), R0	float-femptys	1	84.55	84.55	84.12	84.12
+7	float-truncfd-rm	TRUNCFD F1, 8(R3)	float-femptys	1	73.26	73.26	73.12	73.12
+7	float-floorfd-rr	FLOORFD F1, R0	float-femptys	1	67.19	67.19	67.12	67.12
+7	float-floorfd-mr	FLOORFD 4(R3), R0	float-femptys	1	84.55	84.55	84.12	84.12
+7	float-floorfd-rm	FLOORFD F1, 8(R3)	float-femptys	1	73.26	73.26	73.12	73.12
+7	float-roundfb-rr	ROUNDFB F1, R0	float-femptys	1	71.09	71.09	71.12	71.12
+7	float-roundfb-mr	ROUNDFB 4(R3), R0	float-femptys	1	88.69	88.69	88.12	88.12
+7	float-roundfb-rm	ROUNDFB F1, 8(R3)	float-femptys	1	73.26	73.26	73.12	73.12
+7	float-roundfw-rr	ROUNDFW F1, R0	float-femptys	1	71.07	71.07	71.12	71.12
+7	float-roundfw-mr	ROUNDFW 4(R3), R0	float-femptys	1	88.72	88.72	88.12	88.12
+7	float-roundfw-rm	ROUNDFW F1, 8(R3)	float-femptys	1	73.26	73.26	73.12	73.12
+7	float-lfsr-r	LFSR R5	float-femptys	1	34.13	34.13	34.12	34.12
+7	float-lfsr-m	LFSR 4(R3)	float-femptys	1	43.66	43.66	43.12	43.12
+7	float-sfsr-r	SFSR R0	float-femptys	1	33.47	33.47	33.12	33.12
+7	float-sfsr-m	SFSR 4(R3)	float-femptys	1	43.50	43.50	43.12	43.12
+7	float-movbf-rr	MOVBF R1, F0	float-femptys	1	70.05	70.05	70.12	70.12
+7	float-movbf-mr	MOVBF 4(R3), F0	float-femptys	1	75.22	75.22	75.12	75.12
+7	float-movbf-rm	MOVBF R1, 8(R3)	float-femptys	1	87.33	87.33	87.12	87.12
+7	float-movbl-rr	MOVBL R1, F0	float-femptys	1	70.05	70.05	70.12	70.12
+7	float-movbl-mr	MOVBL 4(R3), F0	float-femptys	1	75.24	75.24	75.12	75.12
+7	float-movbl-rm	MOVBL R1, 8(R3)	float-femptys	1	103.87	103.87	102.12	102.12
+7	float-movwf-rr	MOVWF R1, F0	float-femptys	1	70.05	70.05	70.12	70.12
+7	float-movwf-mr	MOVWF 4(R3), F0	float-femptys	1	75.24	75.24	75.12	75.12
+7	float-movwf-rm	MOVWF R1, 8(R3)	float-femptys	1	87.33	87.33	87.12	87.12
+7	float-movwl-rr	MOVWL R1, F0	float-femptys	1	70.05	70.05	70.12	70.12
+7	float-movwl-mr	MOVWL 4(R3), F0	float-femptys	1	75.24	75.24	75.12	75.12
+7	float-movwl-rm	MOVWL R1, 8(R3)	float-femptys	1	103.62	103.62	102.12	102.12
+7	float-movdf-rr	MOVDF R1, F0	float-femptys	1	72.13	72.13	72.12	72.12
+7	float-movdf-mr	MOVDF 4(R3), F0	float-femptys	1	81.65	81.65	81.12	81.12
+7	float-movdf-rm	MOVDF R1, 8(R3)	float-femptys	1	89.01	89.01	89.12	89.12
+7	float-movdl-rr	MOVDL R1, F0	float-femptys	1	72.13	72.13	72.12	72.12
+7	float-movdl-mr	MOVDL 4(R3), F0	float-femptys	1	81.68	81.68	81.12	81.12
+7	float-movdl-rm	MOVDL R1, 8(R3)	float-femptys	1	104.51	104.51	104.12	104.12
+7	float-setl-m	MOVL F2, 16(R3)	float-femptyl	1	63.68	63.68	64.12	64.12
+7	float-addl-rm	MOVL F2, 16(R3); ADDL F4, 16(R3)	float-setl-m	1	129.58	129.58	125.00	125.00
+7	float-subl-rm	MOVL F2, 16(R3); SUBL F4, 16(R3)	float-setl-m	1	140.69	140.69	136.00	136.00
+7	float-mull-rm	MOVL F2, 16(R3); MULL F4, 16(R3)	float-setl-m	1	139.94	139.94	135.00	135.00
+7	float-divl-rm	MOVL F2, 16(R3); DIVL F4, 16(R3)	float-setl-m	1	187.60	187.60	178.00	178.00
+7	float-negl-rr	NEGL F4, F0	float-femptyl	1	28.29	28.29	28.12	28.12
+7	float-negl-mr	NEGL 8(R3), F0	float-femptyl	1	59.87	59.87	59.12	59.12
+7	float-negl-rm	NEGL F4, 16(R3)	float-femptyl	1	63.73	63.73	66.12	66.12
+7	float-absl-rr	ABSL F4, F0	float-femptyl	1	28.29	28.29	28.12	28.12
+7	float-absl-mr	ABSL 8(R3), F0	float-femptyl	1	59.49	59.49	59.12	59.12
+7	float-absl-rm	ABSL F4, 16(R3)	float-femptyl	1	63.69	63.69	66.12	66.12
+7	float-movl-rr	MOVL F4, F0	float-femptyl	1	26.11	26.11	26.12	26.12
+7	float-movl-mr	MOVL 8(R3), F0	float-femptyl	1	58.85	58.85	57.12	57.12
+7	float-movl-rm	MOVL F4, 16(R3)	float-femptyl	1	63.87	63.87	64.12	64.12
+7	float-movlf-rr	MOVLF F4, F0	float-femptyl	1	33.13	33.13	33.12	33.12
+7	float-movlf-mr	MOVLF 8(R3), F0	float-femptyl	1	65.23	65.23	64.12	64.12
+7	float-movlf-rm	MOVLF F4, 16(R3)	float-femptyl	1	58.18	58.18	56.12	56.12
+7	float-roundld-rr	ROUNDLD F4, R0	float-femptyl	1	73.09	73.09	71.12	71.12
+7	float-roundld-mr	ROUNDLD 8(R3), R0	float-femptyl	1	105.12	105.12	102.12	102.12
+7	float-roundld-rm	ROUNDLD F4, 16(R3)	float-femptyl	1	79.71	79.71	77.12	77.12
+7	divide-divf	MOVF F2, F0; DIVF F1, F0	divide-set	97	78.89	86.99	79.00	87.00
+7	divide-divl	MOVL F2, F0; DIVL F4, F0	divide-setl	32	108.17	116.02	108.00	116.00

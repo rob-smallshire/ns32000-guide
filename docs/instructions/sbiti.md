@@ -39,10 +39,10 @@ The base is H'1001, and bit 76 is bit 4 of the ninth byte after it.
 
 Use the [shared model](../timing/cost-model.md), with these clocks for the operation {evidence}`modelled`:
 
-| Base | Clocks |
-|---|---|
-| Register | 7 |
-| Memory | 19, and count one byte read and written |
+```{model-clocks}
+bit.set | Bit in a register
+bit.memory + bit.memory.set | Bit in memory: count one byte read and written
+```
 
 ## Uses and pitfalls
 

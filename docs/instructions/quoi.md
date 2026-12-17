@@ -37,6 +37,7 @@ negative and not exact {src}`ISR 3-4`. [Dividing integers](../guide/integer-divi
 3 quod | QUOD R1, R0 | Double word, registers
 3 mi-quod-a | QUOD 4(R3), R0 | Divisor in memory, even address
 3 mi-quod-o | QUOD 5(R3), R0 | Divisor in memory, odd address
+7 multiply-quod-rm | QUOD R1, 4(R3) | Dividend in memory, even address
 ```
 
 ### Cost model
@@ -46,9 +47,9 @@ In the [shared model](../timing/cost-model.md), the operation takes 16 clocks fo
 
 | +, + | -, + | +, - | -, - |
 |---|---|---|---|
-| 61 | 61 | 62 | 58 |
+| 59 | 58 | 59 | 55 |
 
-Add 1 if the divisor is in memory. We haven't timed a dividend in memory.
+Add 1 if the divisor is in memory. If the dividend is in memory, take off 7 instead.
 
 National's range is 4 to 6 clocks too low for this chip, at every length {evidence}`measured`.
 

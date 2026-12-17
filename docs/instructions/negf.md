@@ -18,9 +18,12 @@
 ## Timing
 
 ```{timings}
-2 negf | NEGF F1, F0 | Registers | 24
-- | NEGL F4, F0 | Registers, double precision | 24
-- | NEGF 4(R3), F0 | Source in memory
+2 negf | NEGF F1, F0 | Registers
+7 float-negl-rr | NEGL F4, F0 | Registers, double precision
+7 float-negf-mr | NEGF 4(R3), F0 | Source in memory
+7 float-negl-mr | NEGL 8(R3), F0 | The same, double precision
+7 float-negf-rm | NEGF F1, 8(R3) | Destination in memory
+7 float-negl-rm | NEGL F4, 16(R3) | The same, double precision
 ```
 
 ### Cost model

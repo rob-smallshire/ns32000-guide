@@ -33,17 +33,23 @@ Turn off maskable interrupts.
 ## Timing
 
 ```{timings}
-3 base-bcd | BICPSRB 1; MOVD R2, R0 | Immediate, with a move after it | 35
-- | BICPSRW H'800 | Immediate | 44
+7 system-bicpsrb-i | BICPSRB 1 | Byte, immediate | 32
+7 system-bicpsrb-r | BICPSRB R5 | Byte, register | 30
+7 system-bicpsrw-i | BICPSRW 1 | Word, immediate | 44
+7 system-bicpsrw-r | BICPSRW R5 | Word, register | 42
 ```
 
 National's figures take the instruction after it to be one word long.
 
 ### Cost model
 
-Use 22 clocks for the operation of `BICPSRB` in the [shared model](../timing/cost-model.md), and add a
-[refill](../timing/cost-model.md#branches), as for a branch {evidence}`modelled`. National says that the word form takes 12 clocks more, which we haven't
-checked.
+Use the [shared model](../timing/cost-model.md), with these clocks for the operation, and add a [refill](../timing/cost-model.md#branches), as for a branch {evidence}`modelled`:
+
+```{model-clocks}
+BICPSRi.immediate | Immediate
+BICPSRi.register | Register
+BICPSRi.2 | A word, as well
+```
 
 **It is surprisingly slow.** The processor throws away the instructions that it has fetched, because changing {flag}`U` might change what they are.
 
@@ -52,7 +58,7 @@ checked.
 - **To clear C cheaply, add something that can't carry.** `ADDQD 0, R0` clears {flag}`C` and {flag}`F`, and changes nothing else, in 4 clocks {evidence}`inferred`.
 - **Turning off interrupts** with `BICPSRW H'800` protects a sequence that mustn't be interrupted. Follow it with `BISPSRW H'800`.
 - **It looks like `BICi`, but the mask comes alone.** Compare {insn}`BICi`.
-- **There is no double word form** in National's manual. A Rev. K accepts `BICPSRD 0` without complaint {evidence}`measured`, but don't rely on it.
+- **There is no double word form** in National's manual. A Rev. K accepts one without complaint, and uses the low 16 bits {evidence}`measured`, but don't rely on it.
 
 ## See also
 

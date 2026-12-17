@@ -40,12 +40,19 @@ The length of a string that ends in a zero byte, as C's `strlen` gives:
 
 ## Timing
 
-It takes 54 + 31*n* clocks to look at *n* bytes, not counting the setting up of registers {evidence}`measured`. National gives 51 + 30*n* {src}`ISR B-10`. The `U` option makes no
-difference. A count of zero takes 11.
+To look at *n* elements at even addresses, not counting the setting up of registers {evidence}`measured`:
+
+| | Clocks | National |
+|---|---|---|
+| `SKPSB` or `SKPSW` | 56 + 31*n* | 51 + 30*n* |
+| `SKPSD` | 56 + 35*n* | 51 + 34*n* |
+| *n* = 0 | 11 to 14 | 51 |
+
+National's are from {src}`ISR B-10`. `U` and `W` add only a clock or two to the whole.
 
 ### Cost model
 
-Use the measured figures as the whole time. For *n* = 0 use 16 clocks.
+Use the measured figures as the whole time. For *n* = 0 use 14 clocks.
 
 ## Uses and pitfalls
 

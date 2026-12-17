@@ -33,11 +33,15 @@ A compiler can translate an expression straight into such instructions, though t
 
 ```{timings}
 3 m-tos | MOVD R1, TOS; MOVD TOS, R0 | A push and a pop together | 26
+7 modes-pushd | MOVD R1, TOS | A push alone
+7 modes-popd | MOVD TOS, R0 | A pop alone
+7 modes-pushd-odd | MOVD R1, TOS | A push, if SP is odd
+7 modes-tos-rmw | ADDD R1, TOS | Changed in place
 3 m-pair | MOVD R1, R2; MOVD R2, R0 | Through a register instead | 6
 ```
 
-In the [cost model](../timing/cost-model.md#operands), the address takes 4 clocks for a pop and 2 for a push, besides moving the
-data.
+In the [cost model](../timing/cost-model.md#operands), the address takes 5 clocks for a pop and 4 for a push, besides moving the
+data. The pair in the table is quicker than its parts: a push and then a pop straight after it save 4 clocks.
 
 ## Uses and pitfalls
 
@@ -47,7 +51,8 @@ data.
 - **Under a [scaled index](scaled-index.md), `TOS` neither pushes nor pops.** Only its address is used.
 - **For several registers,** `SAVE` and `RESTORE` take fewer bytes than separate pushes.
 - **The NS32016 Rev. N shifts wrongly** with `TOS` as the destination of `LSHW`, `LSHD`, `ASHW` or `ASHD`. National advises
-  `0(SP)` instead {src}`UI85 pdf 3`. The Rev. K we tested got it right {evidence}`measured`.
+  `0(SP)` instead {src}`UI85 pdf 3`. The Rev. K we tested got it right
+  in 2,000 tries of each form {evidence}`measured`.
 
 ## See also
 

@@ -29,13 +29,15 @@ Use the user stack. In a trap handler, this is how to reach the caller's stack.
 ## Timing
 
 ```{timings}
-- | BISPSRB 1 | Immediate | 32
-- | BISPSRW H'800 | Immediate | 44
+7 system-bispsrb-i | BISPSRB 1 | Byte, immediate | 32
+7 system-bispsrb-r | BISPSRB R5 | Byte, register | 30
+7 system-bispsrw-i | BISPSRW 1 | Word, immediate | 44
+7 system-bispsrw-r | BISPSRW R5 | Word, register | 42
 ```
 
 ### Cost model
 
-We haven't timed it, but National's figures are the same as for {insn}`BICPSRi`, so use that page's {evidence}`inferred`.
+It takes exactly as long as {insn}`BICPSRi` {evidence}`measured`, so use [its cost model](bicpsri.md#cost-model).
 
 ## Uses and pitfalls
 

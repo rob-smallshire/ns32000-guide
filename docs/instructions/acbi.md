@@ -37,26 +37,28 @@ loop:   ADDD    R1, R2
 ```{timings}
 3 acb-t | ACBD 1, R1, *+3 | Taken | 27
 3 acb-n | ACBD 1, R1, *+3 | Not taken | 18
+7 loops-acbd-m-taken | ACBD 1, 4(R3), *+4 | Counter in memory, taken | 44 or 47
+7 loops-acbd-m-not-taken | ACBD 1, 4(R3), *+4 | Counter in memory, not taken | 35
+7 loops-acbb-m-taken | ACBB 1, 4(R3), *+4 | Byte in memory, taken | 36 or 39
 ```
 
-**It is much quicker than National says**, at least when counting in a register.
+**With a counter in a register, it is much quicker than National says.** All lengths then take the same time.
 
 ### Cost model
 
-Use the [shared model](../timing/cost-model.md), with these clocks for the operation {evidence}`modelled`:
+Use these as the whole execution, with decoding included {evidence}`modelled`:
 
-| | Clocks |
+|  | Clocks |
 |---|---|
-| Taken | 11, then add the refill |
-| Not taken | 9 |
+| Taken | 13, then add the [refill](../timing/cost-model.md#branches) |
+| Not taken | 11 |
 
-We have timed only `ACBD`, and only in a register.
+For a counter in memory, add [its address and its transfers](../timing/cost-model.md#operands), both to read and to write it. A counter in memory
+comes out up to 4 clocks too low.
 
 ## What we learnt by measuring
 
-`ACBD` in a register takes 5 to 7 clocks less than National's table gives {src}`ISR B-5`, whether it branches or not. When it doesn't, the table allows 18 clocks
-for a counter in a register, and 16 plus the operand's own costs for one in memory. Perhaps a chip later than the one National timed has a quicker form for registers, but we can't
-tell {evidence}`inferred`.
+`ACBD` in a register takes 5 to 7 clocks less than National's table gives {src}`ISR B-5`, whether it branches or not. In memory, it is right for a branch, and 6 too many otherwise.
 
 So `ACBD` beats `ADDQD`, `CMPQD` and `BNE`, its equivalent, on every count: 3 bytes instead of 6, and about 20 clocks instead of 27.
 

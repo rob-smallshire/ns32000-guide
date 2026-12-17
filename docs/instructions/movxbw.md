@@ -23,15 +23,23 @@ For unsigned bytes, use `MOVZBW`.
 
 ## Timing
 
-We haven't timed `MOVXBW`. National gives it the same clocks as `MOVXiD` with the same transfers {src}`ISR B-8`:
-
 ```{timings}
-- | MOVXBW R1, R0 | Registers
-- | MOVXBW 4(R3), R0 | Byte from memory
-- | MOVXBW R1, 4(R3) | To a word in memory, even address
+7 simple-movxbw-rr | MOVXBW R1, R0 | Registers
+7 simple-movxbw-mr | MOVXBW 4(R3), R0 | Byte from memory
+7 simple-movxbw-rm | MOVXBW R1, 4(R3) | To a word in memory, even address
 ```
 
-So in the [shared model](../timing/cost-model.md), assume 8 clocks for the operation, as for `MOVXiD` {evidence}`inferred`.
+From memory or between registers, it takes exactly as long as {insn}`MOVXiD`.
+
+### Cost model
+
+Use the [shared model](../timing/cost-model.md), with these clocks for the operation {evidence}`modelled`:
+
+```{model-clocks}
+MOVXiD.register | Register to register
+MOVXiD | Memory to register
+MOVXiD.memory + register_to_memory | Register to memory
+```
 
 ## Uses and pitfalls
 

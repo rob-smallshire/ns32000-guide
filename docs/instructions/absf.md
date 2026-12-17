@@ -27,9 +27,12 @@ Test whether two numbers are within a small distance of each other:
 ## Timing
 
 ```{timings}
-2 absf | ABSF F1, F0 | Registers | 24
-- | ABSL F4, F0 | Registers, double precision | 24
-- | ABSF 4(R3), F0 | Source in memory
+2 absf | ABSF F1, F0 | Registers
+7 float-absl-rr | ABSL F4, F0 | Registers, double precision
+7 float-absf-mr | ABSF 4(R3), F0 | Source in memory
+7 float-absl-mr | ABSL 8(R3), F0 | The same, double precision
+7 float-absf-rm | ABSF F1, 8(R3) | Destination in memory
+7 float-absl-rm | ABSL F4, 16(R3) | The same, double precision
 ```
 
 ### Cost model

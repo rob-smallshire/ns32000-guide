@@ -27,10 +27,11 @@ See [A lock](../guide/bits.md#a-lock) for the whole sequence.
 ## Timing
 
 ```{timings}
+7 bits-sbitid-r | SBITID R1, R0 | Bit in a register
 3 sbitib-m | SBITIB R1, 0(R3) | Bit in memory
 ```
 
-It takes the same time as `SBITB`, on a board that has no use for the signal. See [its cost model](sbiti.md#cost-model).
+It takes the same time as `SBITi`, on a board that has no use for the signal. See [its cost model](sbiti.md#cost-model).
 
 ## Uses and pitfalls
 

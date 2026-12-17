@@ -6,7 +6,7 @@ How exact should it be? That depends on what the programs need.
 |---|---|---|
 | A fixed time for each instruction | Large: 4 clocks or 90? | Little |
 | National's formulas {src}`ISR B-1` | 10 to 50% too quick, as they leave out fetching | Some |
-| The [cost model](../timing/cost-model.md) | 2 to 3% | Some |
+| The [cost model](../timing/cost-model.md) | 1 to 2% | Some |
 | The [full model](../timing/full-model.md) | Less than 1% | More |
 
 Few programs for these machines depend on exact times. Most exchange messages with a host, or use interrupts. But games and demonstrations may, and so do disc systems that copy bytes without checking.
@@ -47,11 +47,11 @@ chip.run(Step(name="ADDi", address=0x1000, basic=2, size=4, operands=(
 print(chip.time)
 ```
 
-It prints 22: this first `ADDD 1(R0), R1` had to wait for its own bytes. In a long run, each takes 17.
+It prints 23: this first `ADDD 1(R0), R1` had to wait for its own bytes. In a long run, each takes 17.
 
 Make one `Step` after executing each instruction, when its addresses and values are known. `events.py` explains the fields.
 
-In another language, rewrite it. The model is about 500 lines, and its constants are in one table. Then compare with `timing-oracle.tsv`: see [Test data](test-data.md#testing-times).
+In another language, rewrite it. The model is about 750 lines, and its constants are in one table. Then compare with `timing-oracle.tsv`: see [Test data](test-data.md#testing-times).
 
 ## Keep the board apart
 
@@ -59,7 +59,7 @@ Wait states and {term}`refresh` belong to the machine, and not to the processor.
 
 ## Interrupts and devices
 
-We haven't timed traps, interrupts or {insn}`SVC`. National's figures are on the pages of {insn}`SVC`, {insn}`RETT` and {insn}`RETI`.
+A trap and its return cost about 150 clocks: see [How long a trap takes](../architecture/traps.md#how-long-a-trap-takes). We haven't timed interrupts. National's figures are on the page of {insn}`RETI`.
 
 ## See also
 

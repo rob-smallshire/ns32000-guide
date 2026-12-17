@@ -24,10 +24,20 @@ Copy a double word. Both registers hold addresses.
 ## Timing
 
 ```{timings}
-- | MOVUSB 9(SB), 5(SP) | Memory, to an instruction of one word | 59
+7 system-movusb | MOVUSB 0(R3), 4(R3) | Byte | 59
+7 system-movusw | MOVUSW 0(R3), 4(R3) | Word, even addresses | 59
+7 system-movusd | MOVUSD 0(R3), 4(R3) | Double word, even addresses | 67
 ```
 
-We haven't timed it. It doesn't need an MMU, so we could.
+We timed it without an MMU. National's 59 is for memory to an instruction of one word. It takes 49 clocks more than {insn}`MOVi` does.
+
+### Cost model
+
+Use the [shared model](../timing/cost-model.md), with this for the operation {evidence}`modelled`:
+
+```{model-clocks}
+MOVSUi | Any length
+```
 
 ## Uses and pitfalls
 

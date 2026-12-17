@@ -18,8 +18,10 @@ byte and returns, and the instruction runs.
 ## Timing
 
 ```{timings}
-- | BPT | To the first instruction of the handler | 73
+7 traps-bpt | BPT | With a short handler, and its return | –
 ```
+
+This is the time from the instruction to the one after it, with a handler of `ADDQD 1, 0(SP)`, which takes 28 clocks, and `RETT 0`. [How long a trap takes](../architecture/traps.md#how-long-a-trap-takes) compares them all. National gives 73 clocks to reach the handler's first instruction.
 
 ## Uses and pitfalls
 

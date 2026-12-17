@@ -24,20 +24,22 @@ Two bytes, however many registers are named.
 ## Timing
 
 ```{timings}
-3 save-0 | SAVE []; RESTORE [] | No registers | 25
-3 save-1 | SAVE [R0]; RESTORE [R0] | One | 48
-3 save-2 | SAVE [R0, R1]; RESTORE [R0, R1] | Two | 71
-3 save-4 | SAVE [R0, R1, R2, R3]; RESTORE [R0, R1, R2, R3] | Four | 117
-3 save-7 | SAVE [R0, R1, R2, R3, R4, R5, R6]; RESTORE [R0, R1, R2, R3, R4, R5, R6] | Seven | 186
-3 m-tos | MOVD R1, TOS; MOVD TOS, R0 | One register with moves instead | 26
+7 frames-save-0 | SAVE [] | No registers | –
+7 frames-save-1 | SAVE [R0] | One | –
+7 frames-save-2 | SAVE [R0, R1] | Two | –
+7 frames-save-3 | SAVE [R0, R1, R2, R3] | Four | –
+3 save-1 | SAVE [R0]; RESTORE [R0] | One, and back again | 48
+3 save-7 | SAVE [R0, R1, R2, R3, R4, R5, R6]; RESTORE [R0, R1, R2, R3, R4, R5, R6] | Seven, and back again | 186
 ```
 
-**For up to four registers, moves are quicker.** A push and pop with `MOVD` take 33 clocks a register. `SAVE` and `RESTORE` take about 40, and
-then 24 a register, so they win from five registers up. They are always shorter.
+**The first register costs about 6 clocks more than each one after it.**
+
+**For one or two registers, moves are quicker.** Pushing one with `MOVD` takes 20 clocks and popping it 17. `SAVE` and `RESTORE` together take about 35 clocks, and then 24 for each register, so they win from
+three registers up {evidence}`measured`. They are always shorter.
 
 ### Cost model
 
-The execution takes 39 + 8*n* clocks with *n* registers {evidence}`modelled`. The bus always has less to do. This takes the stack to be even.
+The execution takes 13 clocks with an empty list, and 21 + 10*n* with *n* registers {evidence}`modelled`. The bus always has less to do. This takes the stack to be even.
 
 ## Uses and pitfalls
 

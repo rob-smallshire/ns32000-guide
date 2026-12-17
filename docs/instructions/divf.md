@@ -55,7 +55,11 @@ Between two numbers from 1 to 2, the dividend's fraction is the smaller when the
 
 ### The correction
 
-Of two divisions that look alike, one may take 6 clocks more. It depends on how the FPU divides. On an NS32081 Rev. D, that is almost certainly **radix-2 SRT division** {evidence}`inferred`, a method published in the late 1950s and named after Sweeney, Robertson and Tocher.
+Of two divisions that look alike, one may take 6 clocks more. It depends on how the FPU divides.
+
+**The NS32081 Rev. D behaves exactly as a radix-2 SRT divider would, in every division we timed** {evidence}`measured`. We chose the design from 183 divisions, and it then predicted the other 46 correctly. No other kind of divider that we simulated comes close. So we conclude that it very probably is one {evidence}`inferred`. We can see only its timing, not its circuit, and we've found nothing by National that says.
+
+SRT division is named after Sweeney, Robertson and Tocher, who each devised it in the late 1950s. It works like this:
 
 - **It finds one bit of the quotient at each step.** A step doubles the remainder, then subtracts the divisor, adds it, or does neither.
 - **It chooses by a rough estimate.** The remainder is kept as two numbers, a sum and a carry, so that no step waits for a carry to travel along the whole word. Only their top bits are added, to decide what to do.
@@ -90,7 +94,9 @@ def corrected(dividend, divisor, steps):
 
 The dividend mustn't be zero. `corrected(1.5, 1.875, 26)` is `False`, and `corrected(1.5, 1.9375, 26)` is `True`, as we measured.
 
-**How sure are we?** We timed 229 different divisions between registers, 178 in single precision and 51 in double. The method is right about all of them {evidence}`measured`. Non-restoring division, the simpler method that always adds or subtracts, is right about 177. `DIVL` takes 29 more steps than `DIVF`, and 29 more clocks. But we know this only from the timings. We have found nothing by National that says how the chip divides, and another revision may differ.
+**How the others did.** The 229 divisions were between registers, 178 in single precision and 51 in double. Non-restoring division, the simpler method that always adds or subtracts, is right about 177 of them. The best of many radix-4 SRT dividers, which find two bits at a time, is right about 173. Always saying "no" is right about 134. `DIVL` also takes 29 more clocks than `DIVF`, and its results have 29 more bits, which suggests one bit a clock.
+
+Another revision may differ. National certainly knew the method later: it applied for a patent on a radix-4 SRT divider, with a priority date in 1989 {src}`EP0431417`. The patent doesn't mention the NS32081.
 
 ## Uses and pitfalls
 

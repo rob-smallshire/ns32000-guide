@@ -275,15 +275,15 @@
   "accuracy": {
     "loops": 2837,
     "rule": {
-      "mean": 1.5,
+      "mean": 1.4,
       "median": 0.5,
-      "within_5": 93,
+      "within_5": 94,
       "worst": 17
     },
     "full": {
-      "mean": 0.7,
+      "mean": 0.6,
       "median": 0.2,
-      "within_5": 97,
+      "within_5": 99,
       "worst": 12
     }
   }

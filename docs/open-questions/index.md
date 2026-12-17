@@ -16,7 +16,6 @@ In December 2026 two more test programs ran on the Acorn second processor, and a
 ## Times that surprise us
 
 - **`ADDF` to memory** takes 5 to 7 clocks more than we expect. So do the other operations that read and write a number in memory.
-- **`DIVF` and `DIVL`** sometimes take 6 clocks more. We know roughly when, but our rule is wrong one time in five. See [its page](../instructions/divf.md#the-correction).
 - **A short loop over an array** takes 46 clocks an element, when our [best model](../timing/full-model.md) says 51. That is with the loop at an even address. At an odd one the model is right.
 
 ## Instructions that we haven't timed

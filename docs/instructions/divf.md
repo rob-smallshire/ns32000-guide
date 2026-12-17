@@ -45,7 +45,7 @@ Start from the time between registers {evidence}`modelled`:
 |---|---|---|
 | Between registers | 79 | 108 |
 | The dividend's fraction is smaller than the divisor's | + 2 | + 2 |
-| The chip has to correct the quotient | + 6 | + 6 |
+| The chip has to [correct the quotient](#the-correction) | + 6 | + 6 |
 | The dividend is zero | 32 in all | not measured |
 
 For operands in memory, see [speed](../floating-point/speed.md#operands-in-memory). The CPU waits for the whole of that time. It doesn't run other instructions while the FPU divides
@@ -55,22 +55,42 @@ Between two numbers from 1 to 2, the dividend's fraction is the smaller when the
 
 ### The correction
 
-Of two divisions that look alike, one may take 6 clocks more. It depends on the bits of the quotient beyond those that are kept. To predict it {evidence}`modelled`:
+Of two divisions that look alike, one may take 6 clocks more. It depends on how the FPU divides. On an NS32081 Rev. D, that is almost certainly **radix-2 SRT division** {evidence}`inferred`, a method published in the late 1950s and named after Sweeney, Robertson and Tocher.
 
-1. Divide the dividend's fraction by the divisor's, both taken from 1 to 2, to many more places than the result has.
-2. Multiply by 2²⁵ for `DIVF`, or 2⁵⁴ for `DIVL`.
-3. Look at the part after the point. If it is more than about 0.4, add 6.
+- **It finds one bit of the quotient at each step.** A step doubles the remainder, then subtracts the divisor, adds it, or does neither.
+- **It chooses by a rough estimate.** The remainder is kept as two numbers, a sum and a carry, so that no step waits for a carry to travel along the whole word. Only their top bits are added, to decide what to do.
+- **It can go too far.** If the remainder is negative at the end, the quotient is one too high, and has to be corrected. That is when the division takes 6 clocks more.
 
-| The part after the point | Corrected? {evidence}`measured` |
-|---|---|
-| 0, when the division is exact | Never |
-| Below 0.13 | Never |
-| Between | Sometimes |
-| Above 0.76 | Always |
+This predicts it {evidence}`modelled`:
 
-So the rule is wrong for about one division in five, and then about 6 clocks out. The bounds come from 97 tries of `DIVF`. The 32 of `DIVL` fit within them.
+```python
+import math
 
-It looks as if the FPU works out several bits at a time from an estimate. If the last step takes too much, it has to add some back {evidence}`inferred`.
+FRACTION = 55                       # bits kept after the point
+
+def corrected(dividend, divisor, steps):
+    """Whether a division takes 6 clocks more. Use 26 steps for DIVF, and 55 for DIVL."""
+    def fraction(value):            # from 1 to 2, as a whole number
+        return int(math.frexp(abs(value))[0] * 2 ** (FRACTION + 1))
+
+    total, carry, d = fraction(dividend) // 2, 0, fraction(divisor)
+    for _ in range(steps):
+        total, carry = 2 * total, 2 * carry
+        estimate = (total >> FRACTION) + (carry >> FRACTION)
+        if estimate >= 0:
+            change, one = ~d, 1     # subtract the divisor
+        elif estimate < -1:
+            change, one = d, 0      # add it
+        else:
+            change, one = 0, 0
+        total, carry = (total ^ carry ^ change,
+                        (total & carry | total & change | carry & change) << 1 | one)
+    return total + carry < 0
+```
+
+The dividend mustn't be zero. `corrected(1.5, 1.875, 26)` is `False`, and `corrected(1.5, 1.9375, 26)` is `True`, as we measured.
+
+**How sure are we?** We timed 229 different divisions between registers, 178 in single precision and 51 in double. The method is right about all of them {evidence}`measured`. Non-restoring division, the simpler method that always adds or subtracts, is right about 177. `DIVL` takes 29 more steps than `DIVF`, and 29 more clocks. But we know this only from the timings. We have found nothing by National that says how the chip divides, and another revision may differ.
 
 ## Uses and pitfalls
 

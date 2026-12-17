@@ -150,7 +150,7 @@ slave.store + slave.store.more | Storing a double-precision result
 slave.store | Storing a single-precision result
 ```
 
-The operations depend on the numbers. [Floating-point speed](../floating-point/speed.md) explains how.
+The operations depend on the numbers. [Floating-point speed](../floating-point/speed.md) explains how. {insn}`DIVf` depends on every bit, so the model follows its [divider](../instructions/divf.md#the-correction) step by step.
 
 ## Refresh
 
@@ -162,11 +162,10 @@ board](boards.md) says what to change for another.
 ```{cost-accuracy}
 ```
 
-These are the same measurements that it was fitted to. When we left some out, and fitted the rest, the average error on those left out was 0.7% in one trial and 0.9% in another.
+These are the same measurements that it was fitted to. When we left some out, and fitted the rest, the average error on those left out was 0.7% in one trial and 0.9% in another. That was before we found the exact rule for {insn}`DIVf`.
 
 Some things it doesn't explain:
 
-- Exactly which values make {insn}`DIVf` take a step of 6 clocks. The model's rule is wrong one time in five
 - 5 to 7 extra clocks for {insn}`ADDf` to memory
 - 4 clocks that a [loop over an array](cost-model.md#examples) saves at an even address
 - Anything that we didn't measure. It refuses those
@@ -175,7 +174,7 @@ Some things it doesn't explain:
 
 The manuals say that the processor overlaps its work. One instruction is decoded while the last is executed {src}`PRM 1-11`, and a result is written to memory while the next instruction begins {src}`ISR B-1`. This model has no such stages, only a queue. Does it matter?
 
-We tried adding them, and fitted each version to the same loops. The errors are averages, before rounding the clocks to whole numbers:
+We tried adding them, and fitted each version to the same loops. The errors are averages, before rounding the clocks to whole numbers, and before the exact rule for {insn}`DIVf`:
 
 | Version | Error |
 |---|---|

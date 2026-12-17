@@ -51,7 +51,7 @@ probe	case	body	baseline	rows	measured_min	measured_max	model_min	model_max
 2	base-l	MOVL F2, F0	empty	1	26.11	26.11	26.12	26.12
 2	addl	MOVL F2, F0; ADDL F4, F0	base-l	15	31.00	67.05	31.00	67.00
 2	mull	MOVL F2, F0; MULL F4, F0	base-l	11	67.03	67.07	67.00	67.00
-2	divl	MOVL F2, F0; DIVL F4, F0	base-l	11	110.17	115.91	108.00	116.00
+2	divl	MOVL F2, F0; DIVL F4, F0	base-l	11	110.17	115.91	110.00	116.00
 3	loss-muld	MULD R1, R0	empty	1	86.19	86.19	86.25	86.25
 3	loss-mulf	MULF F1, F0	empty-f	1	53.15	53.15	53.12	53.12
 3	loss-fetch	MOVD R1, R2; MOVD R1, R2; MOVD R1, R2; MOVD R1, R2; MOVD R1, R2; MOVD R1, R2; MOVD R1, R2; MOVD R1, R2; MOVD R1, R2; MOVD R1, R2; MOVD R1, R2; MOVD R1, R2; MOVD R1, R2; MOVD R1, R2; MOVD R1, R2; MOVD R1, R2; MOVD R1, R2; MOVD R1, R2; MOVD R1, R2; MOVD R1, R2; MOVD R1, R2; MOVD R1, R2	empty	1	91.90	91.90	88.00	88.00
@@ -981,7 +981,7 @@ probe	case	body	baseline	rows	measured_min	measured_max	model_min	model_max
 7	float-addl-rm	MOVL F2, 16(R3); ADDL F4, 16(R3)	float-setl-m	1	129.58	129.58	125.00	125.00
 7	float-subl-rm	MOVL F2, 16(R3); SUBL F4, 16(R3)	float-setl-m	1	140.69	140.69	136.00	136.00
 7	float-mull-rm	MOVL F2, 16(R3); MULL F4, 16(R3)	float-setl-m	1	139.94	139.94	135.00	135.00
-7	float-divl-rm	MOVL F2, 16(R3); DIVL F4, 16(R3)	float-setl-m	1	187.60	187.60	178.00	178.00
+7	float-divl-rm	MOVL F2, 16(R3); DIVL F4, 16(R3)	float-setl-m	1	187.60	187.60	184.00	184.00
 7	float-negl-rr	NEGL F4, F0	float-femptyl	1	28.29	28.29	28.12	28.12
 7	float-negl-mr	NEGL 8(R3), F0	float-femptyl	1	59.87	59.87	59.12	59.12
 7	float-negl-rm	NEGL F4, 16(R3)	float-femptyl	1	63.73	63.73	66.12	66.12

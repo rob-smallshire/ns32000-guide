@@ -13,6 +13,22 @@ Some accounts go further, and say that it *began* as a true single-chip VAX, unt
 
 It was also meant for compilers. Its first architects thought in Pascal, which explains [modules](../architecture/modules.md), {insn}`CHECKi` and {insn}`INDEXi`. Then the world chose C {src}`CHM08 18`.
 
+(the-first-plan)=
+## The first plan
+
+An overview written in Israel in November 1979 describes a family that isn't quite the one that was sold {src}`NS16K79 pdf 6`:
+
+| | NS16008 | NS16016 | NS16032 |
+|---|---|---|---|
+| Data bus | 8 bits | 16 | 16 |
+| Registers | Eight of 16 bits | Eight of 16 bits | Eight of 32 bits |
+| Memory | 64 KB | 64 KB, or 16 MB with the MMU | 16 MB |
+| Runs 8080 programs | Yes | Yes | No |
+
+Only the last became a product. But the rest of the plan survived: the FPU, the MMU, and the idea that software can stand in for a missing slave, by catching [the trap](../architecture/traps.md).
+
+**The 8080 nearly came back.** A specification of September 1980 adds it to the NS16032, to make an NS168032. An instruction called `TO80` would switch to 8080 code, with its registers in the low bytes of the general ones {src}`NS16K80 pdf 4-9`. It was never made {src}`CPUNS32K`.
+
 ## Five chips at once
 
 Most companies were struggling with one 32-bit processor. National set out to make a processor, an FPU, an MMU, an interrupt controller and a clock, all together, that would run Unix {src}`CHM08 21`:
@@ -40,7 +56,7 @@ There were also simpler machines on the way. National's own compiler writers cou
 
 From about 1987 National sold the design as [embedded processors](../chips/embedded-processors.md), for printers and fax machines.
 
-A last processor, called Swordfish, could start more than one instruction at a time. It came too late to compete, and the family ended in the 1990s {src}`WIKIPEDIA`.
+A last processor, called Swordfish, was announced in February 1991. It was a 64-bit RISC with more than a million transistors, and could start two instructions at a time. National claimed 100 MIPS {src}`SWORDFISH91 pdf 1, 2`. It didn't run the family's programs as they stood: they had to be translated. It came too late to compete, and the family ended in the 1990s {src}`WIKIPEDIA`.
 
 Its people did well. The panel counts among them the leaders of Intel's Pentium and of its MMX instructions, and the founders of several companies {src}`CHM08 2, 26`.
 

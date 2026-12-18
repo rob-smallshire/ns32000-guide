@@ -12,8 +12,8 @@ This is what an NS32016 Rev. K and an NS32081 Rev. D did {evidence}`measured` {s
 | Shift a byte by 8 to 31, or a word by 16 to 31 | Everything is shifted out. A rotation goes round again |
 | The most negative number ÷ −1 | `QUO` and `DIV` leave it as it was. `REM` and `MOD` give 0. No trap, and no flag changes |
 | Division by zero | Traps, and changes no register, memory or flag |
-| {insn}`DEIi` when the quotient doesn't fit | No trap. Usually the low half of the quotient, and the right remainder |
-| … if the high half is all ones | `DEIW` and `DEID` gave a quotient of all ones and a remainder larger than the divisor. `DEIB` was right |
+| {insn}`DEIi` when the quotient is one bit too long | No trap. The low half of the quotient, and the right remainder |
+| … more than one bit too long | `DEIW` and `DEID` gave a quotient of all ones and a remainder larger than the divisor. This is [a fault](../instructions/deii.md#a-quotient-that-doesnt-fit), mended in later revisions |
 | {insn}`MEIi` and {insn}`DEIi` with an odd register | The pair of R*n* is R(*n* XOR 1), so `DEIW R2, R1` uses R1 and R0. It is the same at every length |
 | {insn}`MEIi` and {insn}`DEIi` to `TOS` | SP doesn't move |
 | {insn}`FFSi` when the only 1 bits are below the start | Nothing found: F is set, and the offset becomes 0 |

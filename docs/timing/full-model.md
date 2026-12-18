@@ -164,7 +164,21 @@ board](boards.md) says what to change for another.
 
 These are the same measurements that it was fitted to. When we left some out, and fitted the rest, the average error on those left out was 0.7% in one trial and 0.9% in another. That was before we found the exact rule for {insn}`DIVf`.
 
-Some things it doesn't explain:
+(on-someone-elses-chip)=
+### On someone else's chip
+
+In 1985 National timed a loop of 30 instructions between registers, 256 times round, on an NS32016 at 10 MHz without wait states. It did so with and without an MMU, and published the loop {src}`AN464 2-4`. The model has never been fitted to those times. In microseconds:
+
+| Length | National, without an MMU | Model | National, with one | Model |
+|---|---|---|---|---|
+| Byte | 12,668 | 12,845 | 12,750 | 12,897 |
+| Word | 13,350 | 13,669 | 13,432 | 13,721 |
+| Double word | 14,992 | 15,309 | 15,075 | 15,362 |
+
+So it is 1 to 2% too high each time {evidence}`modelled`. That is worse than on our own chip, and always in the same direction. The revision of National's chip isn't stated, and may be the reason.
+
+### What it doesn't explain
+
 
 - 5 to 7 extra clocks for {insn}`ADDf` to memory
 - 4 clocks that a [loop over an array](cost-model.md#examples) saves at an even address

@@ -37,6 +37,8 @@ Divide the double in F2 and F3 by a local variable.
 7 float-divl-rm | DIVL F4, 16(R3) | The same, double precision
 ```
 
+National's figures are the worst case {src}`DB88 pdf 832`, and no division between registers took longer.
+
 ### Cost model
 
 Start from the time between registers {evidence}`modelled`:

@@ -8,7 +8,6 @@ In December 2026 two more test programs ran on the Acorn second processor, and a
 
 | Question | Where it matters |
 |---|---|
-| When does {insn}`DEIi` get the remainder wrong, if the quotient doesn't fit? | [Dividing integers](../guide/integer-division.md) |
 | What does {insn}`FFSi` do from a start of 32 or more? Two tries gave no clear rule | {insn}`FFSi` |
 | What do {insn}`BISPSRi` and {insn}`BICPSRi` of a double word do in *user* mode? | {insn}`BISPSRi` |
 | What else does a constant as the destination do, besides changing SP? Two of our tests crashed | [Immediate mode](../addressing-modes/immediate.md) |
@@ -17,6 +16,8 @@ In December 2026 two more test programs ran on the Acorn second processor, and a
 
 - **`ADDF` to memory** takes 5 to 7 clocks more than we expect. So do the other operations that read and write a number in memory.
 - **A short loop over an array** takes 46 clocks an element, when our [best model](../timing/full-model.md) says 51. That is with the loop at an even address. At an odd one the model is right.
+
+- **A loop that National published** takes 1 to 2% less than [the model](../timing/full-model.md#on-someone-elses-chip) says, at every length.
 
 ## Instructions that we haven't timed
 
@@ -45,7 +46,7 @@ In December 2026 two more test programs ran on the Acorn second processor, and a
 
 - The manuals of National's later **GNX** assembler and compilers
 - The **monitor manual** for National's development boards
-- Sheets like [National's of August 1985](../chips/errata.md) for any other revision
+- Sheets like [National's](../chips/errata.md) for any NS32016 before Rev. M
 - National's **benchmark report** of August 1983
 - Any account of **format 15**'s unexplained bit. See [Custom slaves](../encoding/custom-slaves.md)
 - Manuals for **Panos**

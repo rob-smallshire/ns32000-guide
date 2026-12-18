@@ -31,8 +31,10 @@ twice as long {evidence}`inferred`.
 An NS32016 with twice the bus, and otherwise the same inside. National says that it typically uses less than half of its bus {src}`ARCH84 11`.
 Its speed should therefore be nearer to National's published times, which leave fetching out {evidence}`inferred`.
 
+National ran the same programs on both, at 10 MHz without wait states. The NS32016 took 8 to 32% longer {src}`AN464 1-2`. That is far from twice as long, because most of the time goes on other things than the bus.
+
 National's 1986 databook also describes an **NS32132,** to be used in pairs that share a bus {src}`DB86 pdf 149`. Its datasheet is marked "Preliminary", which National used once
-it had tested early silicon {src}`DB86 1-11`. The 1988 databook no longer describes it, and whether it was ever sold is doubtful {src}`CPUNS32K`.
+it had tested early silicon {src}`DB86 1-11`. The 1984 databook planned that and two more: an **NS32232,** with better microcode, and an **NS32C432** {src}`DB84 pdf 11`. We've found no sign of either since. The 1988 databook no longer describes it, and whether it was ever sold is doubtful {src}`CPUNS32K`.
 
 ## NS32332
 

@@ -36,6 +36,15 @@ Boards often have different wait states for RAM, ROM and devices. Use the figure
 
 An [NS32082](../memory-management/index.md) adds one clock to every bus cycle, as it translates the address {src}`ISR B-2`. Count it as one more wait state. Looking in the page tables takes longer, but it is rare.
 
+National timed seven benchmarks with and without one, at 10 MHz without wait states {src}`AN464 1-2`:
+
+| | NS32016 | NS32032 |
+|---|---|---|
+| Time added by the MMU | 6 to 19% | 5 to 14% |
+| … to a loop that uses only registers | 0.6% | 0.4% |
+
+The first row is what to expect of a real program. The second shows that fetching can hide the extra clock, if instructions are long.
+
 ## Refresh
 
 Dynamic RAM must be refreshed. How that slows the processor depends on the board's circuit:
@@ -59,7 +68,7 @@ It matters most to straight, simple code, which keeps the bus busy. A long multi
 | NS32032 | 32 bits | Half as many for aligned double words. Fetching takes 1 clock a byte |
 | NS32332 and later | 32 bits | The execution times are different too. The figures here don't apply |
 
-The first three have the same execution unit, so the operations should take the same time {evidence}`inferred`.
+The first three have the same execution unit, so the operations should take the same time. National says so of the NS32016 and NS32032, and its benchmarks took 8 to 32% longer on the NS32016 {src}`AN464 2`.
 
 ## Measuring your own board
 

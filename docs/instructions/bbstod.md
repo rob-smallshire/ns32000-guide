@@ -59,6 +59,7 @@ We have no chip to time.
 - **To copy whole words,** without a shift or masks, {insn}`MOVSi` is faster.
 - **Compare first.** Put `CMPB R2, 0` immediately before it, to set {flag}`L` for a shift that isn't zero {src}`CG16PRS 2-21`.
 - **An interrupt can come in the middle.** The instruction keeps its state in the registers, in the J and K bits of the PSR, and on the stack. An interrupt routine that uses these instructions itself must first clear those bits, with `BICPSRB H'18`.
+- **On an NS32CG16 Rev. B** it goes wrong with a shift, more than two words in a line, and a clock above 7.5 MHz. Halve the clock around it, by adding `M` to your options for {insn}`SETCFG`, and then taking it away {src}`BUGS89 pdf 27`.
 - **A rectangle one word wide** uses the first mask only.
 
 ## See also

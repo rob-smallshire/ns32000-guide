@@ -96,6 +96,7 @@ searches {evidence}`inferred`.
 - **Good for** picking the next free slot or the next waiting task from a bit map.
 - **Number your bits to suit.** Put whatever you need to find fastest at the low end: bit 0 is found in 38
   clocks and bit 31 in 131.
+- **Don't put a [scaled index](../addressing-modes/scaled-index.md) on a register here.** With `R2[R3:B]` as the base, `FFSi` may go wrong on most revisions of the chip. Write `0(R2)[R3:B]` {src}`BUGS89 pdf 13, 20`.
 - **There is no need to test for zero first.** `FFSi` reports it in F, and quickly.
 
 ## See also

@@ -38,6 +38,7 @@ haven't timed it, as our hardware has an NS32081.
 
 - **The sum is always in register 0.** Keep F0 free.
 - **On an NS32081 it traps,** through {trap}`FPU` or {trap}`UND`. Use {insn}`MOVf`, {insn}`MULf` and {insn}`ADDf`.
+- **Some chips round it wrongly.** See [NS32381 faults](../chips/errata.md#ns32381).
 - **The NS32580 has {insn}`MACf` instead,** which adds to register 1.
 
 ## See also

@@ -102,4 +102,4 @@ The most negative number ÷ -1
 
 A quotient too long for `DEIi`
 : This happens when the high half of the dividend isn't less than the divisor. Again, only later processors can report it.
-  A Rev. K usually keeps the low half of the quotient and gives the right remainder, but not always {evidence}`measured`. See {insn}`DEIi`.
+  An early chip may then get the remainder wrong as well {evidence}`measured`. See {insn}`DEIi`.

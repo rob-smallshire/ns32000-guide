@@ -15,8 +15,7 @@ The destination is twice the operation length. The remainder replaces its low ha
 (high) and R0 (low) by R2. The remainder goes in R0 and the quotient in R1.
 
 **The quotient must fit in half the destination.** It does if the high half starts out less than the divisor. If it
-doesn't, the NS32016 gives no sign, and National doesn't say what the result is. A Rev. K usually leaves the right remainder, and the low half of the quotient. But when
-the high half was all ones, `DEIW` and `DEID` got both wrong {evidence}`measured`. So check first, with `CMPi` on the high half.
+doesn't, the NS32016 gives no sign. So check first, with `CMPi` on the high half. If you don't, see [what happens](#a-quotient-that-doesnt-fit).
 
 ## Examples
 
@@ -70,6 +69,20 @@ DEIi.memory | Both
 ```
 
 **The dividend moves in halves,** so count two transfers to read it and two to write it, each of the length in the mnemonic.
+
+(a-quotient-that-doesnt-fit)=
+## A quotient that doesn't fit
+
+It should be cut to its low half, and the remainder should still be right {src}`BUGS89 pdf 9`. But early chips have a fault. If the quotient is too long by more than one bit, both may be wrong. National lists that for Revs. M and N of the NS32016, Rev. F1 of the NS32032, and Revs. C and D of the NS32008. It no longer lists it for the NS32016 Rev. R {src}`BUGS89 pdf 5-6, 9, 13, 15, 31`.
+
+Our Rev. K has it too. We divided by 16 {evidence}`measured`:
+
+| | Too long by | Quotient | Remainder |
+|---|---|---|---|
+| `DEIB`, `DEIW` and `DEID` | 1 bit | Right, but cut short | Right |
+| `DEIB` | 4 bits | Right, but cut short | Right |
+| `DEIW` | 12 bits | All ones, and wrong | 49, and wrong |
+| `DEID` | 28 bits | All ones, and wrong | 49, and wrong |
 
 ## Uses and pitfalls
 

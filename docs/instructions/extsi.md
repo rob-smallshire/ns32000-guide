@@ -51,6 +51,7 @@ register, or a loop extracts the same field many times, `EXTi` is quicker.
 ## Uses and pitfalls
 
 - **For the fields of a record,** whose places never change, this is the natural choice.
+- **Don't put a [scaled index](../addressing-modes/scaled-index.md) on a register here.** With `R2[R3:B]` as the base, `EXTSi` may go wrong on most revisions of the chip. Write `0(R2)[R3:B]` {src}`BUGS89 pdf 13, 20`.
 - **Bits above 7 of a register** are out of reach. Use `EXTi`.
 - **The result is unsigned,** as with `EXTi`.
 

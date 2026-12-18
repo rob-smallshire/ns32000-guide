@@ -35,6 +35,7 @@ On an NS32381, National gives 61 clocks for `POLYF` and 68 for `POLYL`, once the
 
 - **On an NS32081, use a multiplication and an addition** for each step.
 - **The variable comes first, and then the coefficient.**
+- **Multiplying by zero can stop the machine,** on an NS32381 Rev. C. It and other revisions have [more faults](../chips/errata.md#ns32381) {src}`BUGS89 pdf 83`. Unless you know that your chip is free of them, use {insn}`MULf` and {insn}`ADDf`.
 
 ## See also
 

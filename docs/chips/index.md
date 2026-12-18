@@ -24,6 +24,9 @@ and boards have the old names {src}`DB16 iv`:
 | NS16082 | NS32082 | memory management |
 | NS16201 | NS32201 | clock |
 | NS16202 | NS32202 | interrupts |
+| NS16203 | NS32203 | DMA |
+
+The change took effect on 8 May 1984 {src}`DB84 pdf 9, 11`. The NS32032 kept its name.
 
 **In the new numbers,** the last two or three digits give the job. `0xx` is the first generation, `3xx` the second and `5xx` the third:
 

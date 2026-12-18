@@ -25,6 +25,7 @@ On an NS32381, National gives 49 clocks, once the FPU has its operands {src}`323
 ## Uses and pitfalls
 
 - **Use it when the power is worked out as the program runs.** It is the last step of an exponential function.
+- **Test for zero first.** On an NS32381 Rev. B or B2, scaling zero by a power between −1 and 1 stops the machine {src}`BUGS89 pdf 78, 80`.
 - **On an NS32081,** build the power of two by adding to the exponent of 1.0, and multiply by that. See [floating-point programs](../guide/floating-point.md).
 
 ## See also

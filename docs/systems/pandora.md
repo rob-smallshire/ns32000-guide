@@ -46,7 +46,7 @@ A program ends with `OS_EXIT`. It can't return, because nobody called it.
 | 32 | `OS_SVR` | Goes into supervisor mode | | |
 | 40 | `OS_SETVDT` | Provides trap handlers | R1 address | |
 | 52 | `OS_VERSION` | Version of Pandora | | R1 |
-| 54 | `OS_CONFIG` | Links: bit 0 FPU, bit 1 MMU | | R1 |
+| 54 | `OS_CONFIG` | Meant to report the [links](acorn-32016.md#configuration): bit 0 FPU, bit 1 MMU. Version 2.00 always gives 1 {src}`PANDORA F0090E` | | R1 |
 
 {src}`PANOSTRM Pandora Appendix A`
 

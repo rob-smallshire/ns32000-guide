@@ -12,7 +12,7 @@ In December 2026 two more test programs ran on the Acorn second processor, and a
 |---|---|
 | What does {insn}`FFSi` do from a start of 32 or more? Two tries gave no clear rule | {insn}`FFSi` |
 | What do {insn}`BISPSRi` and {insn}`BICPSRi` of a double word do in *user* mode? | {insn}`BISPSRi` |
-| What else does a constant as the destination do, besides changing SP? Two of our tests crashed | [Immediate mode](../addressing-modes/immediate.md) |
+| What does a constant as the destination do? Two of our tests crashed, and it may change SP | [Immediate mode](../addressing-modes/immediate.md) |
 
 ## Times that surprise us
 

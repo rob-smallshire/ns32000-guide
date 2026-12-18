@@ -11,9 +11,11 @@ It can be used only for an operand that the instruction reads. As a destination,
 
 :::{admonition} A constant as the destination can crash the machine
 :class: warning
-An assembler won't let you write `MOVD R0, 5`, but faulty code could contain it. On an NS32016 Rev. K, it **writes to the stack pointer**. One
-such `MOVD` left its value in SP {evidence}`measured`, cut to 24 bits. Two others, `ADDD` and `MOVQD`, stopped the machine, probably because the next push went
-to a wrong address {evidence}`inferred`. Nothing traps.
+An assembler won't let you write `MOVD R0, 5`, but faulty code could contain it. On an NS32016 Rev. K, `ADDD` and `MOVQD` to a constant stopped the machine {evidence}`measured`.
+`MOVB`, `MOVW` and `MOVD` did no visible harm, and didn't trap.
+
+We suspect that the value goes to the stack pointer, but haven't confirmed it. A later test found SP holding the number that the `MOVD` had written, cut to 24 bits. However, the test program
+restores SP after every test, so we can't say how it got there.
 :::
 
 ## Encoding

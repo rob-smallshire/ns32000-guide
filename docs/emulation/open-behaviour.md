@@ -44,7 +44,7 @@ This is what an NS32016 Rev. K and an NS32081 Rev. D did {evidence}`measured` {s
 
 | Case | What happened |
 |---|---|
-| A constant as the destination | **Writes to SP**, cut to 24 bits. Two tests crashed. See [immediate](../addressing-modes/immediate.md) |
+| A constant as the destination | Two of five tests crashed, and none trapped. It may write to SP, but that isn't confirmed. See [immediate](../addressing-modes/immediate.md) |
 | `ADDR` of a constant | Gives the address of the byte after the instruction |
 | {insn}`JUMP` and {insn}`JSR` to a register | Jump to the address in it |
 | A constant with a scaled index | Read as 0 |

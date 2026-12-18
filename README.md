@@ -29,7 +29,7 @@ Each push to `master` runs the tests, then builds and publishes the site (`.gith
 | `sources.bib` | Every source, with our notes on it | Hand |
 | `instructions.tsv` | Encodings, copied from ns32k-research | `tools/refresh.sh` |
 | `examples.json` | The bytes of every example, from panasm | `tools/refresh.sh` |
-| `timings.tsv` | Measured and modelled times, from ns32k-probe | `tools/refresh.sh` |
+| `timings.tsv` | Measured and modelled times, from [ns32k-probe](https://github.com/rob-smallshire/ns32k-probe) | `tools/refresh.sh` |
 | `national.tsv` | National's own timing table, from which its estimates are worked out | Hand |
 | `sweeps.tsv` | Single measurements, for plotting | `tools/refresh.sh` |
 | `cost-model.json` | The model's internal clocks, and how accurate the cost model is | `tools/refresh.sh` |

@@ -2,6 +2,8 @@
 
 What we don't know yet, and what would settle it. If you can help, please do.
 
+**If you have an Acorn 32016 second processor,** you can run the same tests as we did. [ns32k-probe](https://github.com/rob-smallshire/ns32k-probe#running-a-probe) has the programs, and says how. Results from any chips but ours would be new.
+
 In December 2026 two more test programs ran on the Acorn second processor, and answered most of the questions that used to be here. The answers are in [What the manuals leave open](../emulation/open-behaviour.md).
 
 ## Behaviour

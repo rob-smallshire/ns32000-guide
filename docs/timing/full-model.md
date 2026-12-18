@@ -204,7 +204,7 @@ So the chip may well be built as they say, but a program can hardly tell {eviden
 
 ## Getting it
 
-It is written in Python, without other libraries, in our `ns32k-probe` project. It takes a description of each instruction as it is executed, so an emulator can drive it. [Emulation](../emulation/timing.md) explains.
+It is written in Python, without other libraries, in our [ns32k-probe](https://github.com/rob-smallshire/ns32k-probe) project. It takes a description of each instruction as it is executed, so an emulator can drive it. [Emulation](../emulation/timing.md) explains.
 
 ## See also
 

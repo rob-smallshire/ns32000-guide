@@ -23,3 +23,5 @@ The table gives the difference between that loop and a second one, its *baseline
 **Small differences don't mean much.** Refresh can add from nothing to 4%, and it depends on how a loop falls in step with it. An error of one clock in a short instruction is quite possible.
 
 **A single instruction in a real program can differ,** because of what comes before and after. See the [cost model](cost-model.md).
+
+**You can check all this.** [ns32k-probe](https://github.com/rob-smallshire/ns32k-probe) has the programs, the files that came back from the hardware, and the steps to run it all again on your own machine.

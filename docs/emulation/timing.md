@@ -33,7 +33,7 @@ Add the larger, and the refill after a branch. This needs no state between instr
 
 ## Using the full model
 
-`ns32k-probe` has it as a Python package, `ns32k_probe.timing`, without other dependencies. An emulator in Python can use it directly:
+[ns32k-probe](https://github.com/rob-smallshire/ns32k-probe) has it as a Python package, `ns32k_probe.timing`, without other dependencies. An emulator in Python can use it directly:
 
 ```python
 from ns32k_probe.timing.bus import Board

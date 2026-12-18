@@ -17,7 +17,7 @@ Sources: {src}`32CG16DS pdf 1` {src}`32CG160DS pdf 1` {src}`32FX16DS pdf 10` {sr
 
 **CFG means something else here.** The C and M bits slow the clock to save power {src}`32CG16DS pdf 8`. A program for an NS32016 with an MMU that sets M would slow the chip down.
 
-**The NS32CG160 has one more bit,** DE, for quicker interrupts. {insn}`SETCFG` sets it.
+**The NS32CG160 has one more bit,** DE, for quicker interrupts. {insn}`SETCFG` sets it, according to National. [Someone who has built a board](../instructions/setcfg.md#does-the-ns32cg160-have-it) says otherwise.
 
 **The signal-processing modules aren't part of the instruction set.** They are worked by writing to memory. The later ones have a command language of their own, which this guide doesn't cover.
 
@@ -35,6 +35,7 @@ Sources: {src}`32GX32DS pdf 1` {src}`32GX320DS pdf 1`.
 - {insn}`SETCFG` with `M` is wrong on all of them.
 - National's assemblers and panasm need to be told which chip is meant: see [panasm](../software/panasm.md).
 - We haven't measured any of these.
+- They can still be built with. John Coffman's board of 2020 has an NS32CG160 with an NS32181 and 1 MB of static RAM {src}`COFFMAN`.
 
 ## See also
 

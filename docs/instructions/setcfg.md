@@ -47,6 +47,11 @@ Nothing is attached. Every coprocessor instruction will trap.
 On the embedded NS32CG16 and its relatives, `C` and `M` choose the clock speed: neither for full speed, `[M]` for a half, `[C]` for a quarter and `[C, M]`
 for an eighth {src}`CG16PRS 2-10`. The NS32CG160 adds `DE`, for direct-exception mode.
 
+(does-the-ns32cg160-have-it)=
+### Does the NS32CG160 have it?
+
+The sources disagree. National says that its start-up code must use `SETCFG`, and doesn't list CFG among the registers of {insn}`LPRi` {src}`32CG160DS pdf 50, 86`. The builder of a working board says that `SETCFG` isn't supported, and that `LPRD CFG` takes its place {src}`COFFMAN`. We have no NS32CG160 to try. If you have one, try both before you rely on either.
+
 ## See also
 
 {insn}`LPRi`, {insn}`LMR`, {insn}`RETI`, [Registers](../architecture/registers.md#configuration), [Implied operands](../encoding/implied-operands.md), [Embedded processors](../chips/embedded-processors.md)

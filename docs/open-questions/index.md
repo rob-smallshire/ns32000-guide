@@ -38,6 +38,7 @@ In December 2026 two more test programs ran on the Acorn second processor, and a
 ## Where documents disagree
 
 - **Breakpoints in the NS32082.** Hunter's manual and National's 1986 databook exchange the meaning of two bits. See [Debugging](../memory-management/debugging.md).
+- **The NS32CG160.** National says that it has {insn}`SETCFG`, and the builder of a board says not. See [its page](../instructions/setcfg.md#does-the-ns32cg160-have-it).
 - **{insn}`SBITPS`.** National's example sets five bits and shows six.
 - **`FFSi`.** National's times allow for the worst case, and ours depend on where the 1 is: see [its page](../instructions/ffsi.md).
 - **Displacements.** National first limited the longest to 24 bits, then allowed 30. See [Displacements](../encoding/displacements.md).

@@ -28,6 +28,8 @@ and boards have the old names {src}`DB16 iv`:
 
 The change took effect on 8 May 1984 {src}`DB84 pdf 9, 11`. The NS32032 kept its name.
 
+Texas Instruments' versions begin with TI instead of NS, as in TI32016. It sold them as direct replacements {src}`TI85 pdf 282, 302`.
+
 **In the new numbers,** the last two or three digits give the job. `0xx` is the first generation, `3xx` the second and `5xx` the third:
 
 - **08, 16** and **32**: processors, from the width of their bus

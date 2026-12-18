@@ -37,7 +37,7 @@ Most companies were struggling with one 32-bit processor. National set out to ma
 - The first chips were drawn by hand on plastic film {src}`CHM08 20`.
 - Design was in Tel Aviv and marketing in Santa Clara, ten hours apart.
 
-It took many attempts. They used up the letters of the alphabet for revisions, and went on to another {src}`CHM08 4`. See [Revisions and errata](../chips/errata.md) for what that meant to users.
+It took many attempts. National could design a chip, but like its rivals it hadn't learned how to prove that a whole computer would work with it {src}`ALPERT`. They used up the letters of the alphabet for revisions, and went on to another {src}`CHM08 4`. See [Revisions and errata](../chips/errata.md) for what that meant to users.
 
 Customers kept asking for the 10 MHz version that had been promised {src}`CHM08 8`. The team learned. Their last processor for general use, the NS32532, ran Unix on its first silicon {src}`CHM08 10`.
 
@@ -56,9 +56,18 @@ There were also simpler machines on the way. National's own compiler writers cou
 
 From about 1987 National sold the design as [embedded processors](../chips/embedded-processors.md), for printers and fax machines.
 
-A last processor, called Swordfish, was announced in February 1991. It was a 64-bit RISC with more than a million transistors, and could start two instructions at a time. National claimed 100 MIPS {src}`SWORDFISH91 pdf 1, 2`. It didn't run the family's programs as they stood: they had to be translated. It came too late to compete, and the family ended in the 1990s {src}`WIKIPEDIA`.
+(swordfish)=
+### Swordfish
 
-Its people did well. The panel counts among them the leaders of Intel's Pentium and of its MMX instructions, and the founders of several companies {src}`CHM08 2, 26`.
+The last processor was announced in February 1991. It was a 64-bit RISC with more than a million transistors, and could start two instructions at a time. National claimed 100 MIPS {src}`SWORDFISH91 pdf 1, 2`.
+
+**It began as an NS32000.** The plan was to put the most useful instructions in hardware, and to emulate the others from a ROM on the chip {src}`ALPERT`. Then it was given instructions of its own, to which the old ones would be translated on their way into the cache {src}`SMOTHERMAN02`. The specification of 1990 describes only the new ones: four or eight bytes long, with three operands and 32 registers {src}`SWORD90 pdf 17, 26-30`. By the time of the announcement, programs had to be translated beforehand.
+
+It came too late to compete, and the family ended in the 1990s {src}`WIKIPEDIA`. But its design lived on in CompactRISC, National's line of small embedded processors {src}`SMOTHERMAN02`.
+
+### The people
+
+The family's designers did well. The panel counts among them the leaders of Intel's Pentium and of its MMX instructions, and the founders of several companies {src}`CHM08 2, 26`. Donald Alpert, Swordfish's chief architect, left in January 1989 to be the first engineer on what became the Pentium {src}`ALPERT`.
 
 ## See also
 

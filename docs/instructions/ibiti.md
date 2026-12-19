@@ -41,10 +41,10 @@ Use the [shared model](../timing/cost-model.md), with these clocks for the opera
 
 ```{model-clocks}
 bit.invert | Bit in a register
-bit.memory + bit.memory.set | Bit in memory: count one byte read and written
+bit.memory + bit.memory.invert | Bit in memory: count one byte read and written
 ```
 
-In memory, that is 2 clocks too few: inverting a bit takes about 2 more than setting it {evidence}`measured`.
+Inverting a bit takes about 2 clocks more than setting it, in a register or in memory {evidence}`measured`.
 
 ## Uses and pitfalls
 

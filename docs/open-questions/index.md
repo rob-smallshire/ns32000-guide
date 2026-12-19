@@ -12,7 +12,7 @@ In December 2026 two more test programs ran on the Acorn second processor, and a
 |---|---|
 | What does {insn}`FFSi` do from a start of 32 or more? Two tries gave no clear rule | {insn}`FFSi` |
 | What do {insn}`BISPSRi` and {insn}`BICPSRi` of a double word do in *user* mode? | {insn}`BISPSRi` |
-| What does a constant as the destination do? Two of our tests crashed, and it may change SP | [Immediate mode](../addressing-modes/immediate.md) |
+| Does a constant as the destination always write to the last memory address used for an operand? That explains our tests, but we haven't tried it directly | [Immediate mode](../addressing-modes/immediate.md) |
 
 ## Times that surprise us
 

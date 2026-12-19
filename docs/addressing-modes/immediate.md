@@ -12,10 +12,11 @@ It can be used only for an operand that the instruction reads. As a destination,
 :::{admonition} A constant as the destination can crash the machine
 :class: warning
 An assembler won't let you write `MOVD R0, 5`, but faulty code could contain it. On an NS32016 Rev. K, `ADDD` and `MOVQD` to a constant stopped the machine {evidence}`measured`.
-`MOVB`, `MOVW` and `MOVD` did no visible harm, and didn't trap.
+None of the five instructions that we tried caused a trap, and the constant itself didn't change.
 
-We suspect that the value goes to the stack pointer, but haven't confirmed it. A later test found SP holding the number that the `MOVD` had written, cut to 24 bits. However, the test program
-restores SP after every test, so we can't say how it got there.
+The result seems to go to **the last memory address that the processor used for an operand**, so the instruction can damage
+data that it never mentions {evidence}`inferred`. In our tests that was a saved copy of SP, which explains both crashes.
+An emulator that follows this rule gives the same results as the chip in all 377 tests of that program, but we haven't tested the rule directly.
 :::
 
 ## Encoding

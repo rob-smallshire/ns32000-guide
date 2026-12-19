@@ -39,6 +39,10 @@ Use the [shared model](../timing/cost-model.md), with this for the operation {ev
 MOVSUi | Any length
 ```
 
+## What we learnt by measuring
+
+**In user mode it traps {trap}`ILL`,** as National says. We tried `MOVUSD` on an NS32016 Rev. K {evidence}`measured` {src}`PROBE`. Its partner [doesn't always](movsui.md#what-we-learnt-by-measuring).
+
 ## Uses and pitfalls
 
 - **Both operands are addresses.** A register operand means the memory that it points to, so `MOVUSD R1, R2` is the same as the second example.

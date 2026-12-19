@@ -4,7 +4,7 @@ What we don't know yet, and what would settle it. If you can help, please do.
 
 **If you have an Acorn 32016 second processor,** you can run the same tests as we did. [ns32k-probe](https://github.com/rob-smallshire/ns32k-probe#running-a-probe) has the programs, and says how. Results from any chips but ours would be new.
 
-In December 2026 two more test programs ran on the Acorn second processor, and answered most of the questions that used to be here. The answers are in [What the manuals leave open](../emulation/open-behaviour.md).
+In December 2026 more test programs ran on the Acorn second processor, and answered most of the questions that used to be here. The answers are in [What the manuals leave open](../emulation/open-behaviour.md).
 
 ## Behaviour
 
@@ -12,6 +12,9 @@ In December 2026 two more test programs ran on the Acorn second processor, and a
 |---|---|
 | What does {insn}`FFSi` do from a start of 32 or more? Two tries gave no clear rule | {insn}`FFSi` |
 | What do {insn}`BISPSRi` and {insn}`BICPSRi` of a double word do in *user* mode? | {insn}`BISPSRi` |
+| Which of {insn}`MOVSUi` and {insn}`MOVUSi`, at which lengths, trap in user mode? `MOVSUB` didn't, and `MOVUSD` did | {insn}`MOVSUi` |
+| When does {insn}`TRUNCfi` fail to report an inexact result? It did for −0.75, rounding to nearest | {insn}`TRUNCfi` |
+| Do later revisions also leave the wrong upper bits after {insn}`CHECKi`? | {insn}`CHECKi` |
 | Does a constant as the destination always write to the last memory address used for an operand? That explains our tests, but we haven't tried it directly | [Immediate mode](../addressing-modes/immediate.md) |
 
 ## Times that surprise us

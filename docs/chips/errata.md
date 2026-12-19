@@ -43,6 +43,11 @@ It is older than any that National's sheets cover, so we can only try:
 | Shifts in `TOS` | Not seen. The same, with {insn}`ASHi` and {insn}`LSHi` of a double word {evidence}`measured` {src}`PROBE` |
 | The others | Not tried |
 
+It also does two things that National's manual says it shouldn't, and that no sheet mentions {evidence}`measured` {src}`PROBE`:
+
+- {insn}`CHECKi` of a byte or word may leave [the wrong upper bits](../instructions/checki.md#what-we-learnt-by-measuring), if the lower bound is negative.
+- `MOVSUB` [doesn't trap in user mode](../instructions/movsui.md#what-we-learnt-by-measuring).
+
 Rev. K also limits {insn}`MOVMi` and {insn}`CMPMi` in a way of its own: see [What the manuals leave open](../emulation/open-behaviour.md).
 
 ## NS32032, NS32CG16 and NS32532
@@ -63,6 +68,9 @@ Rev. K also limits {insn}`MOVMi` and {insn}`CMPMi` in a way of its own: see [Wha
 | A result that is both too small and inexact may be wrong, if UEN is 0 and IEN is 1 | Yes | Yes | Yes | | Not tried |
 
 Sources: {src}`BUGS89 pdf 68-77` {src}`UI85 pdf 8`.
+
+Our Rev. D does two more things that the sheets don't mention {evidence}`measured` {src}`PROBE`. {insn}`MOVLF` [doesn't recognise reserved operands](../instructions/movlf.md#what-we-learnt-by-measuring), and
+{insn}`TRUNCfi` of −0.75 [isn't reported as inexact](../instructions/truncfi.md#what-we-learnt-by-measuring).
 
 **The TT field is set after every instruction,** whether it traps or not. This was an error in the manual, and not a fault {src}`UI85 pdf 9`. See the [FSR](../floating-point/registers.md#trap-type).
 

@@ -40,6 +40,17 @@ so {src}`UI85 pdf 8`, and we have confirmed it {evidence}`measured`.
 
 So don't leave underflow traps on when using `MOVLF`.
 
+**Nor does it recognise [reserved operands](../floating-point/numbers.md#reserved-operands).** They should all trap as an invalid operation {src}`ISR 3-13`. Instead {evidence}`measured` {src}`PROBE`:
+
+| Source | What happened |
+|---|---|
+| Infinity, or not a number | Traps, but as an overflow |
+| The smallest denormalised number | Becomes zero, with UF set. It doesn't trap |
+
+It seems to look only at whether the exponent is too large or too small for a single {evidence}`inferred`. That would explain the fault with zero too. This one isn't on National's list.
+
+So a trap handler that finds an overflow from `MOVLF` should look at the source before it assumes a large number.
+
 ## Uses and pitfalls
 
 - **Do sums in double precision, and round once at the end** with this instruction.

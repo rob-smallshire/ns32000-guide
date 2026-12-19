@@ -52,6 +52,14 @@ National's list of errors for Rev. D describes these {src}`UI85 pdf 8`. We have 
 | {insn}`MOVLF` of zero | Reports an underflow, and traps if UEN is set. The result is right | Leave UEN clear |
 | {insn}`ROUNDfi`, {insn}`TRUNCfi`, {insn}`FLOORfi` | May report that an exact result was inexact, and trap if IEN is set. The integer is right | Leave IEN clear, and don't rely on IF |
 
+We found three more that aren't on the list {evidence}`measured` {src}`PROBE`:
+
+| Instruction | Fault | What to do |
+|---|---|---|
+| {insn}`MOVLF` of infinity or a NaN | Traps as an overflow, and not as an invalid operation | Look at the source in the trap handler |
+| {insn}`MOVLF` of a denormalised number | Gives zero and reports an underflow. It doesn't trap | Test UF |
+| {insn}`TRUNCfi` of −0.75 | Doesn't report that the result is inexact. The integer is right | Convert back and compare |
+
 A program that moves a lot of numbers about may have UF or IF set for these reasons alone.
 
 ## See also

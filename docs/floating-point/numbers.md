@@ -78,7 +78,7 @@ IEEE 754 gives a meaning to every pattern of bits. National's early FPUs don't u
 | All ones | Not zero | Not a number (NaN) |
 | Zero | Not zero | Denormalised: too small for the usual form |
 
-Any instruction that reads one traps, except {insn}`MOVf`. None of these FPUs produces one, unless an NS32580 has been told to. A result that is too small becomes zero, and one that is too
+Any instruction that reads one traps, except {insn}`MOVf`. (On an NS32081 Rev. D, {insn}`MOVLF` [treats them differently](../instructions/movlf.md#what-we-learnt-by-measuring).) None of these FPUs produces one, unless an NS32580 has been told to. A result that is too small becomes zero, and one that is too
 large traps.
 
 So a program moved from another computer may fail on data that worked there. Software was meant to fill the gap, by handling the trap.

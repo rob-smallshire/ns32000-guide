@@ -97,6 +97,8 @@ The {flag}`U` flag makes the difference. In user mode these cause {trap}`ILL` {s
 | Reading or changing the PSR's high byte or INTBASE | `LPRi`, `SPRi`, `BICPSRW`, `BISPSRW` |
 | Memory management | `LMR`, `SMR`, `RDVAL`, `WRVAL`, `MOVSUi`, `MOVUSi` |
 
+On an NS32016 Rev. K, `MOVSUB` [doesn't trap](../instructions/movsui.md#what-we-learnt-by-measuring) {evidence}`measured`.
+
 Devices aren't protected by this, as they look like memory. Only an MMU can keep a user program away from them.
 
 A program leaves user mode only by a trap or an interrupt. The operating system enters it by making a stack frame with U set in the saved PSR, and executing

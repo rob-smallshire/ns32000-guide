@@ -22,7 +22,7 @@ This is what an NS32016 Rev. K and an NS32081 Rev. D did {evidence}`measured` {s
 | Branch on condition 1111 | Never branches |
 | `Scondi` on 1110 and 1111 | Stores 1 and 0 |
 | {insn}`MOVMi` and {insn}`CMPMi` for more than 16 bytes | Only the low four bits of the encoded length count. `MOVMD` of 6 moves 2 |
-| {insn}`MOVSUi` and {insn}`MOVUSi` without an MMU | Plain moves |
+| {insn}`MOVSUi` and {insn}`MOVUSi` without an MMU, in supervisor mode | Plain moves |
 
 ## Bits and fields
 
@@ -39,6 +39,20 @@ This is what an NS32016 Rev. K and an NS32081 Rev. D did {evidence}`measured` {s
 | An address above 2²⁴, for a branch or for data | Wraps round at 24 bits, however it was reached |
 | {insn}`ADDR` of one | Gives all 32 bits |
 | Displacement beginning `E0` | Not treated specially |
+
+## Where the chips differ from the manual
+
+In these cases National does say what should happen, and our chips did something else. Each gave the same answer in two runs.
+
+| Case | National | What happened |
+|---|---|---|
+| {insn}`CHECKi` of a byte or word, when the lower bound is negative and the number isn't | The result is extended with zeros | [The upper bits are wrong](../instructions/checki.md#what-we-learnt-by-measuring), as if the numbers were unsigned |
+| `MOVSUB` in user mode | Traps {trap}`ILL` | [Copies the byte](../instructions/movsui.md#what-we-learnt-by-measuring). `MOVUSD` does trap |
+| {insn}`MOVLF` of infinity or a NaN | Traps as an invalid operation | [Traps as an overflow](../instructions/movlf.md#what-we-learnt-by-measuring) |
+| {insn}`MOVLF` of a denormalised number | Traps as an invalid operation | Gives zero, with an underflow |
+| {insn}`TRUNCfi` of −0.75 | Reports an inexact result | [Doesn't](../instructions/truncfi.md#what-we-learnt-by-measuring) |
+
+The faults that National knew of are under [floating point](#floating-point), or in [Revisions and errata](../chips/errata.md).
 
 ## Operands that don't make sense
 
@@ -94,7 +108,7 @@ National lists some faults of the NS32016 Rev. N {src}`UI85 pdf 3`. Two of them 
 
 ## Not known
 
-Most of these cases were tried only once, with one set of values. [Open questions](../open-questions/index.md) lists what is left.
+Most of these cases were tried with only one set of values. [Open questions](../open-questions/index.md) lists what is left.
 
 ## See also
 

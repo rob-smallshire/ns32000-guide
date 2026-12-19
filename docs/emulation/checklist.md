@@ -36,6 +36,7 @@ Details that are easy to overlook when writing an emulator. Each links to the pa
 - [ ] {insn}`ADDPi` and {insn}`SUBPi` take in and give back the carry.
 - [ ] {insn}`MEIi` and {insn}`DEIi` use a pair of registers, with the low half in the even one.
 - [ ] {insn}`FFSi` starts at the offset, and gives a bit number counted from bit 0.
+- [ ] {insn}`CHECKi` gives a whole double word. On an NS32016 Rev. K its upper bits aren't always what the manual says. [Differences](open-behaviour.md#where-the-chips-differ-from-the-manual)
 - [ ] A shift count is taken modulo 32, whatever the length. [Counts](../instructions/ashi.md#counts)
 
 ## Control

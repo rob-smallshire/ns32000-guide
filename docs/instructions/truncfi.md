@@ -44,6 +44,9 @@ Convert the double in F2 and F3.
 **On an NS32081 Rev. D, the FSR may say that an exact conversion was inexact.** For example, it does for 1, 3, 5, 7, 101 and −1, but not for 0, 2, 4 or 100. The integer is right.
 National's list of errors describes it {src}`UI85 pdf 8`, and we have confirmed it {evidence}`measured`.
 
+**It may also fail to say that a conversion was inexact.** `TRUNCfi` of −0.75 gave 0, which is right, but left IF clear and TT at 0, in all six forms {evidence}`measured` {src}`PROBE`. That was with the FSR set to round to nearest.
+We tried other fractions in the other modes, and they were reported. So we don't know whether the number or the mode is the cause. This isn't on National's list.
+
 So don't enable inexact traps when converting. To learn whether a number was whole, convert back and compare.
 
 ## Uses and pitfalls

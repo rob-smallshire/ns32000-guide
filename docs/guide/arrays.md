@@ -35,6 +35,8 @@ bounds: .double 20, 11                  ; upper, then lower
 done:
 ```
 
+With `CHECKB` or `CHECKW`, and a negative lower bound, [extend the result](../instructions/checki.md#what-we-learnt-by-measuring) before using it.
+
 ## Several dimensions
 
 Memory has one dimension, so an array of several has to be laid out in rows. The element at row *i*, column *j* of an array with *c* columns is number *i* × *c* + *j*.

@@ -37,7 +37,7 @@ Convert the double in F2 and F3.
 |---|---|
 | A positive number whose top bit is worth 2 to the power *k* | 59 + [shift(36 − *k*)](../floating-point/speed.md#shifting) |
 
-{evidence}`modelled` Rounding 1.5 up to 2 took 6 clocks more than {insn}`TRUNCfi` did with the same number {evidence}`measured`. We haven't tried enough numbers to give a rule.
+{evidence}`modelled` Add 6 if a fraction is rounded up to the next integer, as with 1.5. Zero takes about 35 clocks to a byte and 37 to a double word {evidence}`measured`.
 
 For operands in memory, see [speed](../floating-point/speed.md#operands-in-memory).
 
@@ -45,6 +45,8 @@ For operands in memory, see [speed](../floating-point/speed.md#operands-in-memor
 
 **On an NS32081 Rev. D, the FSR may say that an exact conversion was inexact.** For example, it does for 1, 3, 5, 7, 101 and −1, but not for 0, 2, 4 or 100. The integer is right.
 National's list of errors describes it {src}`UI85 pdf 8`, and we have confirmed it {evidence}`measured`.
+
+**It may also fail to report an inexact conversion,** such as that of −1.75 {evidence}`measured`. See {insn}`TRUNCfi`, under [what we learnt](truncfi.md#inexact-not-reported).
 
 So don't enable inexact traps when converting. To learn whether a number was whole, convert back and compare.
 

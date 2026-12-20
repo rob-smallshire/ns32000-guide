@@ -57,11 +57,13 @@ The times depend on the number {evidence}`measured`. For `CHECKD`:
 
 Use the [shared model](../timing/cost-model.md), with these clocks for the operation {evidence}`modelled`:
 
+It reads both bounds even when the upper one has already settled the matter {evidence}`measured`.
+
 |  | Clocks |
 |---|---|
 | Inside | 12, and count both bounds read |
 | Too low | 11, and count both |
-| Too high | 18, and count only the upper |
+| Too high | 9, and count both |
 
 ## What we learnt by measuring
 
@@ -73,8 +75,8 @@ negative and the number isn't. We checked 27 against bounds of 100 and −100, w
 | `CHECKB` | `0000007F` | `FFFFFF7F` |
 | `CHECKW` | `0000007F` | `FFFF007F` |
 
-The low byte or word is right, and so is F. It looks as if the chip subtracts the two as *unsigned* numbers, in 32 bits {evidence}`inferred`. If both are negative, or neither is, that makes no
-difference, and the results were right.
+The low byte or word is right, and so is F. The chip subtracts the two as *unsigned* numbers, in 32 bits. That rule gives all 57 results that we took, inside the bounds and outside {evidence}`measured`. If both numbers are negative, or neither
+is, it makes no difference, and the result is right.
 
 So extend the result before using it as an index, or use `CHECKD`:
 

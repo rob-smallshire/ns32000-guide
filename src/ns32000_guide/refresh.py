@@ -19,7 +19,7 @@ from ns32000_guide.isa import DATA_DIRPATH
 
 DOCS_DIRPATH = DATA_DIRPATH.parent / "docs"
 EXAMPLE = re.compile(r"^`{3,}\{example\}[ \t]+(.+?)[ \t]*$", re.MULTILINE)
-PROBES = ("2", "3", "4", "7")
+PROBES = ("2", "3", "4", "7", "9")
 
 
 def _first_set_bit(row: dict) -> int | None:

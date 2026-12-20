@@ -97,6 +97,7 @@ searches {evidence}`inferred`.
 - **Number your bits to suit.** Put whatever you need to find fastest at the low end: bit 0 is found in 38
   clocks and bit 31 in 131.
 - **Don't put a [scaled index](../addressing-modes/scaled-index.md) on a register here.** With `R2[R3:B]` as the base, `FFSi` may go wrong on most revisions of the chip. Write `0(R2)[R3:B]` {src}`BUGS89 pdf 13, 20`.
+- **Don't start beyond the end of the base.** National doesn't say what happens. On a Rev. K, from any such start up to 255, a base of all ones is found at the start itself, and a base of 1 isn't found {evidence}`measured`. That is as if the sign bit went on for ever {evidence}`inferred`.
 - **There is no need to test for zero first.** `FFSi` reports it in F, and quickly.
 
 ## See also

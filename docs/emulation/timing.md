@@ -59,7 +59,7 @@ Wait states and {term}`refresh` belong to the machine, and not to the processor.
 
 ## Interrupts and devices
 
-A trap and its return cost about 150 clocks: see [How long a trap takes](../architecture/traps.md#how-long-a-trap-takes). We haven't timed interrupts. National's figures are on the page of {insn}`RETI`.
+A trap and its return cost about 150 clocks: see [How long a trap takes](../architecture/traps.md#how-long-a-trap-takes). An interrupt costs [about the same](../architecture/traps.md#how-long-an-interrupt-takes).
 
 ## See also
 

@@ -40,7 +40,7 @@ To start a program in user mode, an operating system makes a frame as if the pro
 - | RETT 0 | To an instruction of one word | 65
 ```
 
-We have timed it only together with the trap that it returns from. The pair takes about 150 clocks {evidence}`measured`, which is about 9 more than National's figures come to. See [how long a trap takes](../architecture/traps.md#how-long-a-trap-takes).
+We measured about 61 clocks for `RETT 0`, returning to a short loop {evidence}`measured` {src}`PROBE`. [How long a trap takes](../architecture/traps.md#how-long-a-trap-takes) has the trap itself.
 
 ## Uses and pitfalls
 

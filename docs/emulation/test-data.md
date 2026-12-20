@@ -10,7 +10,7 @@ These are files of tab-separated text, for a program to read.
 | `test-vectors.tsv` | 140 worked examples from National's manuals, with their bytes | `ns32k-research`, `docs/spec/` |
 | `test-vectors-embedded.tsv` | More for the embedded processors, and encodings that must be refused | `ns32k-research`, `docs/spec/` |
 | `timings.tsv` | Clocks for each case that we timed | This guide, `data/` |
-| `timing-oracle.tsv` | Clocks for each of 2,837 loops, with the values in the registers | [ns32k-probe](https://github.com/rob-smallshire/ns32k-probe), `results/` |
+| `timing-oracle.tsv` | Clocks for each of 3,067 loops, with the values in the registers | [ns32k-probe](https://github.com/rob-smallshire/ns32k-probe), `results/` |
 
 ## Testing a decoder
 
@@ -25,6 +25,7 @@ National's examples have few results. These are more use:
 - **The examples in this guide** that have a table of values. The guide's own tests work them out again.
 - **PROBE,** a program from our [ns32k-probe](https://github.com/rob-smallshire/ns32k-probe) project that runs on an Acorn 32016. It does 45 tests of doubtful cases and saves a file, and a second program compares that with ours from real hardware.
 - **PROBE6,** from the same project, with 377 more. [What the manuals leave open](open-behaviour.md) sums up the results. Two of its tests crash an NS32016 Rev. K: those that write to a constant.
+- **PROBE8,** with 355 more, on the questions that PROBE6 raised. One of its tests stops a Rev. K, again by writing to a constant.
 - **CONFORM,** five programs from the same project that run on the emulated machine and say pass or fail. They hold over 1,000 tests, of nearly every instruction, and have been checked on a real board.
   Their [documentation](https://github.com/rob-smallshire/ns32k-probe/blob/master/docs/conform.md) tells where each expectation comes from.
 

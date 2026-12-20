@@ -42,5 +42,5 @@ def test_the_rule_by_hand_is_close_to_each_measurement():
 
 def test_the_page_claims_no_more_than_the_check_found():
     accuracy = cost_model()["accuracy"]
-    assert accuracy["loops"] == 2837
+    assert accuracy["loops"] == 3067
     assert accuracy["rule"]["mean"] < 1.6 and accuracy["rule"]["within_5"] >= 90

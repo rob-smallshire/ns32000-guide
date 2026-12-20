@@ -10,25 +10,22 @@ In December 2026 more test programs ran on the Acorn second processor, and answe
 
 | Question | Where it matters |
 |---|---|
-| What does {insn}`FFSi` do from a start of 32 or more? Two tries gave no clear rule | {insn}`FFSi` |
-| What do {insn}`BISPSRi` and {insn}`BICPSRi` of a double word do in *user* mode? | {insn}`BISPSRi` |
-| Which of {insn}`MOVSUi` and {insn}`MOVUSi`, at which lengths, trap in user mode? `MOVSUB` didn't, and `MOVUSD` did | {insn}`MOVSUi` |
-| When does {insn}`TRUNCfi` fail to report an inexact result? It did for −0.75, rounding to nearest | {insn}`TRUNCfi` |
 | Do later revisions also leave the wrong upper bits after {insn}`CHECKi`? | {insn}`CHECKi` |
-| Does a constant as the destination always write to the last memory address used for an operand? That explains our tests, but we haven't tried it directly | [Immediate mode](../addressing-modes/immediate.md) |
+| Why do `ADDD` and `MOVQD` to a constant upset the machine, when `MOVD` usually just writes [elsewhere](../addressing-modes/immediate.md)? | [Immediate mode](../addressing-modes/immediate.md) |
+| Is every inexact conversion that goes unreported negative, ending in .75, with an even result? We tried few numbers | {insn}`TRUNCfi` |
+| What do `MOVSUB` and `MOVUSB` do in user mode with an MMU? Without one, they don't trap | {insn}`MOVSUi` |
 
 ## Times that surprise us
 
 - **`ADDF` to memory** takes 5 to 7 clocks more than we expect. So do the other operations that read and write a number in memory.
 - **A short loop over an array** takes 46 clocks an element, when our [best model](../timing/full-model.md) says 51. That is with the loop at an even address. At an odd one the model is right.
 
+- **An access to Acorn's [Tube](../systems/tube.md)** takes about 1 clock more than one to memory. The circuit diagram doesn't explain it.
 - **A loop that National published** takes 1 to 2% less than [the model](../timing/full-model.md#on-someone-elses-chip) says, at every length.
 
 ## Instructions that we haven't timed
 
-- **{insn}`RETI`,** and any interrupt
-- **{insn}`RETT`** apart from its trap
-- **{insn}`WAIT`** and {insn}`SETCFG`
+- **{insn}`WAIT`** itself, and {insn}`DIA`, which stops the processor
 - **Those that need an MMU:** {insn}`LMR`, {insn}`SMR`, {insn}`RDVAL`, {insn}`WRVAL`
 - **Those that only later chips have**
 

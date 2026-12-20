@@ -73,6 +73,8 @@ ADFS, saving to a hard disc would probably lose bytes {evidence}`inferred`. Flop
 
 If both processors use the Tube at the same moment, the 32016's clock pauses. At worst this cost us 6% {evidence}`measured`.
 
+Even alone, the 32016 takes about 1 clock longer to read or write a Tube register than to do the same in memory {evidence}`measured`. The circuit diagram doesn't show why.
+
 ## See also
 
 [Acorn's 32016 machines](acorn-32016.md), [Pandora and Panos](pandora.md)

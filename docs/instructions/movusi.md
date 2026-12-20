@@ -41,7 +41,7 @@ MOVSUi | Any length
 
 ## What we learnt by measuring
 
-**In user mode it traps {trap}`ILL`,** as National says. We tried `MOVUSD` on an NS32016 Rev. K {evidence}`measured` {src}`PROBE`. Its partner [doesn't always](movsui.md#what-we-learnt-by-measuring).
+**On an NS32016 Rev. K, `MOVUSB` doesn't trap in user mode.** It copies the byte. `MOVUSW` and `MOVUSD` trap {trap}`ILL`, as National says {evidence}`measured` {src}`PROBE`. {insn}`MOVSUi` is [the same](movsui.md#what-we-learnt-by-measuring).
 
 ## Uses and pitfalls
 

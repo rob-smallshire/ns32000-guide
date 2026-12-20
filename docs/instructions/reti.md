@@ -22,6 +22,9 @@ through a second controller, another read from that.
 - | RETI | One controller, to an instruction of one word | 82
 ```
 
+We measured about 89 clocks, or 28 more than `RETT 0` {evidence}`measured` {src}`PROBE`. That was without an interrupt controller: the processor reads its address all the same.
+At the end of a real interrupt, the difference was only 13. We don't know why. See [how long an interrupt takes](../architecture/traps.md#how-long-an-interrupt-takes).
+
 ## Uses and pitfalls
 
 - **Use it only for vectored interrupts.** After NMI, a trap, or an interrupt that wasn't vectored, it would mislead the controller. Use `RETT`

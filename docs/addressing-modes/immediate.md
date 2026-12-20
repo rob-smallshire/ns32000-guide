@@ -11,13 +11,19 @@ It can be used only for an operand that the instruction reads. As a destination,
 
 :::{admonition} A constant as the destination can crash the machine
 :class: warning
-An assembler won't let you write `MOVD R0, 5`, but faulty code could contain it. On an NS32016 Rev. K, `ADDD` and `MOVQD` to a constant stopped the machine {evidence}`measured`.
-None of the five instructions that we tried caused a trap, and the constant itself didn't change.
-
-The result seems to go to **the last memory address that the processor used for an operand**, so the instruction can damage
-data that it never mentions {evidence}`inferred`. In our tests that was a saved copy of SP, which explains both crashes.
-An emulator that follows this rule gives the same results as the chip in all 377 tests of that program, but we haven't tested the rule directly.
+An assembler won't let you write `MOVD R0, 5`, but faulty code could contain it. An NS32016 Rev. K doesn't trap. The constant itself doesn't change, and **the result is written somewhere else**, to data that the instruction never mentions.
+Some of these writes stopped the machine {evidence}`measured` {src}`PROBE`.
 :::
+
+For `MOVD`, we found where the result goes {evidence}`measured`. It is the address that was last used for one of these:
+
+- an operand in memory that was a *destination*, or the second operand of a {insn}`CMPi`
+- the stack, by a push, a pop, {insn}`BSR` or {insn}`RET`
+- the last byte that {insn}`MOVSi` read
+
+A first operand that is only read doesn't count, nor does {insn}`ADDR`, a branch or {insn}`SAVE`. If the constant has a scaled index, the result goes to the last operand read, plus the index.
+
+The rest is unexplained. After `ADDD` or `MOVQD` to a constant, the program's next file operation failed. One `MOVD`, after a [memory relative](memory-relative.md) read, stopped the machine.
 
 ## Encoding
 

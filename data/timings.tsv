@@ -353,7 +353,7 @@ probe	case	body	baseline	rows	measured_min	measured_max	model_min	model_max
 3	insd-32	INSD R1, R2, R0, 32	empty	1	35.10	35.10	35.12	35.12
 3	extsd-0-32	EXTSD R2, R0, 0, 32	empty	1	35.14	35.14	35.12	35.12
 3	inssd-0-32	INSSD R2, R0, 0, 32	empty	1	49.16	49.16	49.12	49.12
-3	checkd	CHECKD R0, 0(R3), R1	empty	3	32.99	36.48	33.12	35.12
+3	checkd	CHECKD R0, 0(R3), R1	empty	3	32.99	36.48	32.12	35.12
 3	indexd	MOVQD 0, R0; INDEXD R0, R1, R2	base-q0	1	92.89	92.89	92.12	92.12
 3	ffsb	MOVQD 0, R0; FFSB R1, R0	base-q0	9	30.95	58.87	31.12	59.12
 3	ffsw	MOVQD 0, R0; FFSW R1, R0	base-q0	6	30.97	82.86	31.12	83.12
@@ -477,8 +477,8 @@ probe	case	body	baseline	rows	measured_min	measured_max	model_min	model_max
 4	cmpsb-diff32	MOVD R5, R0; ADDR buf1, R1; ADDR buf2, R2; CMPSB	base-s2	1	1460.43	1460.43	1459.12	1459.12
 7	traps-svc	SVC	traps-empty	1	175.08	175.08	171.00	171.00
 7	traps-bpt	BPT	traps-empty	1	175.14	175.14	171.00	171.00
-7	traps-flag	FLAG	traps-empty	1	179.24	179.24	175.00	175.00
-7	traps-dvz	QUOD R1, R0	traps-empty	1	196.25	196.25	192.00	192.00
+7	traps-flag	FLAG	traps-empty	1	179.24	179.24	174.00	174.00
+7	traps-dvz	QUOD R1, R0	traps-empty	1	196.25	196.25	190.00	190.00
 7	traps-dvz-deid	DEID R1, R0	traps-empty	1	188.97	188.97	184.00	184.00
 7	traps-und	.byte H'9E, 0, 0	traps-empty	1	174.16	174.16	170.00	170.00
 7	traps-step	ADDQD 1, 0(R3)	traps-empty	1	27.67	27.67	26.25	26.25
@@ -940,9 +940,9 @@ probe	case	body	baseline	rows	measured_min	measured_max	model_min	model_max
 7	float-movfl-mr	MOVFL 4(R3), F0	float-femptys	1	47.43	47.43	47.12	47.12
 7	float-movfl-rm	MOVFL F1, 8(R3)	float-femptys	1	68.98	68.98	68.12	68.12
 7	float-movfl-mm	MOVFL 4(R3), 8(R3)	float-femptys	1	88.09	88.09	86.00	86.00
-7	float-roundfd-rr	ROUNDFD F1, R0	float-femptys	1	73.09	73.09	71.12	71.12
-7	float-roundfd-mr	ROUNDFD 4(R3), R0	float-femptys	1	90.68	90.68	88.12	88.12
-7	float-roundfd-rm	ROUNDFD F1, 8(R3)	float-femptys	1	79.71	79.71	77.12	77.12
+7	float-roundfd-rr	ROUNDFD F1, R0	float-femptys	1	73.09	73.09	73.12	73.12
+7	float-roundfd-mr	ROUNDFD 4(R3), R0	float-femptys	1	90.68	90.68	90.12	90.12
+7	float-roundfd-rm	ROUNDFD F1, 8(R3)	float-femptys	1	79.71	79.71	79.12	79.12
 7	float-truncfd-rr	TRUNCFD F1, R0	float-femptys	1	67.16	67.16	67.12	67.12
 7	float-truncfd-mr	TRUNCFD 4(R3), R0	float-femptys	1	84.55	84.55	84.12	84.12
 7	float-truncfd-rm	TRUNCFD F1, 8(R3)	float-femptys	1	73.26	73.26	73.12	73.12
@@ -994,8 +994,114 @@ probe	case	body	baseline	rows	measured_min	measured_max	model_min	model_max
 7	float-movlf-rr	MOVLF F4, F0	float-femptyl	1	33.13	33.13	33.12	33.12
 7	float-movlf-mr	MOVLF 8(R3), F0	float-femptyl	1	65.23	65.23	64.12	64.12
 7	float-movlf-rm	MOVLF F4, 16(R3)	float-femptyl	1	58.18	58.18	56.12	56.12
-7	float-roundld-rr	ROUNDLD F4, R0	float-femptyl	1	73.09	73.09	71.12	71.12
-7	float-roundld-mr	ROUNDLD 8(R3), R0	float-femptyl	1	105.12	105.12	102.12	102.12
-7	float-roundld-rm	ROUNDLD F4, 16(R3)	float-femptyl	1	79.71	79.71	77.12	77.12
+7	float-roundld-rr	ROUNDLD F4, R0	float-femptyl	1	73.09	73.09	73.12	73.12
+7	float-roundld-mr	ROUNDLD 8(R3), R0	float-femptyl	1	105.12	105.12	104.12	104.12
+7	float-roundld-rm	ROUNDLD F4, 16(R3)	float-femptyl	1	79.71	79.71	79.12	79.12
 7	divide-divf	MOVF F2, F0; DIVF F1, F0	divide-set	97	78.89	86.99	79.00	87.00
 7	divide-divl	MOVL F2, F0; DIVL F4, F0	divide-setl	32	108.17	116.02	108.00	116.00
+9	traps-svc-both	SVC	traps-one	1	188.79	188.79	179.00	179.00
+9	traps-svc-one-way	SVC	traps-one	1	159.04	159.04	157.00	157.00
+9	traps-bpt-both	BPT	traps-one	1	188.84	188.84	179.00	179.00
+9	traps-bpt-one-way	BPT	traps-one	1	159.04	159.04	157.00	157.00
+9	traps-und-both	.byte H'9E, 0, 0	traps-one	1	187.84	187.84	178.00	178.00
+9	traps-und-one-way	.byte H'9E, 0, 0	traps-one	1	156.81	156.81	156.00	156.00
+9	traps-leave	ADJSPB 8; ADJSPB -8; BISPSRW H'200; BR n	traps-one	1	85.22	85.22	86.00	86.00
+9	traps-frame	MOVD R4, TOS; ADDR n, TOS; LPRD SP, R6	traps-one	1	84.26	84.26	85.00	85.00
+9	traps-rett	MOVD R4, TOS; ADDR n, TOS; RETT 0; LPRD SP, R6	traps-one	1	145.45	145.45	147.00	147.00
+9	traps-reti	MOVD R4, TOS; ADDR n, TOS; RETI; LPRD SP, R6	traps-one	1	173.79	173.79	171.00	171.00
+9	traps-nop	NOP	traps-empty	1	2.79	2.79	2.62	2.62
+9	traps-nop-one	NOP	traps-one	1	3.38	3.38	4.00	4.00
+9	tube-read	MOVB 0(R1), R0	tube-empty	1	11.89	11.89	11.75	11.75
+9	tube-read-back	MOVB -8(R1), R0	tube-empty	1	11.94	11.94	11.75	11.75
+9	tube-read-word	MOVW 0(R1), R0	tube-empty	1	11.89	11.89	11.75	11.75
+9	tube-read-far	MOVB 0:D(R1), R0	tube-empty	1	16.71	16.71	16.00	16.00
+9	tube-compare	CMPQB 0, 0(R1)	tube-empty	1	11.27	11.27	11.25	11.25
+9	tube-test	TBITB 6, 0(R1)	tube-empty	1	27.08	27.08	29.75	29.75
+9	tube-spread	MOVB 0(R1), R0; MULD R2, R5	tube-empty	1	99.05	99.05	97.00	97.00
+9	tube-write	MOVB R0, 0(R1)	tube-empty	1	14.72	14.72	14.00	14.00
+9	tube-write-spread	MOVB R0, 0(R1); MULD R2, R5	tube-empty	1	99.84	99.84	100.75	100.75
+9	check-checkb-0	CHECKB R0, 0(R6), R1	check-empty	3	24.23	27.49	24.12	27.12
+9	check-checkb-1	CHECKB R0, 0(R6), R1	check-empty	3	24.24	27.51	24.12	27.12
+9	check-checkb-2	CHECKB R0, 0(R6), R1	check-empty	3	24.23	27.49	24.12	27.12
+9	check-checkb-3	CHECKB R0, 0(R6), R1	check-empty	3	24.23	27.51	24.12	27.12
+9	check-checkw-0	CHECKW R0, 0(R6), R1	check-empty	3	24.24	27.51	24.12	27.12
+9	check-checkw-1	CHECKW R0, 0(R6), R1	check-empty	3	32.62	36.50	32.12	35.12
+9	check-checkw-2	CHECKW R0, 0(R6), R1	check-empty	3	24.23	27.49	24.12	27.12
+9	check-checkw-3	CHECKW R0, 0(R6), R1	check-empty	3	32.62	36.48	32.12	35.12
+9	check-checkd-0	CHECKD R0, 0(R6), R1	check-empty	3	32.50	36.48	32.12	35.12
+9	check-checkd-1	CHECKD R0, 0(R6), R1	check-empty	3	41.38	44.27	40.12	43.12
+9	check-checkd-2	CHECKD R0, 0(R6), R1	check-empty	3	32.99	36.48	32.12	35.12
+9	check-checkd-3	CHECKD R0, 0(R6), R1	check-empty	3	41.36	44.29	40.12	43.12
+9	bits-rotate	ROTD R4, R5	bits-empty	1	23.47	23.47	23.25	23.25
+9	bits-multiply	MULD R2, R5	bits-empty	1	86.22	86.22	86.25	86.25
+9	bits-tbitd	TBITD R1, 0(R3)	bits-empty	3	26.06	26.08	25.75	25.75
+9	bits-tbitd-rotate	TBITD R1, 0(R3); ROTD R4, R5	bits-rotate	1	26.95	26.95	26.50	26.50
+9	bits-tbitd-multiply	TBITD R1, 0(R3); MULD R2, R5	bits-multiply	1	26.93	26.93	26.50	26.50
+9	bits-tbitd-fixed	TBITD 5, 0(R3)	bits-empty	1	29.81	29.81	31.25	31.25
+9	bits-tbitb	TBITB R1, 0(R3)	bits-empty	1	26.08	26.08	25.75	25.75
+9	bits-sbitd	SBITD R1, 0(R3)	bits-empty	3	32.85	32.86	32.12	32.12
+9	bits-sbitd-rotate	SBITD R1, 0(R3); ROTD R4, R5	bits-rotate	1	32.39	32.39	32.88	32.88
+9	bits-sbitd-multiply	SBITD R1, 0(R3); MULD R2, R5	bits-multiply	1	33.16	33.16	32.88	32.88
+9	bits-sbitd-fixed	SBITD 5, 0(R3)	bits-empty	1	36.80	36.80	37.75	37.75
+9	bits-sbitb	SBITB R1, 0(R3)	bits-empty	1	32.88	32.88	32.12	32.12
+9	bits-cbitd	CBITD R1, 0(R3)	bits-empty	3	32.49	32.86	32.12	32.12
+9	bits-cbitd-rotate	CBITD R1, 0(R3); ROTD R4, R5	bits-rotate	1	32.39	32.39	32.88	32.88
+9	bits-cbitd-multiply	CBITD R1, 0(R3); MULD R2, R5	bits-multiply	1	33.16	33.16	32.88	32.88
+9	bits-cbitd-fixed	CBITD 5, 0(R3)	bits-empty	1	36.80	36.80	37.75	37.75
+9	bits-cbitb	CBITB R1, 0(R3)	bits-empty	1	32.85	32.85	32.12	32.12
+9	bits-ibitd	IBITD R1, 0(R3)	bits-empty	3	34.39	34.41	34.12	34.12
+9	bits-ibitd-rotate	IBITD R1, 0(R3); ROTD R4, R5	bits-rotate	1	34.96	34.96	34.88	34.88
+9	bits-ibitd-multiply	IBITD R1, 0(R3); MULD R2, R5	bits-multiply	1	34.77	34.77	34.88	34.88
+9	bits-ibitd-fixed	IBITD 5, 0(R3)	bits-empty	1	37.67	37.67	39.75	39.75
+9	bits-ibitb	IBITB R1, 0(R3)	bits-empty	1	34.39	34.39	34.12	34.12
+9	bits-sbitid	SBITID R1, 0(R3)	bits-empty	3	32.49	32.86	32.12	32.12
+9	bits-sbitid-rotate	SBITID R1, 0(R3); ROTD R4, R5	bits-rotate	1	32.39	32.39	32.88	32.88
+9	bits-sbitid-multiply	SBITID R1, 0(R3); MULD R2, R5	bits-multiply	1	33.21	33.21	32.88	32.88
+9	bits-sbitid-fixed	SBITID 5, 0(R3)	bits-empty	1	36.80	36.80	37.75	37.75
+9	bits-sbitib	SBITIB R1, 0(R3)	bits-empty	1	32.49	32.49	32.12	32.12
+9	bits-cbitid	CBITID R1, 0(R3)	bits-empty	3	32.47	32.86	32.12	32.12
+9	bits-cbitid-rotate	CBITID R1, 0(R3); ROTD R4, R5	bits-rotate	1	32.39	32.39	32.88	32.88
+9	bits-cbitid-multiply	CBITID R1, 0(R3); MULD R2, R5	bits-multiply	1	33.21	33.21	32.88	32.88
+9	bits-cbitid-fixed	CBITID 5, 0(R3)	bits-empty	1	36.80	36.80	37.75	37.75
+9	bits-cbitib	CBITIB R1, 0(R3)	bits-empty	1	32.85	32.85	32.12	32.12
+9	float-addf-rr	ADDF F1, F0	float-empty	1	62.19	62.19	62.12	62.12
+9	float-addf-mr	ADDF 8(R3), F0	float-empty	1	79.51	79.51	79.12	79.12
+9	float-addf-rm	ADDF F1, 4(R3)	float-empty	1	104.86	104.86	101.00	101.00
+9	float-addf-mm	ADDF 8(R3), 4(R3)	float-empty	1	115.81	115.81	117.12	117.12
+9	float-subf-rr	SUBF F1, F0	float-empty	1	70.06	70.06	70.12	70.12
+9	float-subf-mr	SUBF 8(R3), F0	float-empty	1	87.38	87.38	87.12	87.12
+9	float-subf-rm	SUBF F1, 4(R3)	float-empty	1	113.65	113.65	109.00	109.00
+9	float-subf-mm	SUBF 8(R3), 4(R3)	float-empty	1	123.66	123.66	125.12	125.12
+9	float-mulf-rr	MULF F1, F0	float-empty	1	53.18	53.18	53.12	53.12
+9	float-mulf-mr	MULF 8(R3), F0	float-empty	1	70.21	70.21	70.12	70.12
+9	float-mulf-rm	MULF F1, 4(R3)	float-empty	1	96.01	96.01	92.00	92.00
+9	float-mulf-mm	MULF 8(R3), 4(R3)	float-empty	1	106.28	106.28	108.12	108.12
+9	float-movf-rr	MOVF F1, F0	float-empty	1	26.11	26.11	26.12	26.12
+9	float-movf-mr	MOVF 8(R3), F0	float-empty	1	43.68	43.68	43.12	43.12
+9	float-movf-rm	MOVF F1, 4(R3)	float-empty	1	49.07	49.07	49.12	49.12
+9	float-movf-mm	MOVF 8(R3), 4(R3)	float-empty	1	65.24	65.24	67.00	67.00
+9	float-multiply	MULD R2, R5	float-empty	1	86.22	86.22	86.25	86.25
+9	float-addf-rr-spread	ADDF F1, F0; MULD R2, R5	float-multiply	1	60.85	60.85	62.88	62.88
+9	float-addf-rm-spread	ADDF F1, 4(R3); MULD R2, R5	float-multiply	1	104.59	104.59	100.88	100.88
+9	float-mulf-rr-spread	MULF F1, F0; MULD R2, R5	float-multiply	1	51.87	51.87	53.88	53.88
+9	float-mulf-rm-spread	MULF F1, 4(R3); MULD R2, R5	float-multiply	1	94.98	94.98	91.88	91.88
+9	float-movf-rr-spread	MOVF F1, F0; MULD R2, R5	float-multiply	1	24.84	24.84	26.88	26.88
+9	float-movf-rm-spread	MOVF F1, 4(R3); MULD R2, R5	float-multiply	1	49.48	49.48	49.88	49.88
+9	float-roundfb	ROUNDFB F1, R0	float-empty	5	35.05	71.06	35.12	71.12
+9	float-roundfd	ROUNDFD F1, R0	float-empty	5	37.05	73.08	37.12	73.12
+9	float-truncfb	TRUNCFB F1, R0	float-empty	5	35.07	67.15	35.12	67.12
+9	float-truncfd	TRUNCFD F1, R0	float-empty	5	37.05	69.15	37.12	69.12
+9	float-floorfb	FLOORFB F1, R0	float-empty	5	35.07	67.13	35.12	67.12
+9	float-floorfd	FLOORFD F1, R0	float-empty	5	37.07	69.11	37.12	69.12
+9	float-roundld	ROUNDLD F2, R0	float-emptyl	5	37.05	73.08	37.12	73.12
+9	float-truncld	TRUNCLD F2, R0	float-emptyl	5	37.05	69.11	37.12	69.12
+9	float-floorld	FLOORLD F2, R0	float-emptyl	5	37.05	69.13	37.12	69.12
+9	loops-index	ADDD -4(R1)[R2:D], R0	loops-empty	1	27.16	27.16	28.12	28.12
+9	divide-divf	MOVF F2, F0; DIVF F1, F0	divide-set	24	78.89	86.99	79.00	87.00
+9	others-setcfg	SETCFG [F]	others-empty	1	17.98	17.98	18.12	18.12
+9	others-mulb	MULB R1, R0	others-empty	1	38.19	38.19	38.25	38.25
+9	others-mulw	MULW R1, R0	others-empty	1	54.24	54.24	54.25	54.25
+9	others-muld	MULD R1, R0	others-empty	1	86.20	86.20	86.25	86.25
+9	others-quob	QUOB R1, R0	others-empty	1	76.23	76.23	78.25	78.25
+9	others-quow	QUOW R1, R0	others-empty	1	92.18	92.18	94.25	94.25
+9	others-quod	QUOD R1, R0	others-empty	1	124.21	124.21	126.25	126.25

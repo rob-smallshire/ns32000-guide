@@ -75,14 +75,21 @@ DEIi.memory | Both
 
 It should be cut to its low half, and the remainder should still be right {src}`BUGS89 pdf 9`. But early chips have a fault. If the quotient is too long by more than one bit, both may be wrong. National lists that for Revs. M and N of the NS32016, Rev. F1 of the NS32032, and Revs. C and D of the NS32008. It no longer lists it for the NS32016 Rev. R {src}`BUGS89 pdf 5-6, 9, 13, 15, 31`.
 
-Our Rev. K has it too. We divided by 16 {evidence}`measured`:
+Our Rev. K has it too. In 42 divisions with quotients far too long, the remainder and the cut quotient were both right in only 12 {evidence}`measured` {src}`PROBE`. For example:
 
 | | Too long by | Quotient | Remainder |
 |---|---|---|---|
 | `DEIB`, `DEIW` and `DEID` | 1 bit | Right, but cut short | Right |
-| `DEIB` | 4 bits | Right, but cut short | Right |
-| `DEIW` | 12 bits | All ones, and wrong | 49, and wrong |
-| `DEID` | 28 bits | All ones, and wrong | 49, and wrong |
+| `DEIW`, by 16 | 12 bits | All ones, and wrong | 49, and wrong |
+| `DEID`, by 16 | 28 bits | All ones, and wrong | 49, and wrong |
+
+**What the chip leaves follows a rule,** which gives all 42 results, in all three lengths {evidence}`inferred`. For an operand of *n* bits:
+
+1. Start with the high half as the remainder. If the divisor isn't larger, subtract it once, and forget that bit of the quotient.
+2. Then divide in the ordinary way, in *n* steps. Each shifts the next bit of the low half into the remainder, and subtracts the divisor if it will go.
+3. Keep only *n* + 1 bits of the remainder throughout.
+
+A quotient one bit too long fits in those *n* + 1 bits, and so comes out right. A longer one loses bits from the top.
 
 ## Uses and pitfalls
 

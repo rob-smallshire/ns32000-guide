@@ -57,8 +57,8 @@ We found three more that aren't on the list {evidence}`measured` {src}`PROBE`:
 | Instruction | Fault | What to do |
 |---|---|---|
 | {insn}`MOVLF` of infinity or a NaN | Traps as an overflow, and not as an invalid operation | Look at the source in the trap handler |
-| {insn}`MOVLF` of a denormalised number | Gives zero and reports an underflow. It doesn't trap | Test UF |
-| {insn}`TRUNCfi` of −0.75 | Doesn't report that the result is inexact. The integer is right | Convert back and compare |
+| {insn}`MOVLF` of a denormalised number | Gives zero and reports an underflow. It traps only if UEN is set | Test UF |
+| {insn}`TRUNCfi` of −0.75 or −2.75, {insn}`ROUNDfi` and {insn}`FLOORfi` of −1.75 | [Doesn't report](../instructions/truncfi.md#inexact-not-reported) that the result is inexact. The integer is right | Convert back and compare |
 
 A program that moves a lot of numbers about may have UF or IF set for these reasons alone.
 

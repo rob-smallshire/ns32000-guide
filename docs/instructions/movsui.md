@@ -41,9 +41,8 @@ MOVSUi | Any length
 
 ## What we learnt by measuring
 
-**On an NS32016 Rev. K, `MOVSUB` isn't privileged.** National says that it traps {trap}`ILL` in user mode {src}`ISR 5-107`. Ours copied the byte, and went on to the next instruction {evidence}`measured` {src}`PROBE`.
-{insn}`MOVUSi` of a double word did trap. We haven't tried the other lengths of either, so we don't know whether the instruction or the length makes the difference. Nor have we tried it with an MMU, where
-it would matter.
+**On an NS32016 Rev. K, `MOVSUB` isn't privileged, and nor is `MOVUSB`.** National says that both trap {trap}`ILL` in user mode {src}`ISR 5-107`. Ours copied the byte, and went on to the next instruction. The word and double word forms of both did trap {evidence}`measured` {src}`PROBE`.
+The flags make no difference. We haven't tried them with an MMU, where it would matter.
 
 So don't rely on the trap.
 

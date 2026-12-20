@@ -44,7 +44,7 @@ It takes exactly as long as {insn}`BICPSRi` {evidence}`measured`, so use [its co
 - **Setting {flag}`T` starts tracing,** and any program can do it. The next instruction is followed by a trap.
 - **A supervisor program can enter user mode** with `BISPSRW H'300`, which sets {flag}`U` and {flag}`S` together. `RETT` is the usual way, because
   it also goes somewhere.
-- **In user mode, `BISPSRW` traps** even if it would change nothing.
+- **In user mode, `BISPSRW` traps** even if it would change nothing. So does the undocumented double word form, on a Rev. K {evidence}`measured`.
 
 ## See also
 

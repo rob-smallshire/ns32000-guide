@@ -141,5 +141,5 @@ The full model gains its accuracy by following the queue and the bus clock by cl
 
 - **Other processors.** The NS32008 and NS32032 have buses of a different width, and later processors
   have caches and pipelines.
-- **Interrupts and the memory management instructions,** which we haven't measured.
-- **Traps,** which take about 150 clocks with their return. See [How long a trap takes](../architecture/traps.md#how-long-a-trap-takes).
+- **The memory management instructions,** which we haven't measured.
+- **Traps and interrupts,** which take about 150 clocks with their return. See [How long a trap takes](../architecture/traps.md#how-long-a-trap-takes).

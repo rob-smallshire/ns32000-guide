@@ -12,7 +12,7 @@ How long instructions take, and why.
 For advice rather than figures, see [Writing fast code](../guide/fast-code.md).
 
 National's manual lists times for every instruction, but leaves out the time taken to fetch them
-{src}`ISR B-1`. So we measured some 2,800 loops on real hardware {src}`PROBE`, and built models from
+{src}`ISR B-1`. So we measured some 3,000 loops on real hardware {src}`PROBE`, and built models from
 the results.
 
 ## Reading the timing tables

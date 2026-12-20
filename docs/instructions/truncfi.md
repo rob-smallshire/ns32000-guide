@@ -37,15 +37,22 @@ Convert the double in F2 and F3.
 |---|---|
 | A positive number whose top bit is worth 2 to the power *k* | 59 + [shift(36 − *k*)](../floating-point/speed.md#shifting) |
 
-{evidence}`modelled` For operands in memory, see [speed](../floating-point/speed.md#operands-in-memory).
+{evidence}`modelled` Zero takes about 35 clocks to a byte and 37 to a double word {evidence}`measured`. For operands in memory, see [speed](../floating-point/speed.md#operands-in-memory).
 
 ## What we learnt by measuring
 
 **On an NS32081 Rev. D, the FSR may say that an exact conversion was inexact.** For example, it does for 1, 3, 5, 7, 101 and −1, but not for 0, 2, 4 or 100. The integer is right.
 National's list of errors describes it {src}`UI85 pdf 8`, and we have confirmed it {evidence}`measured`.
 
-**It may also fail to say that a conversion was inexact.** `TRUNCfi` of −0.75 gave 0, which is right, but left IF clear and TT at 0, in all six forms {evidence}`measured` {src}`PROBE`. That was with the FSR set to round to nearest.
-We tried other fractions in the other modes, and they were reported. So we don't know whether the number or the mode is the cause. This isn't on National's list.
+(inexact-not-reported)=
+**It may also fail to say that a conversion was inexact.** In these cases the integer is right, but IF stays clear, TT is 0, and IEN causes no trap {evidence}`measured` {src}`PROBE`:
+
+| Instruction | Not reported | Reported, as it should be |
+|---|---|---|
+| `TRUNCfi` | −0.75, giving 0, and −2.75, giving −2 | −1.75, giving −1 |
+| {insn}`ROUNDfi`, {insn}`FLOORfi` | −1.75, giving −2 | −0.75, giving −1 |
+
+The rounding mode makes no difference. Each number that went unreported is negative, ends in exactly .75, and gives an even integer {evidence}`inferred`. Positive numbers were all reported, and so were −0.25, −0.5, −0.875 and −0.999. This isn't on National's list.
 
 So don't enable inexact traps when converting. To learn whether a number was whole, convert back and compare.
 

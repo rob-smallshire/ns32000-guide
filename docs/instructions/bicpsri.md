@@ -58,7 +58,7 @@ BICPSRi.2 | A word, as well
 - **To clear C cheaply, add something that can't carry.** `ADDQD 0, R0` clears {flag}`C` and {flag}`F`, and changes nothing else, in 4 clocks {evidence}`inferred`.
 - **Turning off interrupts** with `BICPSRW H'800` protects a sequence that mustn't be interrupted. Follow it with `BISPSRW H'800`.
 - **It looks like `BICi`, but the mask comes alone.** Compare {insn}`BICi`.
-- **There is no double word form** in National's manual. A Rev. K accepts one without complaint, and uses the low 16 bits {evidence}`measured`, but don't rely on it.
+- **There is no double word form** in National's manual. A Rev. K accepts one without complaint, and uses the low 16 bits {evidence}`measured`, but don't rely on it. In user mode it traps.
 
 ## See also
 

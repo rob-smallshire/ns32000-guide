@@ -44,8 +44,8 @@ So don't leave underflow traps on when using `MOVLF`.
 
 | Source | What happened |
 |---|---|
-| Infinity, or not a number | Traps, but as an overflow |
-| The smallest denormalised number | Becomes zero, with UF set. It doesn't trap |
+| Infinity, or not a number, of either sign | Traps, but as an overflow |
+| A denormalised number | Becomes zero, with the same sign, and reports an underflow. It traps only if UEN is set |
 
 It seems to look only at whether the exponent is too large or too small for a single {evidence}`inferred`. That would explain the fault with zero too. This one isn't on National's list.
 

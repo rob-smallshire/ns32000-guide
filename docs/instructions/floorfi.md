@@ -39,12 +39,14 @@ Convert the double in F2 and F3.
 | A negative number | 12 more |
 | A negative number with a fraction | 6 more again |
 
-{evidence}`modelled` For operands in memory, see [speed](../floating-point/speed.md#operands-in-memory).
+{evidence}`modelled` Zero takes about 35 clocks to a byte and 37 to a double word {evidence}`measured`. For operands in memory, see [speed](../floating-point/speed.md#operands-in-memory).
 
 ## What we learnt by measuring
 
 **On an NS32081 Rev. D, the FSR may say that an exact conversion was inexact.** For example, it does for 1, 3, 5, 7, 101 and −1, but not for 0, 2, 4 or 100. The integer is right.
 National's list of errors describes it {src}`UI85 pdf 8`, and we have confirmed it {evidence}`measured`.
+
+**It may also fail to report an inexact conversion,** such as that of −1.75 {evidence}`measured`. See {insn}`TRUNCfi`, under [what we learnt](truncfi.md#inexact-not-reported).
 
 So don't enable inexact traps when converting. To learn whether a number was whole, convert back and compare.
 

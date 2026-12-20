@@ -66,7 +66,7 @@ Below the table, at negative offsets, may lie a *cascade table*, for systems wit
 
 ## Interrupts
 
-There are two inputs. NMI can't be turned off. INT is ignored while {flag}`I` is 0.
+There are two inputs. NMI can't be turned off, even during the handler of an earlier one. We sent three close together, and each interrupted the one before {evidence}`measured` {src}`PROBE`. INT is ignored while {flag}`I` is 0.
 
 The CFG register's I bit says how INT is handled {src}`ISR 6-5`:
 
@@ -97,7 +97,7 @@ The {flag}`U` flag makes the difference. In user mode these cause {trap}`ILL` {s
 | Reading or changing the PSR's high byte or INTBASE | `LPRi`, `SPRi`, `BICPSRW`, `BISPSRW` |
 | Memory management | `LMR`, `SMR`, `RDVAL`, `WRVAL`, `MOVSUi`, `MOVUSi` |
 
-On an NS32016 Rev. K, `MOVSUB` [doesn't trap](../instructions/movsui.md#what-we-learnt-by-measuring) {evidence}`measured`.
+On an NS32016 Rev. K, `MOVSUB` and `MOVUSB` [don't trap](../instructions/movsui.md#what-we-learnt-by-measuring) {evidence}`measured`.
 
 Devices aren't protected by this, as they look like memory. Only an MMU can keep a user program away from them.
 
@@ -120,7 +120,23 @@ A trap and its return cost about 150 clocks, or 25 microseconds at 6 MHz. These 
 
 The handler is the shortest one useful: `ADDQD 1, 0(SP)`, which takes 28, and `RETT 0`. National's figures for `SVC` and {insn}`RETT` come to 138 {src}`ISR B-9, B-10`. A trap that is not taken costs little: `FLAG` takes 6.
 
+Timed apart, `SVC` takes about 86 clocks to reach its handler, and `RETT 0` about 61 {evidence}`measured`.
+
+**[Tracing](#tracing)** adds about 137 clocks to each instruction, with a handler of `RETT 0` alone {evidence}`measured`.
+
 So a system call costs more than a {insn}`CXP` and its return, at 98, but not twice as much.
+
+## How long an interrupt takes
+
+These include a handler of four short instructions, which reads the byte that asked for the interrupt, and then the return {evidence}`measured` {src}`PROBE`:
+
+| Interrupt | Return | Clocks |
+|---|---|---|
+| NMI | {insn}`RETT` | 190 |
+| INT, not vectored | {insn}`RETT` | 194 |
+| INT, not vectored | {insn}`RETI` | 207 |
+
+That is how much longer a loop of short instructions took for each interrupt. It was 10 to 16 clocks more for a loop of long instructions, or one that reads memory.
 
 ## Writing a handler
 

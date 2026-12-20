@@ -35,6 +35,8 @@ Nothing is attached. Every coprocessor instruction will trap.
 - | SETCFG [F] | | 15
 ```
 
+`SETCFG [F]` took 18 clocks {evidence}`measured` {src}`PROBE`.
+
 ## Uses and pitfalls
 
 - **Use it once, after reset.** CFG starts in an undefined state.

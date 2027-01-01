@@ -37,6 +37,8 @@ Two bytes, however many registers are named.
 **For one or two registers, moves are quicker.** Pushing one with `MOVD` takes 20 clocks and popping it 17. `SAVE` and `RESTORE` together take about 35 clocks, and then 24 for each register, so they win from
 three registers up {evidence}`measured`. They are always shorter.
 
+**On an NS32016 Rev. R** it is up to 1.6 clocks quicker {evidence}`measured`. See [Chip revisions](../timing/revisions.md).
+
 ### Cost model
 
 The execution takes 13 clocks with an empty list, and 21 + 10*n* with *n* registers {evidence}`modelled`. The bus always has less to do. This takes the stack to be even.

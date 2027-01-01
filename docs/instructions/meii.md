@@ -50,6 +50,8 @@ The largest product of two double words.
 
 The operands' values make no difference {evidence}`measured`.
 
+**On an NS32016 Rev. R** it takes 1 clock more, whatever the operands {evidence}`measured`. See [Chip revisions](../timing/revisions.md).
+
 ### Cost model
 
 In the [shared model](../timing/cost-model.md), the operation takes 16 clocks for each byte of length, and as well {evidence}`modelled`:

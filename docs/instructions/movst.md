@@ -44,6 +44,8 @@ done:
 
 For *n* bytes, it takes 61 + 37*n* clocks, not counting the setting up of registers {evidence}`measured`. National gives 54 + 36*n* {src}`ISR B-8`. `U` makes no difference, and a count of zero takes 12.
 
+**On an NS32016 Rev. R** each element takes about 2.2 clocks longer {evidence}`measured`. See [Chip revisions](../timing/revisions.md).
+
 ### Cost model
 
 Use the measured figures as the whole time. For *n* = 0 use 12 clocks.

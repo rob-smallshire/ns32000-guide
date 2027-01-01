@@ -31,6 +31,8 @@ Convert the double in F2 and F3.
 7 float-floorfd-rm | FLOORFD F1, 8(R3) | To memory, even address | 77
 ```
 
+**With an NS32016 Rev. R and an NS32081 Rev. E** it takes 3 to 7 clocks more {evidence}`measured`. See [Chip revisions](../timing/revisions.md).
+
 ### Cost model
 
 | To a register | Clocks |

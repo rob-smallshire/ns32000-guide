@@ -175,7 +175,15 @@ In 1985 National timed a loop of 30 instructions between registers, 256 times ro
 | Word | 13,350 | 13,669 | 13,432 | 13,721 |
 | Double word | 14,992 | 15,309 | 15,075 | 15,362 |
 
-So it is 1 to 2% too high each time {evidence}`modelled`. That is worse than on our own chip, and always in the same direction. The revision of National's chip isn't stated, and may be the reason.
+So it is 1 to 2% too high each time {evidence}`modelled`. That is worse than on our own chip, and always in the same direction. The revision of National's chip isn't stated. On the Rev. R that we timed, instructions between registers take exactly as long as on our Rev. K, so the revision is not an obvious reason {evidence}`measured`.
+
+### On another revision
+
+On a second board, at 10 MHz, with an NS32016 Rev. R and an NS32081 Rev. E, the model's mean error was 2.0% with the
+clocks fitted to our Rev. K. A few instructions are slower on those chips (see [Chip revisions](revisions.md)). The
+model takes the revisions as a parameter: a table of changes to its clocks for each NS32016, and one for each pair of
+NS32016 and NS32081. With the changes fitted to that board, its mean error there is 0.7%. When we left out a quarter of
+the loops and fitted the rest, it was 0.7% on those left out too {evidence}`modelled`.
 
 ### What it doesn't explain
 

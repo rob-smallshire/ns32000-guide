@@ -31,6 +31,8 @@ Convert the double in F2 and F3.
 3 mf-truncfd-a | TRUNCFD 4(R3), R0 | From memory, even address | 73
 ```
 
+**With an NS32016 Rev. R and an NS32081 Rev. E** it takes about 3 clocks more {evidence}`measured`. See [Chip revisions](../timing/revisions.md).
+
 ### Cost model
 
 | To a register | Clocks |

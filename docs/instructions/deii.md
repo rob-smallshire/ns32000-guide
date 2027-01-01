@@ -57,6 +57,8 @@ To divide one unsigned double word by another, clear the high half first:
 National's figure is about 12 clocks too low, at every length. We divided 64 pairs of double words by `DEID`, which all took
 the same time to within a clock or so {evidence}`measured`.
 
+**On an NS32016 Rev. R** it takes 2 clocks more, whatever the operands {evidence}`measured`. National fixed a fault of `DEIi` in that revision, which may be why: see [Chip revisions](../timing/revisions.md).
+
 ### Cost model
 
 In the [shared model](../timing/cost-model.md), the operation takes 16 clocks for each byte of length, and as well {evidence}`modelled`:

@@ -1,10 +1,10 @@
 # Adapting to a board
 
-The [cost model](cost-model.md) is for an NS32016 whose memory is fast enough. Four things change that.
+The [cost model](cost-model.md) is for an NS32016 whose memory is fast enough. Four things change that, besides the [revision of the chips](revisions.md).
 
 ## Clock speed
 
-The figures are in clocks, so divide by the frequency. At 6 MHz, 17 clocks take 2.83 µs. At 10 MHz they take 1.7 µs, if the memory can keep up.
+The figures are in clocks, so divide by the frequency. At 6 MHz, 17 clocks take 2.83 µs. At 10 MHz they take 1.7 µs, if the memory can keep up. On [Acorn's 10 MHz board](../systems/acorn-32016.md#a-10-mhz-board), with 150 ns memory, it does: every instruction we timed took the same number of clocks as at 6 MHz, except where the chips' revisions differ {evidence}`measured`. See [Chip revisions](revisions.md).
 
 The crystal usually has twice the frequency of the processor: the NS32201 clock chip halves it.
 

@@ -53,6 +53,8 @@ The times depend on the number {evidence}`measured`. For `CHECKD`:
 | Too low | 35.5 | 31 |
 | Too high | 33.0 | 28 |
 
+**On an NS32016 Rev. R** it takes 2 to 3 clocks more {evidence}`measured`. See [Chip revisions](../timing/revisions.md).
+
 ### Cost model
 
 Use the [shared model](../timing/cost-model.md), with these clocks for the operation {evidence}`modelled`:

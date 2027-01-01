@@ -30,6 +30,8 @@
 3 save-7 | SAVE [R0, R1, R2, R3, R4, R5, R6]; RESTORE [R0, R1, R2, R3, R4, R5, R6] | Seven, saved and restored | 186
 ```
 
+**On an NS32016 Rev. R** it is up to 1.2 clocks quicker {evidence}`measured`. See [Chip revisions](../timing/revisions.md).
+
 ### Cost model
 
 The execution takes 11 clocks with an empty list, and 19 + 13*n* with *n* registers {evidence}`modelled`. The bus has less to do. This takes the stack to be even. See {insn}`SAVE` for when

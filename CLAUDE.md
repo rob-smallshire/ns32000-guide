@@ -9,7 +9,7 @@ the build and the markup.
   redraw diagrams, invent our own examples, and cite with `{src}` by printed page.
 - **Never add scans, ROMs, GENIX source or transcripts** to this repository. They stay in ns32k-research.
 - **Say how we know.** Mark measured, modelled and inferred claims with `{evidence}`. Measurements
-  cover one NS32016 Rev. K and one NS32081 Rev. D only.
+  cover one NS32016 Rev. K with an NS32081 Rev. D, and, for timing, one Rev. R with a Rev. E.
 - **Keep chip facts apart from board facts.** Anything about Acorn's board, such as DRAM refresh, goes under
   `docs/systems/`.
 - **Assemble every snippet** with panasm before publishing it, including those in plain code blocks.

@@ -24,6 +24,8 @@ Skip bytes whose entry equals R4. With a table that marks spaces and tabs, this 
 
 To look at *n* bytes, it takes 57 + 38*n* clocks, not counting the setting up of registers {evidence}`measured`. National gives 51 + 36*n* {src}`ISR B-10`. {insn}`SKPSi` takes 31 for each byte. `U` makes no difference, and a count of zero takes 13.
 
+**On an NS32016 Rev. R** each element takes about 1.7 clocks longer {evidence}`measured`. See [Chip revisions](../timing/revisions.md).
+
 ### Cost model
 
 Use the measured figures as the whole time.

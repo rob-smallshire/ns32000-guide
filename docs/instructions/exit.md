@@ -39,6 +39,8 @@ Whatever lies between the registers and the old FP is discarded.
 3 enter-2 | ENTER [R0, R1], 0; EXIT [R0, R1] | Two, with its `ENTER` | 95
 ```
 
+**On an NS32016 Rev. R** it is up to 2.6 clocks quicker {evidence}`measured`. See [Chip revisions](../timing/revisions.md).
+
 ### Cost model
 
 The execution takes 27 clocks with an empty list, and 35 + 13*n* with *n* registers {evidence}`modelled`. The bus always has less to do. These take the

@@ -39,6 +39,8 @@ The integer comes from a general register, and the result goes to a floating-poi
 7 float-movdl-rm | MOVDL R1, 8(R3) | The same, double precision | 84
 ```
 
+**With an NS32016 Rev. R and an NS32081 Rev. E** it takes about 1 clock more, to a register {evidence}`measured`. See [Chip revisions](../timing/revisions.md).
+
 ### Cost model
 
 The FPU shifts the number until its top bit is in the right place, so small numbers take longer than large ones. Take *b* as the number of bits in the integer's magnitude: 1

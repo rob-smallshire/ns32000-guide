@@ -1,6 +1,6 @@
 # All the measurements
 
-Every case that we timed, on one NS32016 Rev. K and one NS32081 Rev. D at 6 MHz {src}`PROBE`. [How they were made](#how-they-were-made) comes at the end.
+Every case that we timed, on one NS32016 Rev. K and one NS32081 Rev. D at 6 MHz {src}`PROBE`. We have timed them all again on an NS32016 Rev. R with an NS32081 Rev. E, at 10 MHz: [Chip revisions](revisions.md) lists the few that differ. [How they were made](#how-they-were-made) comes at the end.
 
 - **Timed:** one or more instructions. The figure is for all of them together.
 - **Chip alone** {evidence}`modelled`: what the [full model](full-model.md) gives without {term}`refresh`.

@@ -59,6 +59,8 @@ For *n* equal pairs at even addresses, not counting the setting up of registers 
 
 `U` and `W` add only a clock or two to the whole. If it stops at a difference, add about 25 to the time for the pairs before it. If both strings are at odd addresses, add 9 for each pair of words or double words.
 
+**On an NS32016 Rev. R** each element takes longer {evidence}`measured`: about 2.5 clocks for bytes and words, and 1 to 1.7 for double words. See [Chip revisions](../timing/revisions.md).
+
 ### Cost model
 
 Use the measured figures as the whole time. For *n* = 0 use 15 clocks.

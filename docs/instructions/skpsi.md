@@ -50,6 +50,8 @@ To look at *n* elements at even addresses, not counting the setting up of regist
 
 National's are from {src}`ISR B-10`. `U` and `W` add only a clock or two to the whole.
 
+**On an NS32016 Rev. R** each element takes longer {evidence}`measured`: 3 to 3.5 clocks for bytes and words, and about 2 for double words. See [Chip revisions](../timing/revisions.md).
+
 ### Cost model
 
 Use the measured figures as the whole time. For *n* = 0 use 14 clocks.

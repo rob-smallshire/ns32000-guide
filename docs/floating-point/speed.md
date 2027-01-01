@@ -1,6 +1,6 @@
 # Speed
 
-These figures are for an NS32081 with an NS32016, in clocks of the processor. We measured them on a Rev. D. Later FPUs are [much quicker](fpus.md#speed).
+These figures are for an NS32081 with an NS32016, in clocks of the processor. We measured them on a Rev. D. With a Rev. E and an NS32016 Rev. R, most instructions take 1 to 7 clocks longer: see [Chip revisions](../timing/revisions.md). Later FPUs are [much quicker](fpus.md#speed).
 
 | Between registers | Single | Double | National |
 |---|---|---|---|

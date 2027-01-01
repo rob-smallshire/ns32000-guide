@@ -31,6 +31,8 @@ Convert the double in F2 and F3.
 7 float-roundfd-rm | ROUNDFD F1, 8(R3) | To memory, even address | 77
 ```
 
+**With an NS32016 Rev. R and an NS32081 Rev. E** it takes about 3 clocks more {evidence}`measured`. See [Chip revisions](../timing/revisions.md).
+
 ### Cost model
 
 | To a register | Clocks |

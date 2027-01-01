@@ -44,6 +44,8 @@ done:
 3 ml-cmpl-a | CMPL 8(R3), F2 | The same, double precision | 72
 ```
 
+**With an NS32016 Rev. R and an NS32081 Rev. E** it takes about 6 clocks more {evidence}`measured`. See [Chip revisions](../timing/revisions.md).
+
 ### Cost model
 
 | Between registers | Clocks |

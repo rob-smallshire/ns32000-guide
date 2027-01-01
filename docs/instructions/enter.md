@@ -46,6 +46,8 @@ Between the old FP and the saved R0 lie 16 bytes for local variables. They hold 
 **The first register costs about 5 clocks more than each one after it.** National's table doesn't mention this
 {src}`ISR B-7`. The size of the local variables makes no difference {evidence}`measured`.
 
+**On an NS32016 Rev. R** it is up to 1.5 clocks quicker {evidence}`measured`. See [Chip revisions](../timing/revisions.md).
+
 ### Cost model
 
 The execution takes 23 clocks with an empty list, and 30 + 10*n* with *n* registers {evidence}`modelled`. The bus always has less to do. These take the

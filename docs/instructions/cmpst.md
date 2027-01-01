@@ -20,6 +20,8 @@ Compare R0 bytes of string 1, translated, with string 2.
 
 For *n* pairs, it takes 59 + 51*n* clocks, not counting the setting up of registers {evidence}`measured`. National gives 53 + 47*n* {src}`ISR B-6`. {insn}`CMPSi` takes 43 for each pair. `U` makes no difference, and a count of zero takes 14.
 
+**On an NS32016 Rev. R** each element takes about 2.5 clocks longer {evidence}`measured`. See [Chip revisions](../timing/revisions.md).
+
 ### Cost model
 
 Use the measured figures as the whole time.

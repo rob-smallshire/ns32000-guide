@@ -67,6 +67,8 @@ For *n* elements at even addresses, not counting the setting up of registers {ev
 
 An odd address costs 8 clocks more for each word or double word, if both strings are at one.
 
+**On an NS32016 Rev. R** each element takes longer {evidence}`measured`: 1.2 to 1.9 clocks for bytes and words, 1 to 1.3 for double words, and about 2.3 for double words with an option. See [Chip revisions](../timing/revisions.md).
+
 ### Cost model
 
 The figures in the table above are the model: they are the whole time, with decoding included. For *n* = 0 use 12 clocks.

@@ -32,6 +32,8 @@ On R and S the {insn}`EXTSi` fault appears only if an earlier write is still wai
 
 **So Rev. R is the first that a program can nearly trust.** If you have a choice, take an R, an S or an NS32C016.
 
+The fixes may have cost a few clocks: on the Rev. R that we timed, the instructions fixed are among the few that are slower than on our Rev. K. See [Chip revisions](../timing/revisions.md).
+
 ### Our Rev. K
 
 It is older than any that National's sheets cover, so we can only try:
@@ -59,18 +61,18 @@ Rev. K also limits {insn}`MOVMi` and {insn}`CMPMi` in a way of its own: see [Wha
 
 ## NS32081
 
-| Fault | D | E | F | H | Seen on our Rev. D? |
-|---|---|---|---|---|---|
-| {insn}`MOVLF` of zero marks an underflow, and traps if that trap is on | Yes | | | | Yes {evidence}`measured` |
-| {insn}`ROUNDfi`, {insn}`TRUNCfi` and {insn}`FLOORfi` mark some whole numbers as inexact | Yes | | | | Yes {evidence}`measured` |
-| It forgets what it was doing if the processor pauses for 10 ms while passing operands, as a long burst of DMA might cause | Yes | | | | Not tried |
-| After an abort on the last part of an operand, the instruction goes wrong when repeated, unless the handler does {insn}`SFSR` first | Yes | Yes | | | Can't be, without an MMU |
-| A result that is both too small and inexact may be wrong, if UEN is 0 and IEN is 1 | Yes | Yes | Yes | | Not tried |
+| Fault | D | E | F | H | Seen on our Rev. D? | On our Rev. E? |
+|---|---|---|---|---|---|---|
+| {insn}`MOVLF` of zero marks an underflow, and traps if that trap is on | Yes | | | | Yes {evidence}`measured` | No {evidence}`measured` |
+| {insn}`ROUNDfi`, {insn}`TRUNCfi` and {insn}`FLOORfi` mark some whole numbers as inexact | Yes | | | | Yes {evidence}`measured` | No {evidence}`measured` |
+| It forgets what it was doing if the processor pauses for 10 ms while passing operands, as a long burst of DMA might cause | Yes | | | | Not tried | Not tried |
+| After an abort on the last part of an operand, the instruction goes wrong when repeated, unless the handler does {insn}`SFSR` first | Yes | Yes | | | Can't be, without an MMU | Can't be |
+| A result that is both too small and inexact may be wrong, if UEN is 0 and IEN is 1 | Yes | Yes | Yes | | Not tried | Not tried |
 
-Sources: {src}`BUGS89 pdf 68-77` {src}`UI85 pdf 8`.
+Sources: {src}`BUGS89 pdf 68-77` {src}`UI85 pdf 8`. The Rev. E was on a second board, at 10 MHz {src}`PROBE`: so the sheets are right that Rev. E fixed the first two. It is also a little slower: see [Chip revisions](../timing/revisions.md).
 
 Our Rev. D does two more things that the sheets don't mention {evidence}`measured` {src}`PROBE`. {insn}`MOVLF` [doesn't recognise reserved operands](../instructions/movlf.md#what-we-learnt-by-measuring), and
-conversions to an integer of a few negative numbers, such as {insn}`TRUNCfi` of −0.75, [aren't reported as inexact](../instructions/truncfi.md#inexact-not-reported).
+conversions to an integer of a few negative numbers, such as {insn}`TRUNCfi` of −0.75, [aren't reported as inexact](../instructions/truncfi.md#inexact-not-reported). We haven't tried either on the Rev. E.
 
 **The TT field is set after every instruction,** whether it traps or not. This was an error in the manual, and not a fault {src}`UI85 pdf 9`. See the [FSR](../floating-point/registers.md#trap-type).
 
